@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 import { Banner } from "@/components/ui/Banner";
 import { LeadQualquer, LeadTipoConfig, motivoDoLead, paraInputDataHora, rotuloMotivo, rotuloStatus } from "@/hooks/business/leadCrmHelper";
 import { LeadStatus, UsuarioResumo } from "@/types/crm";
@@ -38,7 +39,7 @@ export function LeadAcompanhamento({
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className={cn("grid grid-cols-1 gap-3", config.usaProximoContato ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
         <div className="space-y-1.5">
           <Label>Status</Label>
           <NativeSelect
@@ -69,6 +70,7 @@ export function LeadAcompanhamento({
             ))}
           </NativeSelect>
         </div>
+        {config.usaProximoContato && (
         <div className="space-y-1.5">
           <Label>Próximo contato</Label>
           <Input
@@ -80,6 +82,7 @@ export function LeadAcompanhamento({
             className="h-11 rounded-[14px]"
           />
         </div>
+        )}
       </div>
       {motivo && lead.status === config.statusComMotivo && (
         <Banner variant="warning" title={`Motivo: ${motivo}`} />

@@ -30,6 +30,8 @@ export interface LeadTipoConfig {
   permissaoEditar: PermissionKey;
   permissaoVer: PermissionKey;
   nomeSingular: string;
+  /** Cliente tem follow-up agendado; motoboy é banco de talentos e não usa. */
+  usaProximoContato: boolean;
 }
 
 export const LEAD_TIPO_CONFIG: Record<LeadTipo, LeadTipoConfig> = {
@@ -42,6 +44,7 @@ export const LEAD_TIPO_CONFIG: Record<LeadTipo, LeadTipoConfig> = {
     permissaoEditar: PERMISSIONS.CRM_MOTOBOYS.EDITAR,
     permissaoVer: PERMISSIONS.CRM_MOTOBOYS.VER,
     nomeSingular: "motoboy",
+    usaProximoContato: false,
   },
   [LeadTipo.CLIENTE]: {
     funil: LEAD_CLIENTE_FUNIL,
@@ -52,6 +55,7 @@ export const LEAD_TIPO_CONFIG: Record<LeadTipo, LeadTipoConfig> = {
     permissaoEditar: PERMISSIONS.CRM_CLIENTES.EDITAR,
     permissaoVer: PERMISSIONS.CRM_CLIENTES.VER,
     nomeSingular: "cliente",
+    usaProximoContato: true,
   },
 };
 

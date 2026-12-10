@@ -117,7 +117,7 @@ export function LeadsTabela<L extends LeadQualquer>({
                 ))}
                 <TableHead className={HEAD_CLASS}>Status</TableHead>
                 <TableHead className={HEAD_CLASS}>Responsável</TableHead>
-                <TableHead className={HEAD_CLASS}>Próximo contato</TableHead>
+                {config.usaProximoContato && <TableHead className={HEAD_CLASS}>Próximo contato</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody className="divide-y divide-border/60">
@@ -149,6 +149,7 @@ export function LeadsTabela<L extends LeadQualquer>({
                   <TableCell className="px-6 py-3.5 align-middle text-xs text-muted-foreground">
                     {lead.responsavel?.nome_completo ?? "-"}
                   </TableCell>
+                  {config.usaProximoContato && (
                   <TableCell
                     className={cn(
                       "px-6 py-3.5 align-middle text-xs whitespace-nowrap",
@@ -161,6 +162,7 @@ export function LeadsTabela<L extends LeadQualquer>({
                       ? format(new Date(lead.proximo_contato_em), "dd/MM HH:mm", { locale: ptBR })
                       : "-"}
                   </TableCell>
+                  )}
                 </TableRow>
               ))}
             </TableBody>

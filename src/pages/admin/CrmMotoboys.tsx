@@ -72,7 +72,7 @@ export default function CrmMotoboys() {
           onLimpar={vm.limparFiltros}
         >
           <Input
-            placeholder="Cidade"
+            placeholder="Cidade ou bairro"
             value={vm.filtros.cidade ?? ""}
             onChange={(e) => vm.atualizarFiltro("cidade", e.target.value || undefined)}
             className={`w-full lg:w-40 ${CRM_FIELD_CLASS}`}

@@ -1,15 +1,25 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { crmApi } from "@/services/api/crm.api";
 import { CRM_QUERY_KEYS, CRM_RESUMO_REFETCH_MS } from "@/constants/crm.constants";
 import { LeadTipo } from "@/types/enums";
 import { FiltrosLeadPorTipo } from "@/types/crm";
 
 export function useLeads<T extends LeadTipo>(tipo: T, filtros: FiltrosLeadPorTipo[T]) {
+  const queryClient = useQueryClient();
+  const { data: resumo } = useLeadsResumo(tipo);
+  const assinaturaResumo = resumo ? JSON.stringify(resumo) : null;
+
+  // O resumo (contador do menu) é consultado periodicamente; quando ele muda, a lista também precisa ser recarregada.
+  useEffect(() => {
+    if (assinaturaResumo) queryClient.invalidateQueries({ queryKey: [CRM_QUERY_KEYS.LEADS, tipo] });
+  }, [assinaturaResumo, queryClient, tipo]);
+
   return useQuery({
     queryKey: [CRM_QUERY_KEYS.LEADS, tipo, filtros],
     queryFn: () => crmApi.listarLeads(tipo, filtros),
     placeholderData: keepPreviousData,
-    refetchOnMount: true,
+    refetchOnMount: "always",
   });
 }
 

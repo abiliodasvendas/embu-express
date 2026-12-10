@@ -179,6 +179,40 @@ export const MOTO_PROPRIEDADE_LABELS: Record<MotoPropriedade, string> = {
   [MotoPropriedade.ALUGADA]: "Alugada",
 };
 
+export enum DiaSemana {
+  SEG = "SEG",
+  TER = "TER",
+  QUA = "QUA",
+  QUI = "QUI",
+  SEX = "SEX",
+  SAB = "SAB",
+  DOM = "DOM",
+}
+
+export const DIA_SEMANA_LABELS: Record<DiaSemana, string> = {
+  [DiaSemana.SEG]: "Seg",
+  [DiaSemana.TER]: "Ter",
+  [DiaSemana.QUA]: "Qua",
+  [DiaSemana.QUI]: "Qui",
+  [DiaSemana.SEX]: "Sex",
+  [DiaSemana.SAB]: "Sáb",
+  [DiaSemana.DOM]: "Dom",
+};
+
+export enum RaioEntrega {
+  ATE_3 = "ATE_3",
+  DE_3_A_5 = "DE_3_A_5",
+  DE_5_A_10 = "DE_5_A_10",
+  MAIS_10 = "MAIS_10",
+}
+
+export const RAIO_ENTREGA_LABELS: Record<RaioEntrega, string> = {
+  [RaioEntrega.ATE_3]: "Até 3 km",
+  [RaioEntrega.DE_3_A_5]: "3 a 5 km",
+  [RaioEntrega.DE_5_A_10]: "5 a 10 km",
+  [RaioEntrega.MAIS_10]: "Mais de 10 km",
+};
+
 export enum LeadOrigem {
   SITE = "SITE",
   IMPORTACAO = "IMPORTACAO",

@@ -129,6 +129,7 @@ export function LeadsToolbar(props: LeadsToolbarProps) {
 
       {props.children}
 
+      {config.usaProximoContato && (
       <Button
         type="button"
         variant={apenasAtrasados ? "default" : "outline"}
@@ -141,6 +142,7 @@ export function LeadsToolbar(props: LeadsToolbarProps) {
       >
         Contato atrasado
       </Button>
+      )}
     </>
   );
 

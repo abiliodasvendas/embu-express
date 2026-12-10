@@ -4,7 +4,6 @@ import { useContasBancariasViewModel } from "@/hooks/ui/contas-bancarias/useCont
 import { TableSkeleton } from "@/components/skeletons";
 import {
   ContasBancariasHeader,
-  ContasBancariasKpis,
   ContasBancariasToolbar,
   ContasBancariasTable,
   ContasBancariasMobileCard,
@@ -25,7 +24,6 @@ export default function ContasBancarias() {
     setTipoConta,
     empresas,
     contasFiltradas,
-    kpis,
     isLoading,
     isFetching,
     isDeleting,
@@ -47,13 +45,6 @@ export default function ContasBancarias() {
       <ContasBancariasHeader
         onNovaTransferencia={handleNovaTransferencia}
         canEdit={canEdit}
-      />
-
-      <ContasBancariasKpis
-        kpis={kpis}
-        mes={mes}
-        ano={ano}
-        isLoading={showSkeleton}
       />
 
       <ContasBancariasToolbar

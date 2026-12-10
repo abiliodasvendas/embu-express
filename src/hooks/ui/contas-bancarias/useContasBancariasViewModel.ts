@@ -71,30 +71,6 @@ export function useContasBancariasViewModel() {
     });
   }, [contasComSaldo, tipoConta, busca]);
 
-  const kpis = useMemo(() => {
-    return contasFiltradas.reduce(
-      (acc, conta) => {
-        acc.saldoAtual += conta.saldo_atual || 0;
-        acc.saldoProjetado += conta.saldo_projetado || 0;
-        acc.entradasRealizadas += conta.total_entradas_realizadas || 0;
-        acc.entradasPrevistas += conta.total_entradas_previstas || 0;
-        acc.saidasRealizadas += conta.total_saidas_realizadas || 0;
-        acc.saidasPrevistas += conta.total_saidas_previstas || 0;
-        acc.totalContas += 1;
-        return acc;
-      },
-      {
-        saldoAtual: 0,
-        saldoProjetado: 0,
-        entradasRealizadas: 0,
-        entradasPrevistas: 0,
-        saidasRealizadas: 0,
-        saidasPrevistas: 0,
-        totalContas: 0,
-      }
-    );
-  }, [contasFiltradas]);
-
   const handleExcluirConta = (conta: ContaBancariaComSaldo) => {
     openConfirmationDialog({
       title: "Excluir Conta Bancária",
@@ -154,7 +130,6 @@ export function useContasBancariasViewModel() {
     setTipoConta,
     empresas,
     contasFiltradas,
-    kpis,
     isLoading: isLoadingSaldos || isLoadingEmpresas,
     isFetching,
     isDeleting: deleteMutation.isPending,

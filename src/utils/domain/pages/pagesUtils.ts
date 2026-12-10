@@ -1,4 +1,4 @@
-import { MENU_CATEGORIES, MenuCategory } from "@/constants/menu.constants";
+import { MENU_BADGES, MENU_CATEGORIES, MenuBadge, MenuCategory } from "@/constants/menu.constants";
 import { PermissionKey, PERMISSIONS, ROLES } from "@/constants/permissions.enum";
 import { ROUTES } from "@/constants/routes";
 import {
@@ -20,6 +20,8 @@ import {
     CreditCard,
     ShieldCheck,
     Landmark,
+    Bike,
+    Store,
     LucideIcon
 } from "lucide-react";
 
@@ -30,6 +32,7 @@ export interface PageItem {
     permissionKey?: PermissionKey | PermissionKey[];
     allowedRoles?: readonly string[] | string[];
     category?: MenuCategory;
+    badge?: MenuBadge;
 }
 
 export const pagesItems: PageItem[] = [
@@ -83,6 +86,22 @@ export const pagesItems: PageItem[] = [
         href: ROUTES.PRIVATE.CLIENTES,
         icon: Briefcase,
         permissionKey: PERMISSIONS.CLIENTES.VER,
+    },
+    {
+        title: "Motoboys",
+        href: ROUTES.PRIVATE.CRM_MOTOBOYS,
+        icon: Bike,
+        permissionKey: PERMISSIONS.CRM_MOTOBOYS.VER,
+        category: MENU_CATEGORIES.CRM,
+        badge: MENU_BADGES.CRM_MOTOBOYS_NOVOS,
+    },
+    {
+        title: "Clientes",
+        href: ROUTES.PRIVATE.CRM_CLIENTES,
+        icon: Store,
+        permissionKey: PERMISSIONS.CRM_CLIENTES.VER,
+        category: MENU_CATEGORIES.CRM,
+        badge: MENU_BADGES.CRM_CLIENTES_NOVOS,
     },
     {
         title: "Fechamento Financeiro",

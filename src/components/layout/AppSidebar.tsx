@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { PageItem, pagesItems } from "@/utils/domain/pages/pagesUtils";
 import { NavLink, useLocation } from "react-router-dom";
 import { usePermissions } from "@/hooks/business/usePermissions";
-import { ChevronRight, LayoutGrid, ClipboardList, Layers, Users, Landmark, LucideIcon } from "lucide-react";
+import { ChevronRight, LayoutGrid, ClipboardList, Layers, Users, Landmark, Target, LucideIcon } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/collapsible";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { MENU_CATEGORIES } from "@/constants/menu.constants";
+import { useCrmMenuBadges } from "@/hooks/ui/crm/useCrmMenuBadges";
 
 interface AppSidebarProps {
   onLinkClick?: () => void;
@@ -20,6 +21,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   [MENU_CATEGORIES.CADASTROS]: Layers,
   [MENU_CATEGORIES.COLABORADORES]: Users,
   [MENU_CATEGORIES.FINANCEIRO]: Landmark,
+  [MENU_CATEGORIES.CRM]: Target,
 };
 
 type MenuBlock =
@@ -30,6 +32,16 @@ export function AppSidebar({ onLinkClick }: AppSidebarProps) {
   const { can, isSuperAdmin, roleName } = usePermissions();
   const location = useLocation();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const menuBadges = useCrmMenuBadges();
+
+  const contadorDoItem = (item: PageItem) => (item.badge ? menuBadges[item.badge] : 0);
+
+  const renderContador = (quantidade: number) =>
+    quantidade > 0 ? (
+      <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center shrink-0">
+        {quantidade}
+      </span>
+    ) : null;
 
   const filteredItems = useMemo(() => {
     return pagesItems.filter((item) => {
@@ -145,6 +157,7 @@ export function AppSidebar({ onLinkClick }: AppSidebarProps) {
         <>
           {renderIcon(item.icon, isActive)}
           <span className="truncate">{item.title}</span>
+          {renderContador(contadorDoItem(item))}
         </>
       )}
     </NavLink>
@@ -182,6 +195,7 @@ export function AppSidebar({ onLinkClick }: AppSidebarProps) {
                     {renderIcon(CategoryIcon, false)}
                     <span className="truncate">{category}</span>
                   </div>
+                  {!isOpen && renderContador(items.reduce((soma, item) => soma + contadorDoItem(item), 0))}
                   <ChevronRight
                     className={cn(
                       "h-4 w-4 transition-transform duration-200 text-white/40 shrink-0",

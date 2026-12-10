@@ -96,3 +96,118 @@ export const TICKET_PRIORITY_LABELS: Record<TicketPriority, string> = {
   [TicketPriority.MEDIUM]: "Média",
   [TicketPriority.HIGH]: "Alta"
 };
+
+export enum LeadMotoboyStatus {
+  NOVO = "NOVO",
+  EM_CONTATO = "EM_CONTATO",
+  ENTREVISTA_DOCUMENTOS = "ENTREVISTA_DOCUMENTOS",
+  CONTRATADO = "CONTRATADO",
+  BANCO_TALENTOS = "BANCO_TALENTOS",
+  DESCARTADO = "DESCARTADO",
+}
+
+export const LEAD_MOTOBOY_STATUS_LABELS: Record<LeadMotoboyStatus, string> = {
+  [LeadMotoboyStatus.NOVO]: "Novo",
+  [LeadMotoboyStatus.EM_CONTATO]: "Em contato",
+  [LeadMotoboyStatus.ENTREVISTA_DOCUMENTOS]: "Entrevista / documentos",
+  [LeadMotoboyStatus.CONTRATADO]: "Contratado",
+  [LeadMotoboyStatus.BANCO_TALENTOS]: "Banco de talentos",
+  [LeadMotoboyStatus.DESCARTADO]: "Descartado",
+};
+
+export enum LeadClienteStatus {
+  NOVO = "NOVO",
+  EM_CONTATO = "EM_CONTATO",
+  PROPOSTA_ENVIADA = "PROPOSTA_ENVIADA",
+  NEGOCIACAO = "NEGOCIACAO",
+  FECHADO = "FECHADO",
+  PERDIDO = "PERDIDO",
+  ARQUIVADO = "ARQUIVADO",
+}
+
+export const LEAD_CLIENTE_STATUS_LABELS: Record<LeadClienteStatus, string> = {
+  [LeadClienteStatus.NOVO]: "Novo",
+  [LeadClienteStatus.EM_CONTATO]: "Em contato",
+  [LeadClienteStatus.PROPOSTA_ENVIADA]: "Proposta enviada",
+  [LeadClienteStatus.NEGOCIACAO]: "Negociação",
+  [LeadClienteStatus.FECHADO]: "Fechado",
+  [LeadClienteStatus.PERDIDO]: "Perdido",
+  [LeadClienteStatus.ARQUIVADO]: "Arquivado",
+};
+
+export enum MotivoDescarteMotoboy {
+  SEM_CNH = "SEM_CNH",
+  MOTO_IRREGULAR = "MOTO_IRREGULAR",
+  FORA_DA_REGIAO = "FORA_DA_REGIAO",
+  NAO_RESPONDEU = "NAO_RESPONDEU",
+  DESISTIU = "DESISTIU",
+  OUTRO = "OUTRO",
+}
+
+export const MOTIVO_DESCARTE_MOTOBOY_LABELS: Record<MotivoDescarteMotoboy, string> = {
+  [MotivoDescarteMotoboy.SEM_CNH]: "Sem CNH",
+  [MotivoDescarteMotoboy.MOTO_IRREGULAR]: "Moto irregular",
+  [MotivoDescarteMotoboy.FORA_DA_REGIAO]: "Fora da região",
+  [MotivoDescarteMotoboy.NAO_RESPONDEU]: "Não respondeu",
+  [MotivoDescarteMotoboy.DESISTIU]: "Desistiu",
+  [MotivoDescarteMotoboy.OUTRO]: "Outro",
+};
+
+export enum MotivoPerdaCliente {
+  FORA_DE_PERFIL = "FORA_DE_PERFIL",
+  PRECO = "PRECO",
+  NAO_RESPONDEU = "NAO_RESPONDEU",
+  JA_TEM_FORNECEDOR = "JA_TEM_FORNECEDOR",
+  OUTRO = "OUTRO",
+}
+
+export const MOTIVO_PERDA_CLIENTE_LABELS: Record<MotivoPerdaCliente, string> = {
+  [MotivoPerdaCliente.FORA_DE_PERFIL]: "Fora de perfil",
+  [MotivoPerdaCliente.PRECO]: "Preço",
+  [MotivoPerdaCliente.NAO_RESPONDEU]: "Não respondeu",
+  [MotivoPerdaCliente.JA_TEM_FORNECEDOR]: "Já tem fornecedor",
+  [MotivoPerdaCliente.OUTRO]: "Outro",
+};
+
+export enum MotoPropriedade {
+  PROPRIA = "PROPRIA",
+  ALUGADA = "ALUGADA",
+}
+
+export const MOTO_PROPRIEDADE_LABELS: Record<MotoPropriedade, string> = {
+  [MotoPropriedade.PROPRIA]: "Própria",
+  [MotoPropriedade.ALUGADA]: "Alugada",
+};
+
+export enum LeadOrigem {
+  SITE = "SITE",
+  IMPORTACAO = "IMPORTACAO",
+  MANUAL = "MANUAL",
+}
+
+export const LEAD_ORIGEM_LABELS: Record<LeadOrigem, string> = {
+  [LeadOrigem.SITE]: "Site",
+  [LeadOrigem.IMPORTACAO]: "Importação",
+  [LeadOrigem.MANUAL]: "Manual",
+};
+
+export enum LeadHistoricoTipo {
+  CRIACAO = "CRIACAO",
+  MUDANCA_STATUS = "MUDANCA_STATUS",
+  NOTA = "NOTA",
+  EDICAO = "EDICAO",
+  NOVO_CADASTRO_SITE = "NOVO_CADASTRO_SITE",
+}
+
+export const LEAD_HISTORICO_TIPO_LABELS: Record<LeadHistoricoTipo, string> = {
+  [LeadHistoricoTipo.CRIACAO]: "Lead criado",
+  [LeadHistoricoTipo.MUDANCA_STATUS]: "Mudança de status",
+  [LeadHistoricoTipo.NOTA]: "Nota",
+  [LeadHistoricoTipo.EDICAO]: "Dados editados",
+  [LeadHistoricoTipo.NOVO_CADASTRO_SITE]: "Cadastrou de novo pelo site",
+};
+
+export enum LeadTipo {
+  MOTOBOY = "MOTOBOY",
+  CLIENTE = "CLIENTE",
+}

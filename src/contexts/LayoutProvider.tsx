@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { LayoutContext, OpenConfirmationDialogProps, OpenConfirmarAdiantamentoDialogProps, OpenConfirmarPagamentoSalarioDialogProps, OpenExtratoContaBancariaDialogProps, OpenCollaboratorFormProps, OpenClientFormProps, OpenEmpresaFormProps, OpenPerfilFormProps, OpenMileageDialogProps, OpenCollaboratorTurnProps, OpenTimeRecordDetailsProps, OpenTimeRecordProps, OpenSuccessRegistrationProps, OpenOccurrenceFormProps, OpenFeriadoFormProps, OpenEndTurnProps, OpenOccurrenceDetailsProps, OpenPasswordGuardProps, OpenAlocarEquipamentoProps, OpenItemEquipamentoFormProps, OpenCategoriasProps, OpenAlocadosPorItemProps, OpenCreateTicketProps, OpenTicketDetailsProps, OpenConvenioFormProps, OpenFaturaFormProps, OpenLiquidarFaturaDialogProps, OpenAcertoIntercompanyProps, OpenAlocacaoTemporariaProps, OpenContasBancariasProps, OpenDespesaFormProps, OpenDespesaDeleteProps, OpenLiquidarDespesaDialogProps, OpenMovimentacaoAvulsaFormProps, OpenCategoriasFinanceirasDialogProps, OpenUnidadeFormProps, OpenLancamentoConvenioFormProps, OpenGerenciarBloqueioConvenioProps, OpenLiquidarFaturaConvenioProps } from './LayoutContext';
+import { LayoutContext, OpenConfirmationDialogProps, OpenConfirmarAdiantamentoDialogProps, OpenConfirmarPagamentoSalarioDialogProps, OpenExtratoContaBancariaDialogProps, OpenCollaboratorFormProps, OpenClientFormProps, OpenEmpresaFormProps, OpenPerfilFormProps, OpenMileageDialogProps, OpenCollaboratorTurnProps, OpenTimeRecordDetailsProps, OpenTimeRecordProps, OpenSuccessRegistrationProps, OpenOccurrenceFormProps, OpenFeriadoFormProps, OpenEndTurnProps, OpenOccurrenceDetailsProps, OpenPasswordGuardProps, OpenAlocarEquipamentoProps, OpenItemEquipamentoFormProps, OpenCategoriasProps, OpenAlocadosPorItemProps, OpenCreateTicketProps, OpenTicketDetailsProps, OpenLeadDetailsProps, OpenLeadMotivoProps, OpenConvenioFormProps, OpenFaturaFormProps, OpenLiquidarFaturaDialogProps, OpenAcertoIntercompanyProps, OpenAlocacaoTemporariaProps, OpenContasBancariasProps, OpenDespesaFormProps, OpenDespesaDeleteProps, OpenLiquidarDespesaDialogProps, OpenMovimentacaoAvulsaFormProps, OpenCategoriasFinanceirasDialogProps, OpenUnidadeFormProps, OpenLancamentoConvenioFormProps, OpenGerenciarBloqueioConvenioProps, OpenLiquidarFaturaConvenioProps } from './LayoutContext';
 import { useDialogClose } from "@/hooks/ui/useDialogClose";
 import { ClientFormDialog } from "@/components/dialogs/ClientFormDialog";
 import { CollaboratorFormDialog } from "@/components/dialogs/CollaboratorFormDialog";
@@ -29,6 +29,8 @@ import { CategoriasDialog } from "@/components/dialogs/CategoriasDialog";
 import { AlocadosPorItemDialog } from "@/components/dialogs/AlocadosPorItemDialog";
 import { CreateTicketDialog } from "@/components/dialogs/CreateTicketDialog";
 import { TicketDetailsDialog } from "@/components/dialogs/TicketDetailsDialog";
+import { LeadDetailsDialog } from "@/components/dialogs/LeadDetailsDialog";
+import { LeadMotivoDialog } from "@/components/dialogs/LeadMotivoDialog";
 import { ConvenioFormDialog } from "@/components/dialogs/ConvenioFormDialog";
 import { FaturaFormDialog } from "@/components/dialogs/FaturaFormDialog";
 import { LiquidarFaturaDialog } from "@/components/dialogs/LiquidarFaturaDialog";
@@ -84,6 +86,8 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const [alocadosPorItemDialogState, setAlocadosPorItemDialogState] = useState<{ open: boolean; props?: OpenAlocadosPorItemProps }>({ open: false });
   const [createTicketDialogState, setCreateTicketDialogState] = useState<{ open: boolean; props?: OpenCreateTicketProps }>({ open: false });
   const [ticketDetailsDialogState, setTicketDetailsDialogState] = useState<{ open: boolean; props?: OpenTicketDetailsProps }>({ open: false });
+  const [leadDetailsDialogState, setLeadDetailsDialogState] = useState<{ open: boolean; props?: OpenLeadDetailsProps }>({ open: false });
+  const [leadMotivoDialogState, setLeadMotivoDialogState] = useState<{ open: boolean; props?: OpenLeadMotivoProps }>({ open: false });
   const [convenioFormDialogState, setConvenioFormDialogState] = useState<{ open: boolean; props?: OpenConvenioFormProps }>({ open: false });
   const [faturaFormDialogState, setFaturaFormDialogState] = useState<{ open: boolean; props?: OpenFaturaFormProps }>({ open: false });
   const [liquidarFaturaDialogState, setLiquidarFaturaDialogState] = useState<{ open: boolean; props?: OpenLiquidarFaturaDialogProps }>({ open: false });
@@ -187,6 +191,12 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const openTicketDetailsDialog = (props: OpenTicketDetailsProps) => setTicketDetailsDialogState({ open: true, props });
   const closeTicketDetailsDialog = () => closeDialog(() => setTicketDetailsDialogState((prev) => ({ ...prev, open: false })));
 
+  const openLeadDetailsDialog = (props: OpenLeadDetailsProps) => setLeadDetailsDialogState({ open: true, props });
+  const closeLeadDetailsDialog = () => closeDialog(() => setLeadDetailsDialogState((prev) => ({ ...prev, open: false })));
+
+  const openLeadMotivoDialog = (props: OpenLeadMotivoProps) => setLeadMotivoDialogState({ open: true, props });
+  const closeLeadMotivoDialog = () => closeDialog(() => setLeadMotivoDialogState((prev) => ({ ...prev, open: false })));
+
   const openConvenioFormDialog = (props: OpenConvenioFormProps) => setConvenioFormDialogState({ open: true, props });
   const closeConvenioFormDialog = () => closeDialog(() => setConvenioFormDialogState((prev) => ({ ...prev, open: false })));
 
@@ -264,6 +274,8 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
       openAlocadosPorItemDialog, closeAlocadosPorItemDialog,
       openCreateTicketDialog, closeCreateTicketDialog,
       openTicketDetailsDialog, closeTicketDetailsDialog,
+      openLeadDetailsDialog, closeLeadDetailsDialog,
+      openLeadMotivoDialog, closeLeadMotivoDialog,
       openConvenioFormDialog, closeConvenioFormDialog,
       openFaturaFormDialog, closeFaturaFormDialog,
       openLiquidarFaturaDialog, closeLiquidarFaturaDialog,
@@ -341,6 +353,8 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
       {alocadosPorItemDialogState.open && alocadosPorItemDialogState.props && <AlocadosPorItemDialog open={true} onOpenChange={(open) => !open && closeAlocadosPorItemDialog()} itemId={alocadosPorItemDialogState.props.itemId} itemName={alocadosPorItemDialogState.props.itemName} />}
       {createTicketDialogState.open && <CreateTicketDialog open={true} onOpenChange={(open) => !open && closeCreateTicketDialog()} ticketToEdit={createTicketDialogState.props?.ticketToEdit} onSuccess={() => { createTicketDialogState.props?.onSuccess?.(); closeCreateTicketDialog(); }} />}
       {ticketDetailsDialogState.open && ticketDetailsDialogState.props?.ticketId && <TicketDetailsDialog open={true} onOpenChange={(open) => !open && closeTicketDetailsDialog()} ticketId={ticketDetailsDialogState.props.ticketId} onSuccess={() => { ticketDetailsDialogState.props?.onSuccess?.(); }} />}
+      {leadDetailsDialogState.open && leadDetailsDialogState.props && <LeadDetailsDialog open={true} onOpenChange={(open) => !open && closeLeadDetailsDialog()} tipo={leadDetailsDialogState.props.tipo} leadId={leadDetailsDialogState.props.leadId} />}
+      {leadMotivoDialogState.open && leadMotivoDialogState.props && <LeadMotivoDialog open={true} onOpenChange={(open) => !open && closeLeadMotivoDialog()} {...leadMotivoDialogState.props} />}
       {convenioFormDialogState.open && <ConvenioFormDialog open={true} onOpenChange={(open) => !open && closeConvenioFormDialog()} convenioToEdit={convenioFormDialogState.props?.convenioToEdit} />}
       {faturaFormDialogState.open && <FaturaFormDialog open={true} onOpenChange={(open) => !open && closeFaturaFormDialog()} faturaToEdit={faturaFormDialogState.props?.faturaToEdit} onSuccess={faturaFormDialogState.props?.onSuccess} />}
       {liquidarFaturaDialogState.open && liquidarFaturaDialogState.props?.fatura && <LiquidarFaturaDialog open={true} onOpenChange={(open) => !open && closeLiquidarFaturaDialog()} fatura={liquidarFaturaDialogState.props.fatura} onSuccess={liquidarFaturaDialogState.props?.onSuccess} />}

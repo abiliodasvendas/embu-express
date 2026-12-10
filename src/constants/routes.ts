@@ -31,6 +31,8 @@ export const ROUTES = {
         CONTAS_BANCARIAS: "/contas-bancarias",
         RESERVAS: "/retaguarda-reservas",
         ANIVERSARIANTES: "/aniversariantes",
+        CRM_MOTOBOYS: "/crm/motoboys",
+        CRM_CLIENTES: "/crm/clientes",
         INICIO: "/inicio"
     }
 } as const;

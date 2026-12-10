@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useContext } from 'react';
+import { LeadTipo } from "@/types/enums";
 import { Client, ColaboradorCliente, Usuario as Collaborator, Empresa, Feriado, Ocorrencia, Perfil, RegistroPonto, ItemEquipamento, Ticket, Convenio, FaturaCliente, TransferenciaIntercompany, DespesaOperacional, MovimentacaoAvulsa, TipoMovimentacaoAvulsa, Unidade, LancamentoConvenio, CategoriaFinanceira, EscopoCategoriaFinanceira } from '@/types/database';
 import { OccurrenceFormData } from '@/schemas/occurrenceSchema';
 import { OccurrenceFormMode } from '@/types/enums';
@@ -121,6 +122,18 @@ export interface OpenCreateTicketProps {
 
 export interface OpenTicketDetailsProps {
   ticketId: string;
+  onSuccess?: () => void;
+}
+
+export interface OpenLeadDetailsProps {
+  tipo: LeadTipo;
+  leadId: string;
+}
+
+export interface OpenLeadMotivoProps {
+  tipo: LeadTipo;
+  leadId: string;
+  leadNome: string;
   onSuccess?: () => void;
 }
 
@@ -347,6 +360,12 @@ export interface LayoutContextType {
 
   openTicketDetailsDialog: (props: OpenTicketDetailsProps) => void;
   closeTicketDetailsDialog: () => void;
+
+  openLeadDetailsDialog: (props: OpenLeadDetailsProps) => void;
+  closeLeadDetailsDialog: () => void;
+
+  openLeadMotivoDialog: (props: OpenLeadMotivoProps) => void;
+  closeLeadMotivoDialog: () => void;
 
   openConvenioFormDialog: (props: OpenConvenioFormProps) => void;
   closeConvenioFormDialog: () => void;

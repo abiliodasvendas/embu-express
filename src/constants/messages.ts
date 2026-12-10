@@ -482,6 +482,20 @@ export const messages = {
     },
   },
 
+  crm: {
+    erro: {
+      carregar: "Erro ao carregar leads.",
+      mudarStatus: "Erro ao mudar o status do lead.",
+      atualizar: "Erro ao atualizar o lead.",
+      nota: "Erro ao adicionar nota.",
+    },
+    sucesso: {
+      statusAlterado: "Status do lead atualizado!",
+      atualizado: "Lead atualizado com sucesso!",
+      nota: "Nota adicionada ao histórico!",
+    },
+  },
+
   // ========== GEOLOCALIZAÇÃO ==========
   geolocation: {
     erro: {

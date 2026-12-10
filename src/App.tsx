@@ -55,6 +55,8 @@ const Configuracoes = lazyLoad(() => import("./pages/admin/Configuracoes"));
 const Feriados = lazyLoad(() => import("./pages/admin/Feriados"));
 const ItensEquipamentos = lazyLoad(() => import("./pages/admin/ItensEquipamentos"));
 const TicketsKanban = lazyLoad(() => import("./pages/admin/TicketsKanban"));
+const CrmMotoboys = lazyLoad(() => import("./pages/admin/CrmMotoboys"));
+const CrmClientes = lazyLoad(() => import("./pages/admin/CrmClientes"));
 const Ocorrencias = lazyLoad(() => import("./pages/admin/Occurrences"));
 const Convenios = lazyLoad(() => import("./pages/admin/Convenios"));
 const ConvenioDetails = lazyLoad(() => import("./pages/admin/ConvenioDetails"));
@@ -291,6 +293,14 @@ const App = () => {
 
                     <Route element={<RequirePermission permissions={[PERMISSIONS.EQUIPAMENTOS.VER]} />}>
                       <Route path={ROUTES.PRIVATE.EQUIPAMENTOS.replace("/", "")} element={<ItensEquipamentos />} />
+                    </Route>
+
+                    <Route element={<RequirePermission permissions={[PERMISSIONS.CRM_MOTOBOYS.VER]} />}>
+                      <Route path={ROUTES.PRIVATE.CRM_MOTOBOYS.replace("/", "")} element={<CrmMotoboys />} />
+                    </Route>
+
+                    <Route element={<RequirePermission permissions={[PERMISSIONS.CRM_CLIENTES.VER]} />}>
+                      <Route path={ROUTES.PRIVATE.CRM_CLIENTES.replace("/", "")} element={<CrmClientes />} />
                     </Route>
 
                     <Route element={<RequirePermission permissions={[PERMISSIONS.CHAMADOS.VER]} />}>

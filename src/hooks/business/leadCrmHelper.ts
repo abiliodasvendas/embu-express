@@ -11,11 +11,13 @@ import {
 } from "@/constants/crm.constants";
 import { PERMISSIONS, PermissionKey } from "@/constants/permissions.enum";
 import {
+  ENTREGAS_DIA_LABELS,
   LEAD_CLIENTE_STATUS_LABELS,
   LEAD_MOTOBOY_STATUS_LABELS,
   LeadTipo,
   MOTIVO_DESCARTE_MOTOBOY_LABELS,
   MOTIVO_PERDA_CLIENTE_LABELS,
+  SEGMENTO_CLIENTE_LABELS,
 } from "@/types/enums";
 import { LeadCliente, LeadMotoboy, LeadStatus } from "@/types/crm";
 
@@ -78,6 +80,20 @@ export function agruparLeadsPorStatus<L extends LeadQualquer>(leads: L[], funil:
   const grupos: Record<string, L[]> = Object.fromEntries(funil.map((status) => [status, [] as L[]]));
   leads.forEach((lead) => grupos[lead.status]?.push(lead));
   return grupos;
+}
+
+function rotuloDeLista<T extends string>(rotulos: Record<T, string>, valor: string | null): string | null {
+  if (!valor) return null;
+  return rotulos[valor as T] ?? valor;
+}
+
+// Leads importados das planilhas podem ter texto livre; nesse caso o valor original é exibido.
+export function rotuloSegmento(segmento: string | null): string | null {
+  return rotuloDeLista(SEGMENTO_CLIENTE_LABELS, segmento);
+}
+
+export function rotuloEntregasDia(entregasDia: string | null): string | null {
+  return rotuloDeLista(ENTREGAS_DIA_LABELS, entregasDia);
 }
 
 export function rotuloSimNao(valor: boolean | null): string {

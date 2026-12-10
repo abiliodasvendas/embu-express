@@ -1,5 +1,5 @@
 import { LeadInfoGrid } from "./LeadInfoGrid";
-import { rotuloSimNao } from "@/hooks/business/leadCrmHelper";
+import { rotuloEntregasDia, rotuloSegmento, rotuloSimNao } from "@/hooks/business/leadCrmHelper";
 import { LeadCliente } from "@/types/crm";
 import { DIA_SEMANA_LABELS, DiaSemana, RAIO_ENTREGA_LABELS, RaioEntrega } from "@/types/enums";
 import { formatCurrency } from "@/utils/formatters/currency";
@@ -23,8 +23,8 @@ export function LeadClienteDados({ lead }: { lead: LeadCliente }) {
       <LeadInfoGrid
         itens={[
           { label: "Empresa", valor: lead.empresa },
-          { label: "Segmento", valor: lead.segmento },
-          { label: "Entregas por dia", valor: lead.entregas_dia },
+          { label: "Segmento", valor: rotuloSegmento(lead.segmento) },
+          { label: "Entregas por dia", valor: rotuloEntregasDia(lead.entregas_dia) },
           { label: "Endereço da loja", valor: lead.endereco },
           // "Região" veio do formulário antigo; leads novos trazem o endereço completo.
           ...(lead.area ? [{ label: "Região", valor: lead.area }] : []),

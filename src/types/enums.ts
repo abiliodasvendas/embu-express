@@ -179,6 +179,37 @@ export const MOTO_PROPRIEDADE_LABELS: Record<MotoPropriedade, string> = {
   [MotoPropriedade.ALUGADA]: "Alugada",
 };
 
+// Valores enviados pelo formulário de orçamento do site (embuexpress.com.br).
+export enum SegmentoCliente {
+  DROGARIA = "drogaria",
+  AUTOPECAS = "autopecas",
+  TINTA = "tinta",
+  OUTRO = "outro",
+}
+
+export const SEGMENTO_CLIENTE_LABELS: Record<SegmentoCliente, string> = {
+  [SegmentoCliente.DROGARIA]: "Drogaria",
+  [SegmentoCliente.AUTOPECAS]: "Auto peças",
+  [SegmentoCliente.TINTA]: "Loja de tinta",
+  [SegmentoCliente.OUTRO]: "Outro",
+};
+
+export enum EntregasDiaFaixa {
+  ATE_10 = "1-10",
+  DE_10_A_30 = "10-30",
+  DE_30_A_50 = "30-50",
+  DE_50_A_100 = "50-100",
+  MAIS_100 = "100+",
+}
+
+export const ENTREGAS_DIA_LABELS: Record<EntregasDiaFaixa, string> = {
+  [EntregasDiaFaixa.ATE_10]: "Até 10",
+  [EntregasDiaFaixa.DE_10_A_30]: "10 a 30",
+  [EntregasDiaFaixa.DE_30_A_50]: "30 a 50",
+  [EntregasDiaFaixa.DE_50_A_100]: "50 a 100",
+  [EntregasDiaFaixa.MAIS_100]: "Mais de 100",
+};
+
 export enum DiaSemana {
   SEG = "SEG",
   TER = "TER",

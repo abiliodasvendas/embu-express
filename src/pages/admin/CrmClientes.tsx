@@ -6,6 +6,7 @@ import { LeadClienteCard } from "@/components/features/crm/LeadClienteCard";
 import { LeadColuna, LeadsTabela } from "@/components/features/crm/LeadsTabela";
 import { CRM_FIELD_CLASS, LeadsToolbar } from "@/components/features/crm/LeadsToolbar";
 import { LeadsPaginaConteudo } from "@/components/features/crm/LeadsPaginaConteudo";
+import { rotuloEntregasDia, rotuloSegmento } from "@/hooks/business/leadCrmHelper";
 import { useLeadsPageViewModel, useResponsaveisLead } from "@/hooks/ui/crm";
 import { LeadCliente } from "@/types/crm";
 import { LeadClienteStatus, LeadTipo } from "@/types/enums";
@@ -16,8 +17,8 @@ const COLUNAS: LeadColuna<LeadCliente>[] = [
   { titulo: "Empresa", render: (lead) => <span className="font-bold text-foreground text-sm">{lead.empresa}</span> },
   { titulo: "Contato", render: (lead) => <span className="text-muted-foreground">{lead.nome}</span> },
   { titulo: "Telefone", render: (lead) => <span className="text-muted-foreground">{formatarTelefone(lead.telefone)}</span> },
-  { titulo: "Segmento", render: (lead) => <span className="text-muted-foreground">{lead.segmento ?? "-"}</span> },
-  { titulo: "Entregas/dia", render: (lead) => <span className="text-muted-foreground">{lead.entregas_dia ?? "-"}</span> },
+  { titulo: "Segmento", render: (lead) => <span className="text-muted-foreground">{rotuloSegmento(lead.segmento) ?? "-"}</span> },
+  { titulo: "Entregas/dia", render: (lead) => <span className="text-muted-foreground">{rotuloEntregasDia(lead.entregas_dia) ?? "-"}</span> },
 ];
 
 export default function CrmClientes() {

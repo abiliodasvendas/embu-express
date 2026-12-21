@@ -32,7 +32,7 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col print:bg-white">
       <AppNavbar />
 
       <aside className="hidden md:flex fixed left-0 top-0 z-40 h-full w-72 flex-col border-r border-white/10 bg-[#0a0a0a] shadow-xs">

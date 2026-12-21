@@ -33,8 +33,8 @@ const calcularTotais = (ocorrencias: Ocorrencia[]): OcorrenciaMesTotais => {
 export function agruparOcorrenciasPorMes(ocorrencias: Ocorrencia[]): OcorrenciasDoMes[] {
   const ordenadas = [...ocorrencias].sort((a, b) =>
     a.data_ocorrencia === b.data_ocorrencia
-      ? (a.created_at ?? "").localeCompare(b.created_at ?? "")
-      : a.data_ocorrencia.localeCompare(b.data_ocorrencia)
+      ? (b.created_at ?? "").localeCompare(a.created_at ?? "")
+      : b.data_ocorrencia.localeCompare(a.data_ocorrencia)
   );
 
   const grupos = new Map<string, Ocorrencia[]>();

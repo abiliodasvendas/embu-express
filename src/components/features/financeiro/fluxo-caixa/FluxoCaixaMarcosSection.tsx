@@ -2,7 +2,6 @@ import { Calendar } from "lucide-react";
 
 interface FluxoCaixaMarcosSectionProps {
   diaSalariosStr: string;
-  diaConveniosStr?: string;
   diaValesStr: string;
 }
 

@@ -1,6 +1,4 @@
-import { Wallet, Lock, ArrowUpRight, ArrowDownRight, Calendar, Edit2, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Wallet, Lock, ArrowUpRight, ArrowDownRight, Calendar } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/utils/formatters/currency";
 import { cn } from "@/lib/utils";
@@ -8,26 +6,11 @@ import type { FluxoCaixaResponse } from "@/services/api/fluxo-caixa.api";
 
 interface FluxoCaixaKpiCardsProps {
   fluxo?: FluxoCaixaResponse;
-  isEditingSaldo: boolean;
-  setIsEditingSaldo: (val: boolean) => void;
-  setSaldoInput: (val: string) => void;
-  isSavingSaldo: boolean;
-  onSalvarSaldoInicial: () => void;
   diaSalariosStr: string;
-  diaConveniosStr: string;
   isLoading?: boolean;
 }
 
-export function FluxoCaixaKpiCards({
-  fluxo,
-  isEditingSaldo,
-  setIsEditingSaldo,
-  setSaldoInput,
-  isSavingSaldo,
-  onSalvarSaldoInicial,
-  diaSalariosStr,
-  isLoading = false,
-}: FluxoCaixaKpiCardsProps) {
+export function FluxoCaixaKpiCards({ fluxo, diaSalariosStr, isLoading = false }: FluxoCaixaKpiCardsProps) {
   const showSkeleton = isLoading || !fluxo;
 
   return (
@@ -38,48 +21,16 @@ export function FluxoCaixaKpiCards({
             <Wallet className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-muted-foreground truncate">Saldo Inicial (Dia 01)</p>
-              {!isEditingSaldo && !showSkeleton && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 w-6 p-0 rounded-lg text-muted-foreground hover:text-foreground shrink-0"
-                  onClick={() => {
-                    setSaldoInput(fluxo.saldo_inicial.toFixed(2));
-                    setIsEditingSaldo(true);
-                  }}
-                >
-                  <Edit2 className="h-3 w-3" />
-                </Button>
-              )}
-            </div>
+            <p className="text-xs font-medium text-muted-foreground truncate">Saldo no Dia 01</p>
             {showSkeleton ? (
               <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
-            ) : isEditingSaldo ? (
-              <div className="flex items-center gap-2 mt-1">
-                <Input
-                  className="h-8 rounded-[12px] text-xs font-semibold bg-background"
-                  defaultValue={fluxo.saldo_inicial.toFixed(2)}
-                  onChange={(e) => setSaldoInput(e.target.value)}
-                  autoFocus
-                />
-                <Button
-                  size="sm"
-                  className="h-8 w-8 p-0 rounded-[12px] bg-primary text-primary-foreground shrink-0"
-                  onClick={onSalvarSaldoInicial}
-                  disabled={isSavingSaldo}
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </Button>
-              </div>
             ) : (
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-0.5 truncate">
                 {formatCurrency(fluxo.saldo_inicial)}
               </h2>
             )}
             <p className="text-[11px] text-muted-foreground mt-1 truncate">
-              Base de partida consolidada
+              Soma das contas bancárias
             </p>
           </div>
         </div>
@@ -91,7 +42,7 @@ export function FluxoCaixaKpiCards({
             <Lock className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium text-muted-foreground truncate">Saldo Retido p/ Convênios</p>
+            <p className="text-xs font-medium text-muted-foreground truncate">Reservado para Convênios</p>
             {showSkeleton ? (
               <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
             ) : (
@@ -112,7 +63,7 @@ export function FluxoCaixaKpiCards({
             <ArrowUpRight className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium text-muted-foreground truncate">Entradas vs Saídas</p>
+            <p className="text-xs font-medium text-muted-foreground truncate">Entradas e Saídas do Mês</p>
             {showSkeleton ? (
               <div className="space-y-1.5 mt-1">
                 <Skeleton className="h-4 w-24 rounded-[6px]" />
@@ -131,7 +82,7 @@ export function FluxoCaixaKpiCards({
               </div>
             )}
             <p className="text-[11px] text-muted-foreground mt-1 truncate">
-              Projeção total do período
+              O que já entrou/saiu + o que falta
             </p>
           </div>
         </div>
@@ -150,7 +101,7 @@ export function FluxoCaixaKpiCards({
             <Calendar className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium text-muted-foreground truncate">Saldo Projetado (Fim do Mês)</p>
+            <p className="text-xs font-medium text-muted-foreground truncate">Saldo Previsto no Fim do Mês</p>
             {showSkeleton ? (
               <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
             ) : (
@@ -166,7 +117,7 @@ export function FluxoCaixaKpiCards({
               </h2>
             )}
             <p className="text-[11px] text-muted-foreground mt-1 truncate">
-              Estimativa de fechamento
+              Igual ao de Contas Bancárias
             </p>
           </div>
         </div>

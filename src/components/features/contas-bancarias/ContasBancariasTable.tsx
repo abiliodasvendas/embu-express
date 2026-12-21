@@ -53,10 +53,10 @@ export function ContasBancariasTable({
               <th className="py-3 px-4">Instituição / Conta</th>
               <th className="py-3 px-4">Empresa</th>
               <th className="py-3 px-4 w-[110px]">Tipo</th>
-              <th className="py-3 px-4 w-[140px] text-right">Entradas (Real / Prev)</th>
-              <th className="py-3 px-4 w-[140px] text-right">Saídas (Real / Prev)</th>
-              <th className="py-3 px-4 w-[140px] text-right">Saldo Atual (Realizado)</th>
-              <th className="py-3 px-4 w-[130px] text-right">Saldo Projetado</th>
+              <th className="py-3 px-4 w-[140px] text-right">Entrou / Falta Receber</th>
+              <th className="py-3 px-4 w-[140px] text-right">Saiu / Falta Pagar</th>
+              <th className="py-3 px-4 w-[140px] text-right">Saldo em Conta</th>
+              <th className="py-3 px-4 w-[130px] text-right">Saldo Previsto</th>
               <th className="py-3 px-4 w-[130px] text-right">Ações</th>
             </tr>
           </thead>

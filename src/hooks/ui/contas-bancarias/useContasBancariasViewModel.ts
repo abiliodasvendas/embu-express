@@ -1,10 +1,9 @@
 import { useState, useMemo } from "react";
 import { useDateFilters, usePermissions } from "@/hooks";
-import { useContasBancarias, useContasBancariasSaldos } from "@/hooks/api/useContasBancarias";
+import { useContasBancarias, useContasBancariasSaldos, useResumoCaixaContas } from "@/hooks/api/useContasBancarias";
 import { useEmpresas } from "@/hooks/api/useEmpresas";
 import { useLayout } from "@/contexts/LayoutContext";
 import { ContaBancariaComSaldo } from "@/types/database";
-import { calcularKpisContasBancarias } from "@/hooks/business/contasBancariasHelper";
 import { MODO_LANCAMENTO_AVULSO } from "@/constants/financeiro.constants";
 import { PERMISSIONS } from "@/constants/permissions.enum";
 import { safeCloseDialog } from "@/hooks/ui/useDialogClose";
@@ -39,16 +38,21 @@ export function useContasBancariasViewModel() {
 
   const { data: empresas = [], isLoading: isLoadingEmpresas } = useEmpresas();
 
+  const filtrosSaldos = { empresa_id: empresaId || undefined, mes, ano };
   const {
     contasComSaldo,
     isLoading: isLoadingSaldos,
-    isFetching,
-    refetch,
-  } = useContasBancariasSaldos({
-    empresa_id: empresaId || undefined,
-    mes,
-    ano,
-  });
+    isFetching: isFetchingSaldos,
+    refetch: refetchSaldos,
+  } = useContasBancariasSaldos(filtrosSaldos);
+  const {
+    data: resumoCaixa,
+    isLoading: isLoadingResumo,
+    isFetching: isFetchingResumo,
+    refetch: refetchResumo,
+  } = useResumoCaixaContas(filtrosSaldos);
+
+  const refetch = () => Promise.all([refetchSaldos(), refetchResumo()]);
 
   const { deleteMutation } = useContasBancarias(empresaId || undefined);
 
@@ -72,7 +76,6 @@ export function useContasBancariasViewModel() {
     });
   }, [contasComSaldo, tipoConta, busca]);
 
-  const kpis = useMemo(() => calcularKpisContasBancarias(contasFiltradas), [contasFiltradas]);
 
   const handleExcluirConta = (conta: ContaBancariaComSaldo) => {
     openConfirmationDialog({
@@ -133,9 +136,9 @@ export function useContasBancariasViewModel() {
     setTipoConta,
     empresas,
     contasFiltradas,
-    kpis,
-    isLoading: isLoadingSaldos || isLoadingEmpresas,
-    isFetching,
+    resumoCaixa,
+    isLoading: isLoadingSaldos || isLoadingResumo || isLoadingEmpresas,
+    isFetching: isFetchingSaldos || isFetchingResumo,
     isDeleting: deleteMutation.isPending,
     canEdit,
     refetch,

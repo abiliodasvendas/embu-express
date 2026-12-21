@@ -21,7 +21,7 @@ export function ContasBancariasHeader({
             Contas Bancárias
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Gestão de contas, tesouraria realizada e saldos projetados por competência
+            Saldo de cada conta, o que entrou e saiu no mês e o que ainda falta até o fim do mês
           </p>
         </div>
       </div>

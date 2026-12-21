@@ -70,7 +70,7 @@ export function ContasBancariasTableRow({
           {formatCurrency(conta.total_entradas_realizadas || 0)}
         </span>
         <span className="text-[11px] text-muted-foreground tabular-nums block">
-          Prev: {formatCurrency(conta.total_entradas_previstas || 0)}
+          Falta: {formatCurrency(conta.total_entradas_previstas || 0)}
         </span>
       </td>
 
@@ -79,7 +79,7 @@ export function ContasBancariasTableRow({
           {formatCurrency(conta.total_saidas_realizadas || 0)}
         </span>
         <span className="text-[11px] text-muted-foreground tabular-nums block">
-          Prev: {formatCurrency(conta.total_saidas_previstas || 0)}
+          Falta: {formatCurrency(conta.total_saidas_previstas || 0)}
         </span>
       </td>
 

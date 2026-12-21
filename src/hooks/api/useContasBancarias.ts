@@ -1,6 +1,6 @@
 import { contaBancariaApi } from "@/services/api/conta-bancaria.api";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContaBancaria, ContaBancariaComSaldo, ExtratoBancarioResponse } from "@/types/database";
+import { ContaBancaria, ContaBancariaComSaldo, ExtratoBancarioResponse, ResumoCaixaContas } from "@/types/database";
 
 export function useContasBancariasSaldos(params?: { empresa_id?: number; mes?: number; ano?: number }) {
   const query = useQuery<ContaBancariaComSaldo[]>({
@@ -12,6 +12,13 @@ export function useContasBancariasSaldos(params?: { empresa_id?: number; mes?: n
     ...query,
     contasComSaldo: query.data || [],
   };
+}
+
+export function useResumoCaixaContas(params?: { empresa_id?: number; mes?: number; ano?: number }) {
+  return useQuery<ResumoCaixaContas>({
+    queryKey: ["contas-bancarias-saldos", "resumo-caixa", params],
+    queryFn: () => contaBancariaApi.getResumoCaixa(params),
+  });
 }
 
 export function useExtratoContaBancaria(contaId: string | undefined, mes: number, ano: number, enabled = true) {

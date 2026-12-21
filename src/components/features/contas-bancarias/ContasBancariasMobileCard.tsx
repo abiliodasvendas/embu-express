@@ -87,7 +87,7 @@ export function ContasBancariasMobileCard({
 
       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border text-xs">
         <div>
-          <span className="text-[11px] text-muted-foreground block">Saldo Realizado</span>
+          <span className="text-[11px] text-muted-foreground block">Saldo em Conta</span>
           <span
             className={cn(
               "font-bold text-sm tabular-nums mt-0.5 block",
@@ -99,7 +99,7 @@ export function ContasBancariasMobileCard({
         </div>
 
         <div className="text-right">
-          <span className="text-[11px] text-muted-foreground block">Saldo Projetado</span>
+          <span className="text-[11px] text-muted-foreground block">Saldo Previsto</span>
           <span className="font-semibold text-sm tabular-nums text-foreground mt-0.5 block">
             {formatCurrency(saldoProjetado)}
           </span>
@@ -108,22 +108,22 @@ export function ContasBancariasMobileCard({
 
       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/60 text-xs">
         <div>
-          <span className="text-[11px] text-muted-foreground block">Entradas (Real / Prev)</span>
+          <span className="text-[11px] text-muted-foreground block">Entrou / Falta Receber</span>
           <span className="font-semibold text-xs tabular-nums text-foreground mt-0.5 block">
             {formatCurrency(conta.total_entradas_realizadas || 0)}
           </span>
           <span className="text-[10px] text-muted-foreground block">
-            Prev: {formatCurrency(conta.total_entradas_previstas || 0)}
+            Falta: {formatCurrency(conta.total_entradas_previstas || 0)}
           </span>
         </div>
 
         <div className="text-right">
-          <span className="text-[11px] text-muted-foreground block">Saídas (Real / Prev)</span>
+          <span className="text-[11px] text-muted-foreground block">Saiu / Falta Pagar</span>
           <span className="font-semibold text-xs tabular-nums text-foreground mt-0.5 block">
             {formatCurrency(conta.total_saidas_realizadas || 0)}
           </span>
           <span className="text-[10px] text-muted-foreground block">
-            Prev: {formatCurrency(conta.total_saidas_previstas || 0)}
+            Falta: {formatCurrency(conta.total_saidas_previstas || 0)}
           </span>
         </div>
       </div>

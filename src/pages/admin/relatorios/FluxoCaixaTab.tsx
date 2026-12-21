@@ -23,16 +23,10 @@ export function FluxoCaixaTab({ mes, ano }: FluxoCaixaTabProps) {
     isLoading,
     isFetching,
     isError,
-    isEditingSaldo,
-    setIsEditingSaldo,
-    setSaldoInput,
     modoVisao,
     setModoVisao,
     diaSalariosStr,
-    diaConveniosStr,
     diaValesStr,
-    isSavingSaldo,
-    handleSalvarSaldoInicial,
   } = useFluxoCaixaTabViewModel({ mes, ano });
 
   const showSkeleton = isLoading || isFetching;
@@ -46,23 +40,9 @@ export function FluxoCaixaTab({ mes, ano }: FluxoCaixaTabProps) {
         empresas={empresas}
       />
 
-      <FluxoCaixaKpiCards
-        fluxo={fluxo}
-        isEditingSaldo={isEditingSaldo}
-        setIsEditingSaldo={setIsEditingSaldo}
-        setSaldoInput={setSaldoInput}
-        isSavingSaldo={isSavingSaldo}
-        onSalvarSaldoInicial={handleSalvarSaldoInicial}
-        diaSalariosStr={diaSalariosStr}
-        diaConveniosStr={diaConveniosStr}
-        isLoading={showSkeleton}
-      />
+      <FluxoCaixaKpiCards fluxo={fluxo} diaSalariosStr={diaSalariosStr} isLoading={showSkeleton} />
 
-      <FluxoCaixaMarcosSection
-        diaSalariosStr={diaSalariosStr}
-        diaConveniosStr={diaConveniosStr}
-        diaValesStr={diaValesStr}
-      />
+      <FluxoCaixaMarcosSection diaSalariosStr={diaSalariosStr} diaValesStr={diaValesStr} />
 
       {isError && !showSkeleton ? (
         <div className="flex flex-col items-center justify-center text-center p-8 border rounded-[18px] bg-card border-border">

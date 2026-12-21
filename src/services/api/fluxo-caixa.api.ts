@@ -24,9 +24,8 @@ export interface FluxoCaixaResponse {
   saldo_final_projetado: number;
   saldo_final_realizado: number;
   curva_diaria: PontoFluxoDia[];
-  config_dias?: {
+  config_dias: {
     dia_salarios: number;
-    dia_convenios: number;
     dia_vales: number;
   };
 }
@@ -34,11 +33,4 @@ export interface FluxoCaixaResponse {
 export const fluxoCaixaApi = {
   getFluxoCaixa: (mes: number, ano: number, empresa_id?: number): Promise<FluxoCaixaResponse> =>
     apiClient.get("/fluxo-caixa", { params: { mes, ano, empresa_id } }).then(res => res.data),
-
-  setSaldoInicial: (mes: number, ano: number, saldoInicial: number): Promise<{ success: boolean }> =>
-    apiClient.post("/fluxo-caixa/saldo-inicial", {
-      mes,
-      ano,
-      saldo_inicial_consolidado: saldoInicial,
-    }).then(res => res.data),
 };

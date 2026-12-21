@@ -25,7 +25,7 @@ export default function ContasBancarias() {
     setTipoConta,
     empresas,
     contasFiltradas,
-    kpis,
+    resumoCaixa,
     isLoading,
     isFetching,
     isDeleting,
@@ -49,12 +49,7 @@ export default function ContasBancarias() {
         canEdit={canEdit}
       />
 
-      <ContasBancariasKpis
-        kpis={kpis}
-        mes={mes}
-        ano={ano}
-        isLoading={showSkeleton}
-      />
+      <ContasBancariasKpis resumo={resumoCaixa} isLoading={showSkeleton} />
 
       <ContasBancariasToolbar
         busca={busca}

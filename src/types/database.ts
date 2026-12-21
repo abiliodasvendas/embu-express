@@ -414,6 +414,8 @@ export interface ContaBancariaComSaldo extends ContaBancaria {
   total_entradas_previstas: number;
   total_saidas_previstas: number;
   total_transacoes: number;
+  total_transferencias_entrada?: number;
+  total_transferencias_saida?: number;
 }
 
 export type StatusFatura = 'PENDENTE' | 'PAGO_PARCIAL' | 'LIQUIDADA' | 'CANCELADA';

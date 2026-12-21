@@ -33,7 +33,7 @@ export function FluxoCaixaDetalhamentoCard({
             <p className="text-[11px] text-muted-foreground mt-0.5">
               {modoVisao === "realizado"
                 ? "Valores que efetivamente entraram e saíram no banco (Regime de Caixa)"
-                : "Previsões esperadas pelo vencimento de faturas e despesas (Regime de Competência)"}
+                : "Realizado até ontem e, a partir de hoje, o que está em aberto pelo vencimento (Regime de Caixa)"}
             </p>
           </div>
           <div className="flex items-center p-1 bg-muted/60 rounded-[14px] border border-border shrink-0 self-start sm:self-auto">
@@ -96,6 +96,7 @@ export function FluxoCaixaDetalhamentoCard({
                   ? ponto.saldo_realizado_acumulado
                   : ponto.saldo_projetado_acumulado;
               const temEventos = ponto.eventos.length > 0;
+              const temMovimentacao = entradas > 0 || saidas > 0;
 
               return (
                 <div
@@ -118,9 +119,9 @@ export function FluxoCaixaDetalhamentoCard({
                             </p>
                           ))}
                         </div>
-                      ) : (
+                      ) : temMovimentacao ? null : (
                         <p className="text-[11px] text-muted-foreground/60 italic">
-                          Sem eventos programados
+                          Sem movimentações
                         </p>
                       )}
                     </div>

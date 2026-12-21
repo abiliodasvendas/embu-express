@@ -53,16 +53,16 @@ export function FluxoCaixaTab({ mes, ano }: FluxoCaixaTabProps) {
         </div>
       ) : (
         <>
-          <FluxoCaixaLiquidezChart
-            curvaDiaria={fluxo?.curva_diaria}
-            isLoading={isLoading}
-            isFetching={isFetching}
-          />
-
           <FluxoCaixaDetalhamentoCard
             curvaDiaria={fluxo?.curva_diaria}
             modoVisao={modoVisao}
             setModoVisao={setModoVisao}
+            isLoading={isLoading}
+            isFetching={isFetching}
+          />
+
+          <FluxoCaixaLiquidezChart
+            curvaDiaria={fluxo?.curva_diaria}
             isLoading={isLoading}
             isFetching={isFetching}
           />

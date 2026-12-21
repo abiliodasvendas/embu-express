@@ -1,18 +1,26 @@
 import { useMemo } from "react";
-import { useHierarchyFilters, useFiltersManager, UseFiltersOptions, useDateRangeFilters, useUrlState } from "./useFilters";
+import { useHierarchyFilters, useFiltersManager, UseFiltersOptions, useUrlState } from "./useFilters";
+import { usePeriodoFilter } from "./usePeriodoFilter";
 import { useOcorrencias, useTiposOcorrencia } from "@/hooks/api/useOcorrencias";
 import { useOccurrenceBusiness } from "../business/useOccurrenceBusiness";
 import { usePermissions } from "../business/usePermissions";
 import { PERMISSIONS } from "@/constants/permissions.enum";
-import { FilterOptions } from "@/types/enums";
-import { endOfMonth, format, startOfMonth } from "date-fns";
+import { FilterOptions, OcorrenciaImpactoFilter } from "@/types/enums";
+import { Periodo } from "../business/periodoHelper";
 
 interface UseOccurrenceViewModelOptions extends UseFiltersOptions {
   usuarioId?: string;
-  mode?: "daily" | "monthly";
-  selectedMonth?: number;
-  selectedYear?: number;
+  periodo?: Periodo;
+  impactoFinanceiro?: boolean;
 }
+
+const OCCURRENCE_FILTER_PARAMS = ["usuario", "data_inicio", "data_fim", "tipo_id", "impacto"];
+
+const impactoFilterToBoolean = (value: string): boolean | undefined => {
+  if (value === OcorrenciaImpactoFilter.FINANCEIRAS) return true;
+  if (value === OcorrenciaImpactoFilter.NAO_FINANCEIRAS) return false;
+  return undefined;
+};
 
 export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = {}) {
   const { usuarioId: initialUsuarioId, ...filterOptions } = options;
@@ -25,24 +33,8 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
     syncWithUrl
   });
 
-  const initialDates = useMemo(() => {
-    if (options.mode === "monthly" && options.selectedMonth && options.selectedYear) {
-      const date = new Date(options.selectedYear, options.selectedMonth - 1, 1);
-      return {
-        start: format(startOfMonth(date), "yyyy-MM-dd"),
-        end: format(endOfMonth(date), "yyyy-MM-dd")
-      };
-    }
-    return {};
-  }, [options.mode, options.selectedMonth, options.selectedYear]);
-
-  const { startDate, setStartDate, endDate, setEndDate } = useDateRangeFilters({
-    startParam: "data_inicio",
-    endParam: "data_fim",
-    syncWithUrl,
-    defaultValueStart: initialDates.start,
-    defaultValueEnd: initialDates.end
-  });
+  const { periodo: periodoFiltro, setPeriodo } = usePeriodoFilter({ syncWithUrl });
+  const periodo = options.periodo ?? periodoFiltro;
 
   const [selectedTipo, setSelectedTipo] = useUrlState<string>({
     key: "tipo_id",
@@ -50,23 +42,36 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
     syncWithUrl
   });
 
-  const manager = useFiltersManager(["usuario", "data_inicio", "data_fim", "tipo_id"], syncWithUrl);
+  const [selectedImpacto, setSelectedImpacto] = useUrlState<string>({
+    key: "impacto",
+    defaultValue: FilterOptions.TODOS,
+    syncWithUrl
+  });
+
+  const { clearFilters, hasActiveFilters } = useFiltersManager(OCCURRENCE_FILTER_PARAMS, syncWithUrl);
   
-  const filters = {
+  const filters = useMemo(() => ({
     selectedUsuario, setSelectedUsuario,
-    startDate, setStartDate,
-    endDate, setEndDate,
+    periodo, setPeriodo,
     selectedTipo, setSelectedTipo,
-    ...manager
-  };
+    selectedImpacto, setSelectedImpacto,
+    clearFilters, hasActiveFilters
+  }), [
+    selectedUsuario, setSelectedUsuario,
+    periodo, setPeriodo,
+    selectedTipo, setSelectedTipo,
+    selectedImpacto, setSelectedImpacto,
+    clearFilters, hasActiveFilters
+  ]);
 
   const canViewAll = can(PERMISSIONS.OCORRENCIAS.VER);
   const finalUsuarioId = initialUsuarioId || (canViewAll ? (filters.selectedUsuario === 'todos' ? undefined : filters.selectedUsuario) : profile?.id);
 
   const { data: rawOccurrences = [], isLoading, isFetching, refetch } = useOcorrencias({
-    data_inicio: initialDates.start || filters.startDate,
-    data_fim: initialDates.end || filters.endDate,
+    data_inicio: periodo.inicio,
+    data_fim: periodo.fim,
     tipo_id: filters.selectedTipo === FilterOptions.TODOS ? undefined : Number(filters.selectedTipo),
+    impacto_financeiro: options.impactoFinanceiro ?? impactoFilterToBoolean(filters.selectedImpacto),
     usuario_id: finalUsuarioId || undefined,
     order: "data_ocorrencia",
     ascending: false,
@@ -83,8 +88,7 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
 
   return useMemo(() => ({
     filters,
-    startDate: filters.startDate,
-    endDate: filters.endDate,
+    periodo,
     occurrences,
     tiposOcorrencia,
     isLoading,
@@ -94,11 +98,11 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
     usuarioId: finalUsuarioId,
     
     refetch,
-    setStartDate: filters.setStartDate,
-    setEndDate: filters.setEndDate,
+    setPeriodo,
     setUsuario: filters.setSelectedUsuario,
-    setTipo: filters.setSelectedTipo
+    setTipo: filters.setSelectedTipo,
+    setImpacto: filters.setSelectedImpacto
   }), [
-    filters, occurrences, tiposOcorrencia, isLoading, isInitialLoading, isFetching, canViewAll, finalUsuarioId, refetch
+    filters, periodo, setPeriodo, occurrences, tiposOcorrencia, isLoading, isInitialLoading, isFetching, canViewAll, finalUsuarioId, refetch
   ]);
 }

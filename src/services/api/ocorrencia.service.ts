@@ -8,6 +8,7 @@ export const ocorrenciaService = {
         data_inicio?: string;
         data_fim?: string;
         tipo_id?: number;
+        impacto_financeiro?: boolean;
         order?: string;
         ascending?: boolean;
     }) {
@@ -17,6 +18,7 @@ export const ocorrenciaService = {
         if (filtros?.data_inicio) params.append("data_inicio", filtros.data_inicio);
         if (filtros?.data_fim) params.append("data_fim", filtros.data_fim);
         if (filtros?.tipo_id) params.append("tipo_id", filtros.tipo_id.toString());
+        if (filtros?.impacto_financeiro !== undefined) params.append("impacto_financeiro", String(filtros.impacto_financeiro));
         if (filtros?.order) params.append("order", filtros.order);
         if (filtros?.ascending !== undefined) params.append("ascending", filtros.ascending.toString());
 

@@ -135,10 +135,8 @@ export default function CollaboratorDetails() {
         >
           <CollaboratorOcorrenciasTab
             colaboradorId={vm.id!}
-            selectedMes={vm.filters.selectedMes}
-            selectedAno={vm.filters.selectedAno}
-            onSelectMes={(mes) => vm.filters.setSelectedMes?.(mes)}
-            onSelectAno={(ano) => vm.filters.setSelectedAno?.(ano)}
+            periodo={vm.ocorrenciasPeriodo}
+            onChangePeriodo={vm.setOcorrenciasPeriodo}
             onRegisterOccurrence={() =>
               vm.openOccurrenceFormDialog({
                 collaboratorId: vm.id,

@@ -20,6 +20,8 @@ import {
 import { useItensColaboradorQuery } from "@/hooks/api/useItensEquipamentos";
 import { useBloqueiosColaborador } from "@/hooks/api/useBloqueiosConvenios";
 import { useCollaboratorActions } from "@/hooks/business/useCollaboratorActions";
+import { getPeriodoDoMes } from "@/hooks/business/periodoHelper";
+import { usePeriodoFilter } from "@/hooks/ui/usePeriodoFilter";
 import { useLayout } from "@/contexts/LayoutContext";
 import { ColaboradorCliente, Usuario } from "@/types/database";
 import { STATUS } from "@/constants/roles";
@@ -172,6 +174,12 @@ export function useCollaboratorDetailsViewModel() {
     anoParam: "ano",
   });
 
+  const [ocorrenciasPeriodoInicial] = useState(() => getPeriodoDoMes(selectedMes, selectedAno));
+  const { periodo: ocorrenciasPeriodo, setPeriodo: setOcorrenciasPeriodo } = usePeriodoFilter({
+    syncWithUrl: false,
+    defaultValue: ocorrenciasPeriodoInicial,
+  });
+
   const { hasActiveFilters: hasDateFilters, clearFilters: clearDateFilters } = useFiltersManager(["mes", "ano"]);
 
   const filters = useMemo(() => ({
@@ -290,6 +298,8 @@ export function useCollaboratorDetailsViewModel() {
     closedLinks,
     activeTab,
     filters,
+    ocorrenciasPeriodo,
+    setOcorrenciasPeriodo,
     pontoVm,
     financeiroVm,
     modoComprovanteRenda,

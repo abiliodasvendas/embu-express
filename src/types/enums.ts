@@ -44,6 +44,22 @@ export enum FilterOptions {
   TODOS = "todos"
 }
 
+export enum OcorrenciaImpactoFilter {
+  FINANCEIRAS = "financeiras",
+  NAO_FINANCEIRAS = "nao_financeiras"
+}
+
+export enum PeriodoPreset {
+  HOJE = "hoje",
+  ONTEM = "ontem",
+  ESTA_SEMANA = "esta_semana",
+  SEMANA_PASSADA = "semana_passada",
+  ESTE_MES = "este_mes",
+  MES_PASSADO = "mes_passado",
+  ULTIMOS_30_DIAS = "ultimos_30_dias",
+  ESTE_ANO = "este_ano"
+}
+
 export enum PontoSide {
   ENTRADA = 'entrada',
   SAIDA = 'saida'

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { BaseDialog } from "@/components/ui/BaseDialog";
 import { cn } from "@/lib/utils";
 import { Ocorrencia } from "@/types/database";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { AlertCircle, ArrowDownCircle, ArrowUpCircle, Briefcase, Calendar, Clock, User, Trash2, Edit2 } from "lucide-react";
 import { LANCAMENTO_TIPO } from "@/constants/financeiro.constants";
@@ -87,7 +87,7 @@ export function OccurrenceDetailsDialog({
             <div className="min-w-0">
               <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Data do Registro</p>
               <p className="text-xs sm:text-sm font-semibold text-foreground mt-0.5">
-                {format(new Date(occurrence.data_ocorrencia), "PPPP", { locale: ptBR })}
+                {format(parseISO(occurrence.data_ocorrencia), "PPPP", { locale: ptBR })}
               </p>
             </div>
           </div>

@@ -1,31 +1,25 @@
 import { OccurrenceView } from "@/components/features/ocorrencias/OccurrenceView";
+import { PeriodoFilter } from "@/components/filters";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { NativeSelect } from "@/components/ui/native-select";
-import { meses } from "@/utils/formatters/constants";
+import { Periodo } from "@/hooks/business/periodoHelper";
 import { History, Plus } from "lucide-react";
 
 interface CollaboratorOcorrenciasTabProps {
   colaboradorId: string;
-  selectedMes: number;
-  selectedAno: number;
-  onSelectMes: (mes: number) => void;
-  onSelectAno: (ano: number) => void;
+  periodo: Periodo;
+  onChangePeriodo: (periodo: Periodo) => void;
   onRegisterOccurrence: () => void;
   onOccurrenceDeleted: () => void;
 }
 
 export function CollaboratorOcorrenciasTab({
   colaboradorId,
-  selectedMes,
-  selectedAno,
-  onSelectMes,
-  onSelectAno,
+  periodo,
+  onChangePeriodo,
   onRegisterOccurrence,
   onOccurrenceDeleted,
 }: CollaboratorOcorrenciasTabProps) {
-  const anosDisponiveis = [new Date().getFullYear(), new Date().getFullYear() - 1];
-
   return (
     <Card className="border-0 shadow-sm rounded-[24px] min-h-[500px]">
       <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between border-b border-border pb-6 pt-6 px-6 sm:px-8 gap-4">
@@ -44,29 +38,7 @@ export function CollaboratorOcorrenciasTab({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <NativeSelect
-            value={String(selectedMes)}
-            onChange={(e) => onSelectMes(Number(e.target.value))}
-            className="w-[130px] h-10 rounded-[18px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs"
-          >
-            {meses.map((label, index) => (
-              <option key={index} value={String(index + 1)}>
-                {label}
-              </option>
-            ))}
-          </NativeSelect>
-
-          <NativeSelect
-            value={String(selectedAno)}
-            onChange={(e) => onSelectAno(Number(e.target.value))}
-            className="w-[94px] h-10 rounded-[18px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs"
-          >
-            {anosDisponiveis.map((ano) => (
-              <option key={ano} value={String(ano)}>
-                {ano}
-              </option>
-            ))}
-          </NativeSelect>
+          <PeriodoFilter value={periodo} onChange={onChangePeriodo} className="w-full sm:w-[300px]" />
 
           <Button
             onClick={onRegisterOccurrence}
@@ -80,9 +52,7 @@ export function CollaboratorOcorrenciasTab({
       <CardContent className="px-8 pb-8 pt-6">
         <OccurrenceView
           usuarioId={colaboradorId}
-          mode="monthly"
-          selectedMonth={selectedMes}
-          selectedYear={selectedAno}
+          periodo={periodo}
           showFilters={false}
           impactoFinanceiro={false}
           onOccurrenceDeleted={onOccurrenceDeleted}

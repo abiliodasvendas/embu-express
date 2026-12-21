@@ -38,6 +38,7 @@ export {
 } from "./ui/useFilters";
 export type { UseFiltersOptions, UseFiltersReturn } from "./ui/useFilters";
 export { useLoadingState } from "./ui/useLoadingState";
+export { usePeriodoFilter } from "./ui/usePeriodoFilter";
 export { useTimeTrackingViewModel } from "./ui/useTimeTrackingViewModel";
 export { useTimeMirrorViewModel } from "./ui/useTimeMirrorViewModel";
 export { useOccurrenceViewModel } from "./ui/useOccurrenceViewModel";

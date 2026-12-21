@@ -1,9 +1,10 @@
 import { UnifiedEmptyState } from "@/components/empty/UnifiedEmptyState";
 import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapper";
 import { Combobox } from "@/components/ui/combobox";
-import { Input } from "@/components/ui/input";
+import { PeriodoFilter } from "@/components/filters";
+import { Periodo } from "@/hooks/business/periodoHelper";
 import { Label } from "@/components/ui/label";
-import { FilterOptions, OccurrenceFormMode } from "@/types/enums";
+import { FilterOptions, OccurrenceFormMode, OcorrenciaImpactoFilter } from "@/types/enums";
 import { safeCloseDialog, useOccurrenceViewModel } from "@/hooks";
 import { History } from "lucide-react";
 import { useLayout } from "@/contexts/LayoutContext";
@@ -16,9 +17,7 @@ import { cn } from "@/lib/utils";
 
 interface OccurrenceViewProps {
   usuarioId?: string;
-  mode?: "daily" | "monthly";
-  selectedMonth?: number;
-  selectedYear?: number;
+  periodo?: Periodo;
   showFilters?: boolean;
   onOccurrenceDeleted?: () => void;
   impactoFinanceiro?: boolean;
@@ -26,9 +25,7 @@ interface OccurrenceViewProps {
 
 export function OccurrenceView({
   usuarioId,
-  mode = "daily",
-  selectedMonth,
-  selectedYear,
+  periodo,
   showFilters = true,
   onOccurrenceDeleted,
   impactoFinanceiro,
@@ -50,9 +47,8 @@ export function OccurrenceView({
 
   const vm = useOccurrenceViewModel({
     usuarioId,
-    mode,
-    selectedMonth,
-    selectedYear,
+    periodo,
+    impactoFinanceiro,
     syncWithUrl: !usuarioId,
   });
 
@@ -98,18 +94,13 @@ export function OccurrenceView({
     });
   };
 
-  const displayOccurrences = useMemo(() => {
-    if (impactoFinanceiro !== undefined) {
-      return (vm.occurrences as Ocorrencia[]).filter((oc) => oc.impacto_financeiro === impactoFinanceiro);
-    }
-    return vm.occurrences as Ocorrencia[];
-  }, [vm.occurrences, impactoFinanceiro]);
+  const displayOccurrences = vm.occurrences as Ocorrencia[];
 
   return (
     <PullToRefreshWrapper onRefresh={async () => { await vm.refetch(); }}>
       <div className="space-y-6">
         {showFilters && (
-          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-3 items-end">
+          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-3 items-end">
             {!usuarioId && (
               <div className="md:col-span-2 space-y-1.5">
                 <Label className="text-xs font-medium text-muted-foreground ml-1">Colaborador</Label>
@@ -142,24 +133,26 @@ export function OccurrenceView({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-muted-foreground ml-1">De</Label>
-              <Input
-                type="date"
-                value={vm.startDate}
-                onChange={(e) => vm.setStartDate(e.target.value)}
-                className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
-              />
-            </div>
+            {impactoFinanceiro === undefined && (
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-muted-foreground ml-1">Financeiro</Label>
+                <Combobox
+                  options={[
+                    { value: FilterOptions.TODOS, label: "Todas" },
+                    { value: OcorrenciaImpactoFilter.FINANCEIRAS, label: "Financeiras" },
+                    { value: OcorrenciaImpactoFilter.NAO_FINANCEIRAS, label: "Não financeiras" },
+                  ]}
+                  value={vm.filters.selectedImpacto || FilterOptions.TODOS}
+                  onSelect={(val) => vm.setImpacto(val || FilterOptions.TODOS)}
+                  placeholder="Filtrar por impacto..."
+                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+                />
+              </div>
+            )}
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-muted-foreground ml-1">Até</Label>
-              <Input
-                type="date"
-                value={vm.endDate}
-                onChange={(e) => vm.setEndDate(e.target.value)}
-                className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
-              />
+            <div className="md:col-span-2 space-y-1.5">
+              <Label className="text-xs font-medium text-muted-foreground ml-1">Período</Label>
+              <PeriodoFilter value={vm.periodo} onChange={vm.setPeriodo} />
             </div>
           </div>
         )}

@@ -8,6 +8,7 @@ export function useOcorrencias(filtros?: {
     data_inicio?: string;
     data_fim?: string;
     tipo_id?: number;
+    impacto_financeiro?: boolean;
     order?: string;
     ascending?: boolean;
 }, options?: Omit<UseQueryOptions<any>, 'queryKey' | 'queryFn'>) {

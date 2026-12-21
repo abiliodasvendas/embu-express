@@ -1,4 +1,5 @@
 import { messages } from "@/constants/messages";
+import { TURNOS_BLOQUEADOS_HOJE_QUERY_KEY } from "./useTurnosBloqueadosHoje";
 import { pontoApi } from "@/services/api/ponto.api";
 import { RegistroPonto, PontoLocation } from "@/types/database";
 import { QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -86,6 +87,7 @@ export function useTogglePonto() {
       toast.success(messages.ponto.sucesso.registrado);
     },
     onError: (error: ApiError) => {
+      queryClient.invalidateQueries({ queryKey: [TURNOS_BLOQUEADOS_HOJE_QUERY_KEY] });
       const message = error.response?.data?.error || error.response?.data?.message || error.message || messages.erro.generico;
       toast.error(messages.ponto.erro.registrar, {
         description: message,

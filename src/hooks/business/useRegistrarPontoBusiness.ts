@@ -5,6 +5,7 @@ import { useProfile } from "./useProfile";
 import { useMemo } from "react";
 import { getLocalDate } from "@/utils/date";
 import { useTogglePonto, useIniciarPausa, useFinalizarPausa } from "../api/usePontoMutations";
+import { useTurnosBloqueadosHoje } from "../api/useTurnosBloqueadosHoje";
 import { RegistroPonto, ColaboradorCliente, Pausa } from "@/types/database";
 
 export function useRegistrarPontoBusiness() {
@@ -31,10 +32,13 @@ export function useRegistrarPontoBusiness() {
         refetchOnWindowFocus: true,
     });
 
+    const { data: turnosBloqueadosHoje, refetch: refetchTurnosBloqueados } = useTurnosBloqueadosHoje(user?.id);
+
     const refetch = async () => {
         await Promise.all([
             refetchPonto(),
-            refreshProfile()
+            refreshProfile(),
+            refetchTurnosBloqueados()
         ]);
     };
 
@@ -56,6 +60,7 @@ export function useRegistrarPontoBusiness() {
         isLoadingPonto,
         activeLinks,
         hasShifts,
+        turnosBloqueadosHoje,
         refetch,
         togglePonto,
         iniciarPausa,

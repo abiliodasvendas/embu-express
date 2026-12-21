@@ -12,15 +12,20 @@ import { useDeleteOcorrencia } from "@/hooks/api/useOcorrenciaMutations";
 import { ocorrenciaService } from "@/services/api/ocorrencia.service";
 import { PONTO_STATUS_UI_CONFIG } from "@/config/ponto-ui";
 import { cn } from "@/lib/utils";
+import { TIPO_OCORRENCIA_SEM_ATIVIDADE } from "@/constants/ponto";
+import { AusenciaManual, AusenciaManualTurnoPayload, ResumoTentativasTurno } from "@/types/ponto-bloqueio";
+import { buscarResumoTentativasDoTurno, isAusenciaManualDoTurno } from "@/hooks/business/pontoBloqueioHelper";
+import { getLocalDate } from "@/utils/date";
 
 interface TimeTrackingListProps {
   records: RegistroPonto[];
   date: Date;
   showClient?: boolean;
   showActions?: boolean;
-  manualAbsenceIds?: string[];
-  addManualAbsence?: { mutateAsync: (id: string) => Promise<unknown> };
-  removeManualAbsence?: { mutateAsync: (id: string) => Promise<unknown> };
+  ausenciasManuais?: AusenciaManual[];
+  resumoTentativasPorTurno?: Record<string, ResumoTentativasTurno>;
+  addManualAbsence?: { mutateAsync: (payload: AusenciaManualTurnoPayload) => Promise<unknown> };
+  removeManualAbsence?: { mutateAsync: (payload: AusenciaManualTurnoPayload) => Promise<unknown> };
 }
 
 interface TimeTrackingItemProps {
@@ -33,6 +38,8 @@ interface TimeTrackingItemProps {
   onDelete: (record: RegistroPonto) => void;
   onMarkAbsent: (record: RegistroPonto) => void;
   isManuallyAbsent: boolean;
+  isInicioBloqueado: boolean;
+  resumoTentativas: ResumoTentativasTurno | null;
 }
 
 function TimeTrackingItem({
@@ -44,7 +51,9 @@ function TimeTrackingItem({
   onEdit,
   onDelete,
   onMarkAbsent,
-  isManuallyAbsent
+  isManuallyAbsent,
+  isInicioBloqueado,
+  resumoTentativas
 }: TimeTrackingItemProps) {
   const actions = useTimeRecordActions({
     record,
@@ -65,6 +74,8 @@ function TimeTrackingItem({
       showActions={showActions}
       showClient={showClient}
       isManual={isManuallyAbsent}
+      isInicioBloqueado={isInicioBloqueado}
+      resumoTentativas={resumoTentativas}
     />
   );
 }
@@ -74,7 +85,8 @@ export function TimeTrackingList({
   date,
   showClient = false,
   showActions = true,
-  manualAbsenceIds = [],
+  ausenciasManuais = [],
+  resumoTentativasPorTurno = {},
   addManualAbsence,
   removeManualAbsence
 }: TimeTrackingListProps) {
@@ -119,66 +131,71 @@ export function TimeTrackingList({
     });
   };
 
+  const getTurnoDoRegistro = (record: RegistroPonto): number | null =>
+    record.colaborador_cliente_id ?? record.colaborador_cliente?.id ?? null;
+
+  const isAusenteNoTurno = (record: RegistroPonto): boolean =>
+    isAusenciaManualDoTurno(ausenciasManuais, record.usuario_id, getTurnoDoRegistro(record));
+
+  const removerOcorrenciasSemAtividade = async (record: RegistroPonto, tipoId: number, colaboradorClienteId: number | null) => {
+    const ocorrencias = await ocorrenciaService.listOcorrencias({
+      usuario_id: record.usuario_id,
+      colaborador_cliente_id: colaboradorClienteId ?? undefined,
+      data_inicio: record.data_referencia,
+      data_fim: record.data_referencia,
+      tipo_id: tipoId
+    });
+
+    for (const ocorrencia of ocorrencias ?? []) {
+      if (ocorrencia.id) await deleteOcorrencia(ocorrencia.id);
+    }
+  };
+
   const handleMarkAbsent = async (record: RegistroPonto) => {
     if (!addManualAbsence || !removeManualAbsence || !record.usuario_id) return;
 
     const tipoSemAtividade = tiposOcorrencia.find(
-      (t) =>
-        t.descricao.toLowerCase().includes("sem atividade") ||
-        t.descricao.toLowerCase().includes("falta")
+      (t) => t.descricao.trim().toUpperCase() === TIPO_OCORRENCIA_SEM_ATIVIDADE
     );
+    const colaboradorClienteId = getTurnoDoRegistro(record);
+    const payload: AusenciaManualTurnoPayload = { usuarioId: record.usuario_id, colaboradorClienteId };
 
-    const isAbsent = manualAbsenceIds.includes(record.usuario_id);
-    if (isAbsent) {
+    if (isAusenteNoTurno(record)) {
       if (tipoSemAtividade) {
         try {
-          const ocorrenciasExistentes = await ocorrenciaService.listOcorrencias({
-            usuario_id: record.usuario_id,
-            data_inicio: record.data_referencia,
-            data_fim: record.data_referencia,
-            tipo_id: tipoSemAtividade.id
-          });
-
-          if (ocorrenciasExistentes && ocorrenciasExistentes.length > 0) {
-            const oId = ocorrenciasExistentes[0].id;
-            if (oId) {
-              await deleteOcorrencia(oId);
-            }
-          }
+          await removerOcorrenciasSemAtividade(record, tipoSemAtividade.id, colaboradorClienteId);
         } catch (error) {
           console.error("Erro ao remover ocorrência automática:", error);
         }
       }
 
       try {
-        await removeManualAbsence.mutateAsync(record.usuario_id);
+        await removeManualAbsence.mutateAsync(payload);
       } catch (error) {
         console.error("Erro ao remover ausência manual:", error);
       }
-    } else {
-      const defaultTipoId = tipoSemAtividade ? String(tipoSemAtividade.id) : "";
-
-      openOccurrenceFormDialog({
-        collaboratorId: record.usuario_id,
-        mode: OccurrenceFormMode.GENERAL,
-        defaultValues: {
-          colaborador_id: record.usuario_id,
-          tipo_id: defaultTipoId,
-          data_ocorrencia: record.data_referencia || new Date().toISOString().split("T")[0],
-          colaborador_cliente_id: record.colaborador_cliente?.id
-            ? String(record.colaborador_cliente.id)
-            : "none",
-          observacao: "",
-          impacto_financeiro: false
-        },
-        onSuccess: async () => {
-          if (record.usuario_id) {
-            await addManualAbsence.mutateAsync(record.usuario_id);
-          }
-        }
-      });
+      return;
     }
+
+    openOccurrenceFormDialog({
+      collaboratorId: record.usuario_id,
+      mode: OccurrenceFormMode.GENERAL,
+      travarTurnoEData: true,
+      defaultValues: {
+        colaborador_id: record.usuario_id,
+        tipo_id: tipoSemAtividade ? String(tipoSemAtividade.id) : "",
+        data_ocorrencia: record.data_referencia || getLocalDate(),
+        colaborador_cliente_id: colaboradorClienteId ? String(colaboradorClienteId) : "none",
+        observacao: "",
+        impacto_financeiro: false
+      },
+      onSuccess: async () => {
+        await addManualAbsence.mutateAsync(payload);
+      }
+    });
   };
+
+  const hoje = getLocalDate();
 
   const statusOrder = [
     { key: ManagementStatus.LATE, label: "Atrasados" },
@@ -229,9 +246,9 @@ export function TimeTrackingList({
                   onEdit={handleEdit}
                   onDelete={handleDelete}
                   onMarkAbsent={handleMarkAbsent}
-                  isManuallyAbsent={
-                    record.usuario_id ? manualAbsenceIds.includes(record.usuario_id) : false
-                  }
+                  isManuallyAbsent={isAusenteNoTurno(record)}
+                  isInicioBloqueado={showActions && isAusenteNoTurno(record) && record.data_referencia >= hoje}
+                  resumoTentativas={buscarResumoTentativasDoTurno(resumoTentativasPorTurno, record.usuario_id, getTurnoDoRegistro(record))}
                 />
               ))}
             </div>

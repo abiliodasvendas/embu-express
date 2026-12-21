@@ -2,22 +2,24 @@ import { useMemo } from 'react';
 import { getManagementStatus } from '@/utils/ponto';
 import { ManagementStatus } from '@/types/enums';
 import { RegistroPonto, Usuario, ColaboradorCliente } from '@/types/database';
+import { AusenciaManual } from '@/types/ponto-bloqueio';
+import { isAusenciaManualDoTurno } from './pontoBloqueioHelper';
 
 interface UseTimeTrackingBusinessProps {
     records: RegistroPonto[] | undefined;
     date: Date;
     collaborators?: Usuario[];
-    manualAbsenceIds?: string[];
+    ausenciasManuais?: AusenciaManual[];
 }
 
-export function useTimeTrackingBusiness({ records, date, collaborators, manualAbsenceIds = [] }: UseTimeTrackingBusinessProps) {
+export function useTimeTrackingBusiness({ records, date, collaborators, ausenciasManuais = [] }: UseTimeTrackingBusinessProps) {
     // 1. Process records with unified management status and enriched collaborator data
     const processedRecords = useMemo(() => {
         return records?.map(r => {
             const collaborator = collaborators?.find(c => c.id === r.usuario_id);
             
-            // Se o usuário está marcado manualmente como ausente e não tem entrada registrada, forçamos o status ABSENT
-            const isManuallyAbsent = manualAbsenceIds.includes(r.usuario_id) && !r.entrada_hora;
+            const colaboradorClienteId = r.colaborador_cliente_id ?? r.colaborador_cliente?.id ?? null;
+            const isManuallyAbsent = isAusenciaManualDoTurno(ausenciasManuais, r.usuario_id, colaboradorClienteId) && !r.entrada_hora;
             const status = isManuallyAbsent 
                 ? ManagementStatus.ABSENT 
                 : getManagementStatus(r, date) as ManagementStatus;
@@ -30,7 +32,7 @@ export function useTimeTrackingBusiness({ records, date, collaborators, manualAb
                 isManual: isManuallyAbsent
             };
         }) || [];
-    }, [records, date, collaborators, manualAbsenceIds]);
+    }, [records, date, collaborators, ausenciasManuais]);
 
     // 2. Calculate KPI counts
     const kpiCounts = useMemo(() => {

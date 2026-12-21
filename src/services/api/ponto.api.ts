@@ -1,5 +1,6 @@
 import { RegistroPonto, Pausa, PontoLocation } from "@/types/database";
 import { EspelhoPontoMensal } from "@/types/ponto-relatorio";
+import { AusenciaManual, AusenciaManualTurnoPayload, TentativaInicioBloqueada, TurnosBloqueados } from "@/types/ponto-bloqueio";
 import { apiClient } from "./client";
 
 export const pontoApi = {
@@ -36,14 +37,19 @@ export const pontoApi = {
   getById: (id: number): Promise<RegistroPonto> =>
     apiClient.get(`/pontos/${id}`).then(res => res.data),
 
-  // AUSÊNCIAS MANUAIS (CACHE EM MEMÓRIA)
-  listManualAbsences: (date: string): Promise<string[]> =>
+  listManualAbsences: (date: string): Promise<AusenciaManual[]> =>
     apiClient.get(`/pontos/manual-absence`, { params: { date } }).then(res => res.data),
 
-  addManualAbsence: (date: string, userId: string): Promise<void> =>
-    apiClient.post(`/pontos/manual-absence`, { date, userId }).then(res => res.data),
+  addManualAbsence: (date: string, { usuarioId, colaboradorClienteId }: AusenciaManualTurnoPayload): Promise<void> =>
+    apiClient.post(`/pontos/manual-absence`, { date, userId: usuarioId, colaboradorClienteId }).then(res => res.data),
 
-  removeManualAbsence: (date: string, userId: string): Promise<void> =>
-    apiClient.delete(`/pontos/manual-absence`, { params: { date, userId } }).then(res => res.data),
+  removeManualAbsence: (date: string, { usuarioId, colaboradorClienteId }: AusenciaManualTurnoPayload): Promise<void> =>
+    apiClient.delete(`/pontos/manual-absence`, { params: { date, userId: usuarioId, colaboradorClienteId: colaboradorClienteId ?? undefined } }).then(res => res.data),
+
+  getTurnosBloqueadosHoje: (usuarioId: string): Promise<TurnosBloqueados> =>
+    apiClient.get(`/pontos/bloqueios-hoje`, { params: { usuarioId } }).then(res => res.data),
+
+  listTentativasBloqueadas: (date: string): Promise<TentativaInicioBloqueada[]> =>
+    apiClient.get(`/pontos/tentativas-bloqueadas`, { params: { date } }).then(res => res.data),
 };
 

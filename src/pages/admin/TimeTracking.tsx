@@ -1,6 +1,8 @@
 import { TimeTrackingList } from "@/components/features/timetracking/TimeTrackingList";
 import { TimeTrackingToolbar } from "@/components/features/timetracking/TimeTrackingToolbar";
 import { TimeTrackingKpiFilters } from "@/components/features/timetracking/TimeTrackingKpiFilters";
+import { NotificacaoTentativasBanner } from "@/components/features/timetracking/NotificacaoTentativasBanner";
+import { useAlertaTentativasBloqueadas } from "@/hooks/ui/useAlertaTentativasBloqueadas";
 import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapper";
 import { ListSkeleton } from "@/components/skeletons";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
@@ -17,6 +19,8 @@ export default function TimeTracking() {
         syncWithUrl: true,
         isAdmin: true
     });
+
+    const alertaTentativas = useAlertaTentativasBloqueadas(true);
 
     const { seconds: countdown, reset: resetCountdown } = useCountdown({
         initialSeconds: 15,
@@ -37,6 +41,11 @@ export default function TimeTracking() {
     return (
         <PullToRefreshWrapper onRefresh={handleRefresh}>
             <div className="space-y-6 pb-12">
+                <NotificacaoTentativasBanner
+                    permissao={alertaTentativas.permissao}
+                    onAtivar={alertaTentativas.solicitarPermissao}
+                />
+
                 <TimeTrackingToolbar
                     date={vm.date}
                     onDateChange={vm.setDate}
@@ -80,7 +89,8 @@ export default function TimeTracking() {
                                 records={vm.filteredRecords}
                                 date={vm.date}
                                 showClient={true}
-                                manualAbsenceIds={vm.manualAbsenceIds}
+                                ausenciasManuais={vm.ausenciasManuais}
+                                resumoTentativasPorTurno={vm.resumoTentativasPorTurno}
                                 addManualAbsence={vm.addManualAbsence}
                                 removeManualAbsence={vm.removeManualAbsence}
                             />

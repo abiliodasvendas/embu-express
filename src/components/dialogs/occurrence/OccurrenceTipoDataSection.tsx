@@ -9,12 +9,14 @@ interface OccurrenceTipoDataSectionProps {
   control: Control<OccurrenceFormData>;
   tipos: Array<{ id: number; descricao: string }>;
   links: ColaboradorCliente[];
+  travarTurnoEData?: boolean;
 }
 
 export function OccurrenceTipoDataSection({
   control,
   tipos,
   links,
+  travarTurnoEData = false,
 }: OccurrenceTipoDataSectionProps) {
   return (
     <>
@@ -58,6 +60,7 @@ export function OccurrenceTipoDataSection({
                 <Input
                   type="date"
                   {...field}
+                  disabled={travarTurnoEData}
                   className="h-11 rounded-[18px] bg-background border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
                 />
               </FormControl>
@@ -81,6 +84,7 @@ export function OccurrenceTipoDataSection({
                 onChange={(e) =>
                   field.onChange(e.target.value === "none" ? null : e.target.value)
                 }
+                disabled={travarTurnoEData}
                 className="h-11 rounded-[18px] bg-background border-border shadow-xs text-xs sm:text-sm font-semibold"
               >
                 <option value="none">Geral (Avulsa)</option>

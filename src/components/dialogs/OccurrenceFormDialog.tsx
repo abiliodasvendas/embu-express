@@ -19,6 +19,7 @@ interface OccurrenceFormDialogProps {
   onSuccess?: () => void;
   defaultValues?: Partial<OccurrenceFormData> & { id?: number };
   mode?: OccurrenceFormMode;
+  travarTurnoEData?: boolean;
 }
 
 export function OccurrenceFormDialog({
@@ -28,6 +29,7 @@ export function OccurrenceFormDialog({
   onSuccess,
   defaultValues,
   mode,
+  travarTurnoEData = false,
 }: OccurrenceFormDialogProps) {
   const {
     form,
@@ -73,6 +75,7 @@ export function OccurrenceFormDialog({
               control={form.control}
               tipos={tipos}
               links={links}
+              travarTurnoEData={travarTurnoEData}
             />
 
             <OccurrenceFinanceiroSection

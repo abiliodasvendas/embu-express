@@ -72,6 +72,7 @@ export interface OpenOccurrenceFormProps {
   onSuccess?: () => void;
   defaultValues?: Partial<OccurrenceFormData> & { id?: number };
   mode?: OccurrenceFormMode;
+  travarTurnoEData?: boolean;
 }
 
 export interface OpenOccurrenceDetailsProps {

@@ -38,3 +38,10 @@ export function onlyNumbers(value: string | number | null | undefined): string {
   return value.toString().replace(/\D/g, "");
 }
 
+
+export function interpolarMensagem(template: string, valores: Record<string, string | number>): string {
+  return Object.entries(valores).reduce(
+    (texto, [chave, valor]) => texto.split(`{${chave}}`).join(String(valor)),
+    template
+  );
+}

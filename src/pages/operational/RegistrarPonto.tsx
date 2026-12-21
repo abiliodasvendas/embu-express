@@ -156,9 +156,17 @@ export default function RegistrarPonto() {
                                                 </NativeSelect>
                                             </div>
 
+                                            {vm.isTurnoSelecionadoBloqueado && (
+                                                <Banner
+                                                    variant="destructive"
+                                                    title={messages.ponto.bloqueio.inicioBloqueadoTitulo}
+                                                    description={messages.ponto.bloqueio.inicioBloqueadoDescricao}
+                                                />
+                                            )}
+
                                             <Button
                                                 onClick={vm.handleToggle}
-                                                disabled={vm.isProcessing || !vm.selectedLinkId}
+                                                disabled={vm.isProcessing || !vm.selectedLinkId || vm.isTurnoSelecionadoBloqueado}
                                                 className="w-full h-11 rounded-[18px] flex items-center justify-center gap-2 font-medium"
                                             >
                                                 {vm.isProcessing ? (

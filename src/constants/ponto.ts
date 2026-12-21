@@ -35,3 +35,5 @@ export const PONTO_SIDE = {
   ENTRADA: 'entrada',
   SAIDA: 'saida',
 } as const;
+
+export const TIPO_OCORRENCIA_SEM_ATIVIDADE = "SEM ATIVIDADE";

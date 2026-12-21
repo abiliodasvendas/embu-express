@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { StatusPonto } from "@/types/enums";
 import { useRegistrarPontoBusiness } from "../business/useRegistrarPontoBusiness";
+import { isTurnoBloqueado } from "../business/pontoBloqueioHelper";
 import { usePermissions } from "../business/usePermissions";
 import { useGeolocation } from "../ui/useGeolocation";
 import { useLayout } from "@/contexts/LayoutContext";
@@ -125,6 +126,11 @@ export function useRegistrarPontoViewModel() {
             entradaKm
         };
     }, [pontoAtivo]);
+
+    const isTurnoSelecionadoBloqueado = useMemo(
+        () => isTurnoBloqueado(business.turnosBloqueadosHoje, selectedLinkId),
+        [business.turnosBloqueadosHoje, selectedLinkId]
+    );
 
     const status = useMemo((): StatusPonto => {
         if (!pontoAtivo || pontoAtivo.saida_hora) return StatusPonto.AGUARDANDO;
@@ -252,7 +258,7 @@ export function useRegistrarPontoViewModel() {
             if (isMotoboy) {
                 const lastKm = lastKmData.data?.km || 0;
                 let title = "Início de Turno";
-                let description = "Informe o KM da moto.";
+                const description = "Informe o KM da moto.";
 
                 if (actionType === 'toggle') {
                     title = status === StatusPonto.AGUARDANDO ? "Início de Turno" : "Fim de Turno";
@@ -313,6 +319,7 @@ export function useRegistrarPontoViewModel() {
         business,
         pontoAtivo,
         isMotoboy,
+        isTurnoSelecionadoBloqueado,
 
         // Actions
         handleToggle: () => handleAction('toggle'),

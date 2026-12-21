@@ -7,7 +7,10 @@ import { RegistroPonto } from "@/types/database";
 import { ActionItem } from "@/types/actions";
 import { ManagementStatus } from "@/types/enums";
 import { formatMinutes, formatTime, getManagementStatus } from "@/utils/ponto";
-import { Clock } from "lucide-react";
+import { Clock, Lock } from "lucide-react";
+import { messages } from "@/constants/messages";
+import { ResumoTentativasTurno } from "@/types/ponto-bloqueio";
+import { interpolarMensagem } from "@/utils/string";
 
 interface TimeRecordCardProps {
   record: RegistroPonto & { mgtStatus?: ManagementStatus };
@@ -17,6 +20,8 @@ interface TimeRecordCardProps {
   showActions?: boolean;
   showClient?: boolean;
   isManual?: boolean;
+  isInicioBloqueado?: boolean;
+  resumoTentativas?: ResumoTentativasTurno | null;
 }
 
 export function TimeRecordCard({
@@ -26,7 +31,9 @@ export function TimeRecordCard({
   actions = [],
   showActions = true,
   showClient = false,
-  isManual = false
+  isManual = false,
+  isInicioBloqueado = false,
+  resumoTentativas = null
 }: TimeRecordCardProps) {
   const mStatus = record.mgtStatus || getManagementStatus(record, date);
   const config = PONTO_STATUS_UI_CONFIG[mStatus as ManagementStatus];
@@ -83,9 +90,15 @@ export function TimeRecordCard({
               <Badge className={cn("text-[9px] uppercase font-bold px-2 py-0.5 rounded-[8px] border-none shrink-0", config.bg, config.color)}>
                 {config.label}
               </Badge>
-              {isManual && mStatus === ManagementStatus.ABSENT && (
+              {isManual && mStatus === ManagementStatus.ABSENT && !isInicioBloqueado && (
                 <Badge variant="outline" className="text-[9px] font-semibold bg-muted text-muted-foreground border-border px-1.5 py-0.5 rounded-[6px] shrink-0">
-                  MANUAL
+                  {messages.ponto.bloqueio.seloManual}
+                </Badge>
+              )}
+              {isInicioBloqueado && mStatus === ManagementStatus.ABSENT && (
+                <Badge className="text-[9px] font-semibold bg-foreground text-background border-none px-1.5 py-0.5 rounded-[6px] shrink-0 gap-1">
+                  <Lock className="h-2.5 w-2.5" />
+                  {messages.ponto.bloqueio.seloBloqueado}
                 </Badge>
               )}
             </div>
@@ -108,6 +121,17 @@ export function TimeRecordCard({
           </div>
         </div>
       </div>
+
+      {resumoTentativas && (
+        <div className="rounded-[14px] bg-destructive/10 border border-destructive/20 px-2.5 py-1.5 mt-3">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-destructive">
+            {interpolarMensagem(messages.ponto.bloqueio.seloTentativas, {
+              quantidade: resumoTentativas.quantidade,
+              hora: formatTime(resumoTentativas.ultimaTentativaEm)
+            })}
+          </p>
+        </div>
+      )}
 
       {record.entrada_hora && record.saida_hora && (
         <div className="rounded-[14px] bg-muted/40 border border-border/60 p-2.5 flex items-center justify-between mt-3">

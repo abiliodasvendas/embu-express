@@ -12,6 +12,8 @@ import { useTimeRecords } from '../api/useTimeRecords';
 import { usePublicTimeTracking, usePublicCollaborators } from '../api/usePublicClient';
 import { safeCloseDialog } from './useDialogClose';
 import { useManualAbsences } from '../api/useManualAbsences';
+import { useTentativasBloqueadas } from '../api/useTentativasBloqueadas';
+import { resumirTentativasPorTurno } from '../business/pontoBloqueioHelper';
 
 interface UseTimeTrackingViewModelProps {
     uuid?: string;
@@ -63,7 +65,9 @@ export function useTimeTrackingViewModel({
         searchTerm: searchTerm
     });
 
-    const { manualAbsenceIds, addManualAbsence, removeManualAbsence, isLoading: isManualAbsenceLoading } = useManualAbsences(date);
+    const { ausenciasManuais, addManualAbsence, removeManualAbsence, isLoading: isManualAbsenceLoading } = useManualAbsences(date, !uuid);
+    const { data: tentativasBloqueadas = [] } = useTentativasBloqueadas(formattedDateString, isAdmin && !uuid);
+    const resumoTentativasPorTurno = useMemo(() => resumirTentativasPorTurno(tentativasBloqueadas), [tentativasBloqueadas]);
 
     const { data: publicRecords, isLoading: isPublicLoading, isFetching: isPublicFetching, refetch: refetchPublic } = usePublicTimeTracking(uuid, formattedDateString);
     const { data: publicCollabs } = usePublicCollaborators(uuid);
@@ -82,7 +86,7 @@ export function useTimeTrackingViewModel({
         records,
         date,
         collaborators,
-        manualAbsenceIds
+        ausenciasManuais
     });
 
     const activeParams = ["search", "usuario", "cliente", "turno"];
@@ -203,7 +207,8 @@ export function useTimeTrackingViewModel({
         dynamicKpiCounts,
         uniqueShifts,
         collaborators,
-        manualAbsenceIds,
+        ausenciasManuais,
+        resumoTentativasPorTurno,
 
         isLoading,
         isInitialLoading,

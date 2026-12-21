@@ -1,7 +1,7 @@
-import { ArrowDownLeft, ArrowUpRight, Scale, TrendingUp } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Scale } from "lucide-react";
 import { formatCurrency } from "@/utils/formatters/currency";
 import { IndicadoresCaixa } from "@/types/database";
-import { obterTomPorSinal, obterTomSaldo } from "@/hooks/business/caixaHelper";
+import { obterTomPorSinal } from "@/hooks/business/caixaHelper";
 import { KpiCaixaCard } from "./KpiCaixaCard";
 
 interface IndicadoresCaixaCardsProps {
@@ -11,7 +11,6 @@ interface IndicadoresCaixaCardsProps {
 
 export function IndicadoresCaixaCards({ indicadores, isLoading }: IndicadoresCaixaCardsProps) {
   const resultado = indicadores?.resultado_do_mes ?? 0;
-  const saldoPrevisto = indicadores?.saldo_previsto_fim_mes ?? 0;
 
   return (
     <>
@@ -36,14 +35,6 @@ export function IndicadoresCaixaCards({ indicadores, isLoading }: IndicadoresCai
         detalhe="Entrou − saiu"
         icone={Scale}
         tom={obterTomPorSinal(resultado)}
-        isLoading={isLoading}
-      />
-      <KpiCaixaCard
-        titulo="Saldo Previsto no Fim do Mês"
-        valor={saldoPrevisto}
-        detalhe="Saldo + falta receber − falta pagar"
-        icone={TrendingUp}
-        tom={obterTomSaldo(saldoPrevisto)}
         isLoading={isLoading}
       />
     </>

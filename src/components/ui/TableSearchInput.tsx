@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/ui/useDebounce";
 import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 
 interface TableSearchInputProps {
   value: string;
@@ -42,7 +43,7 @@ export function TableSearchInput({
         value={internalValue}
         onChange={(e) => setInternalValue(e.target.value)}
         placeholder={placeholder}
-        className="pl-9 pr-8 h-10 rounded-[14px] bg-card border-border shadow-xs text-xs font-medium placeholder:text-muted-foreground/70 focus:bg-background focus:border-primary transition-all"
+        className={cn(FILTER_CONTROL_CLASSNAME, "pl-9 pr-8 placeholder:text-muted-foreground/70")}
       />
       {internalValue && (
         <button

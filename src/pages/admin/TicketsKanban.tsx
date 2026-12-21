@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useLayout } from "@/contexts/LayoutContext";
 import { useTickets } from "@/hooks/api/useTickets";
@@ -253,7 +254,7 @@ export default function TicketsKanban() {
                   placeholder="Buscar por título ou descrição..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary placeholder:text-muted-foreground"
+                  className={cn(FILTER_CONTROL_CLASSNAME, "pl-10")}
                 />
                 {searchTerm && (
                   <button
@@ -269,7 +270,7 @@ export default function TicketsKanban() {
                 <NativeSelect
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value as TicketType | "ALL")}
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   <option value="ALL">Todos os Tipos</option>
                   <option value={TicketType.BUG}>{TICKET_TYPE_LABELS[TicketType.BUG]}</option>
@@ -282,7 +283,7 @@ export default function TicketsKanban() {
                 <NativeSelect
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value as TicketPriority | "ALL")}
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   <option value="ALL">Todas Prioridades</option>
                   <option value={TicketPriority.LOW}>{TICKET_PRIORITY_LABELS[TicketPriority.LOW]}</option>

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { TimeMirrorView } from "@/components/features/ponto/TimeMirrorView";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,7 +57,7 @@ export function CollaboratorPontoTab({
           <NativeSelect
             value={String(selectedMes)}
             onChange={(e) => onSelectMes(Number(e.target.value))}
-            className="w-[130px] h-10 rounded-[18px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[130px]")}
           >
             {meses.map((label, index) => (
               <option key={index} value={String(index + 1)}>
@@ -67,7 +69,7 @@ export function CollaboratorPontoTab({
           <NativeSelect
             value={String(selectedAno)}
             onChange={(e) => onSelectAno(Number(e.target.value))}
-            className="w-[94px] h-10 rounded-[18px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[94px]")}
           >
             {anosDisponiveis.map((ano) => (
               <option key={ano} value={String(ano)}>
@@ -80,7 +82,7 @@ export function CollaboratorPontoTab({
             value={selectedShift || ""}
             onChange={(e) => onSelectShift(e.target.value)}
             disabled={availableShifts.length === 0}
-            className="w-auto min-w-[180px] max-w-[260px] h-10 rounded-[18px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs truncate"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-auto min-w-[180px] max-w-[260px] truncate")}
           >
             <option value="">
               {availableShifts.length === 0 ? "Sem turnos" : "Todos os turnos"}
@@ -95,7 +97,7 @@ export function CollaboratorPontoTab({
           <Button
             onClick={() => window.print()}
             variant="outline"
-            className="h-10 rounded-[18px] flex items-center gap-1.5 border-border text-foreground hover:bg-muted/50 font-medium text-xs px-3.5 shadow-xs select-none"
+            className="h-11 rounded-[18px] flex items-center gap-1.5 border-border text-foreground hover:bg-muted/50 font-medium text-xs px-3.5 shadow-xs select-none"
             title="Imprimir ou Salvar PDF"
           >
             <Printer className="h-4 w-4 text-muted-foreground" />

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Wallet } from "lucide-react";
 import { NativeSelect } from "@/components/ui/native-select";
 import { meses } from "@/utils/formatters/constants";
@@ -36,7 +38,7 @@ export function FechamentoHeader({
         <NativeSelect
           value={String(selectedMes)}
           onChange={(e) => onMesChange(Number(e.target.value))}
-          className="h-11 flex-1 sm:w-[150px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "flex-1 sm:w-[150px]")}
         >
           {meses.map((label, index) => (
             <option key={index + 1} value={String(index + 1)}>
@@ -48,7 +50,7 @@ export function FechamentoHeader({
         <NativeSelect
           value={String(selectedAno)}
           onChange={(e) => onAnoChange(Number(e.target.value))}
-          className="h-11 w-[90px] sm:w-[110px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[90px] sm:w-[110px]")}
         >
           {[anoAtual, anoAtual - 1].map((ano) => (
             <option key={ano} value={String(ano)}>

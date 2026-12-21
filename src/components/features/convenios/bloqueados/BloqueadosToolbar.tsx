@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -27,7 +29,7 @@ export function BloqueadosToolbar({
           placeholder="Buscar por colaborador..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="pl-10 h-11 rounded-[18px] text-sm bg-card border-border focus:bg-white focus:border-primary transition-all font-normal shadow-xs"
+          className={cn(FILTER_CONTROL_CLASSNAME, "pl-10")}
         />
         {searchTerm && (
           <button
@@ -43,7 +45,7 @@ export function BloqueadosToolbar({
         <NativeSelect
           value={filtroConvenio}
           onChange={(e) => onFiltroConvenioChange(e.target.value)}
-          className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+          className={FILTER_CONTROL_CLASSNAME}
         >
           <option value="TODOS">Todas as Restrições</option>
           <option value="GERAL">Somente Bloqueio Geral</option>

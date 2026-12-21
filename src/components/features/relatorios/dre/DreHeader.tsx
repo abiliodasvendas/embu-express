@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Building2, Plus } from "lucide-react";
@@ -70,7 +71,7 @@ export function DreHeader({
           <NativeSelect
             value={selectedEmpresaId}
             onChange={(e) => onEmpresaChange(e.target.value)}
-            className="h-10 rounded-[14px] bg-background border-border text-xs font-medium focus:border-primary shadow-xs"
+            className={FILTER_CONTROL_CLASSNAME}
           >
             <option value="todas">Consolidado (Holding - 4 CNPJs)</option>
             {empresas.map((emp) => (
@@ -83,7 +84,7 @@ export function DreHeader({
 
         <Button
           onClick={onNovaDespesa}
-          className="h-10 px-3.5 gap-1.5 bg-primary hover:bg-primary-hover text-primary-foreground rounded-[14px] shadow-xs text-xs font-semibold"
+          className="h-11 px-3.5 gap-1.5 bg-primary hover:bg-primary-hover text-primary-foreground rounded-[18px] shadow-xs text-xs font-semibold"
         >
           <Plus className="h-4 w-4" />
           <span>Lançar Despesa</span>

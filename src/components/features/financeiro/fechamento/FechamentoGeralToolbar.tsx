@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import {
@@ -34,7 +35,7 @@ export function FechamentoGeralToolbar({
           onChange={(e) =>
             onStatusCadastroFilterChange(e.target.value as StatusCadastroFilter)
           }
-          className="h-10 rounded-[14px] bg-card border-border shadow-xs text-xs font-medium"
+          className={FILTER_CONTROL_CLASSNAME}
         >
           <option value="todos">Todos</option>
           <option value="ativo">Ativos</option>
@@ -51,7 +52,7 @@ export function FechamentoGeralToolbar({
           onChange={(e) =>
             onAdiantamentoFilterChange(e.target.value as StatusAdiantamentoFilter)
           }
-          className="h-10 rounded-[14px] bg-card border-border shadow-xs text-xs font-medium"
+          className={FILTER_CONTROL_CLASSNAME}
         >
           <option value="todos">Todos</option>
           <option value="pendente">Pendente</option>
@@ -68,7 +69,7 @@ export function FechamentoGeralToolbar({
           onChange={(e) =>
             onFechamentoFilterChange(e.target.value as StatusFechamentoFilter)
           }
-          className="h-10 rounded-[14px] bg-card border-border shadow-xs text-xs font-medium"
+          className={FILTER_CONTROL_CLASSNAME}
         >
           <option value="todos">Todos</option>
           <option value="pendente">Pendente</option>

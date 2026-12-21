@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { useState, useMemo, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -97,7 +99,7 @@ export default function Reports() {
           <NativeSelect
             value={String(mes)}
             onChange={(e) => setMes(Number(e.target.value))}
-            className="h-11 sm:w-36 rounded-[18px] bg-background border-border text-xs sm:text-sm font-medium focus:border-primary shadow-xs"
+            className={cn(FILTER_CONTROL_CLASSNAME, "sm:w-36")}
           >
             {meses.map((m) => (
               <option key={m.valor} value={String(m.valor)}>
@@ -109,7 +111,7 @@ export default function Reports() {
           <NativeSelect
             value={String(ano)}
             onChange={(e) => setAno(Number(e.target.value))}
-            className="h-11 w-24 sm:w-28 rounded-[18px] bg-background border-border text-xs sm:text-sm font-medium focus:border-primary shadow-xs"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-24 sm:w-28")}
           >
             {anos.map((a) => (
               <option key={a} value={String(a)}>

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { useParams } from "react-router-dom";
 import { FilterX, Timer, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,7 +53,7 @@ export default function PublicTimeTracking() {
                                     searchPlaceholder="Digite o nome..."
                                     emptyText="Nenhum colaborador encontrado."
                                     startIcon={<Search className="h-4 w-4 text-muted-foreground" />}
-                                    className="h-11 rounded-[18px] bg-card border-border font-medium shadow-xs text-xs sm:text-sm text-foreground hover:bg-card pl-9"
+                                    className={cn(FILTER_CONTROL_CLASSNAME, "pl-9")}
                                 />
                             </div>
 

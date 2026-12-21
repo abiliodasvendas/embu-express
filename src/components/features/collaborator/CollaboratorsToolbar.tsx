@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import {
@@ -166,7 +168,7 @@ export function CollaboratorsToolbar({
             placeholder="Buscar por nome, e-mail ou CPF..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -190,7 +192,7 @@ export function CollaboratorsToolbar({
             placeholder="Todos os Clientes"
             searchPlaceholder="Buscar cliente..."
             emptyText="Nenhum cliente encontrado."
-            className="h-11 rounded-[18px] bg-card border-border font-medium text-foreground hover:bg-surface-alt transition-none shadow-xs text-xs w-full"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full")}
           />
         </div>
 
@@ -202,7 +204,7 @@ export function CollaboratorsToolbar({
             placeholder="Todas as Empresas"
             searchPlaceholder="Buscar empresa..."
             emptyText="Nenhuma empresa encontrada."
-            className="h-11 rounded-[18px] bg-card border-border font-medium text-foreground hover:bg-surface-alt transition-none shadow-xs text-xs w-full"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full")}
           />
         </div>
 
@@ -210,7 +212,7 @@ export function CollaboratorsToolbar({
           <NativeSelect
             value={selectedStatus || StatusUsuario.ATIVO}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium w-full"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full")}
           >
             <option value={FilterOptions.TODOS}>Todos os Status</option>
             <option value={StatusUsuario.ATIVO}>Ativos</option>
@@ -223,7 +225,7 @@ export function CollaboratorsToolbar({
           <NativeSelect
             value={selectedRole || FilterOptions.TODOS}
             onChange={(e) => onRoleChange(e.target.value)}
-            className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium w-full"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full")}
           >
             <option value={FilterOptions.TODOS}>Todos os Cargos</option>
             {roles.map((role) => (
@@ -256,7 +258,7 @@ export function CollaboratorsToolbar({
             placeholder="Buscar colaboradores..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -307,7 +309,7 @@ export function CollaboratorsToolbar({
                       client: e.target.value,
                     }))
                   }
-                  className="rounded-[16px] bg-card border-border h-11 text-xs"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   {clientOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -327,7 +329,7 @@ export function CollaboratorsToolbar({
                       empresa: e.target.value,
                     }))
                   }
-                  className="rounded-[16px] bg-card border-border h-11 text-xs"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   {empresaOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -347,7 +349,7 @@ export function CollaboratorsToolbar({
                       status: e.target.value,
                     }))
                   }
-                  className="rounded-[16px] bg-card border-border h-11 text-xs"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   <option value={FilterOptions.TODOS}>Todos os Status</option>
                   <option value={StatusUsuario.ATIVO}>Ativos</option>
@@ -366,7 +368,7 @@ export function CollaboratorsToolbar({
                       role: e.target.value,
                     }))
                   }
-                  className="rounded-[16px] bg-card border-border h-11 text-xs"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   <option value={FilterOptions.TODOS}>Todos os Cargos</option>
                   {roles.map((role) => (

@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -91,7 +92,7 @@ export function FeriadosToolbar({
             placeholder="Buscar por descrição ou data..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -111,7 +112,7 @@ export function FeriadosToolbar({
           <NativeSelect
             value={selectedYear}
             onChange={(e) => onYearChange(e.target.value)}
-            className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium w-full cursor-pointer"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full cursor-pointer")}
           >
             {anos.map((ano) => (
               <option key={ano.value} value={ano.value}>
@@ -141,7 +142,7 @@ export function FeriadosToolbar({
             placeholder="Buscar feriados..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -193,7 +194,7 @@ export function FeriadosToolbar({
                 <NativeSelect
                   value={mobileYear}
                   onChange={(e) => setMobileYear(e.target.value)}
-                  className="h-11 rounded-[18px] bg-card border-border text-xs font-medium"
+                  className={FILTER_CONTROL_CLASSNAME}
                 >
                   {anos.map((ano) => (
                     <option key={ano.value} value={ano.value}>

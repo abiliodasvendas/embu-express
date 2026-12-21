@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Users } from "lucide-react";
 import { Combobox } from "@/components/ui/combobox";
 import { STATUS } from "@/constants/roles";
@@ -61,7 +62,7 @@ export function FechamentoIndividualTab({
             value={selectedUsuario || "todos"}
             onSelect={(val) => onSelectUsuario(val === "todos" ? "todos" : val)}
             placeholder="Selecionar Colaborador"
-            className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+            className={FILTER_CONTROL_CLASSNAME}
           />
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { useState } from "react";
 import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapper";
 import { ListSkeleton } from "@/components/skeletons";
@@ -62,7 +64,7 @@ export function FinancialReportView({
               <NativeSelect
                 value={String(vm.selectedMonth)}
                 onChange={(e) => vm.setSelectedMonth(Number(e.target.value))}
-                className="h-11 flex-1 sm:w-[150px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+                className={cn(FILTER_CONTROL_CLASSNAME, "flex-1 sm:w-[150px]")}
               >
                 {meses.map((label, index) => (
                   <option key={index + 1} value={String(index + 1)}>
@@ -74,7 +76,7 @@ export function FinancialReportView({
               <NativeSelect
                 value={String(vm.selectedYear)}
                 onChange={(e) => vm.setSelectedYear(Number(e.target.value))}
-                className="h-11 w-[90px] sm:w-[110px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+                className={cn(FILTER_CONTROL_CLASSNAME, "w-[90px] sm:w-[110px]")}
               >
                 {[new Date().getFullYear(), new Date().getFullYear() - 1].map((ano) => (
                   <option key={ano} value={String(ano)}>

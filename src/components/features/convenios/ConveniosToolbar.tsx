@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -51,7 +52,7 @@ export function ConveniosToolbar({
             placeholder="Buscar convênio pelo nome..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {searchTerm && (
             <button
@@ -68,7 +69,7 @@ export function ConveniosToolbar({
           <NativeSelect
             value={selectedStatus || StatusUsuario.ATIVO}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium w-full"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-full")}
           >
             <option value={FilterOptions.TODOS}>Todos os Status</option>
             <option value={StatusUsuario.ATIVO}>Ativos</option>
@@ -96,7 +97,7 @@ export function ConveniosToolbar({
             placeholder="Buscar convênio..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {searchTerm && (
             <button
@@ -145,7 +146,7 @@ export function ConveniosToolbar({
               <NativeSelect
                 value={mobileStatus || StatusUsuario.ATIVO}
                 onChange={(e) => onMobileStatusChange(e.target.value)}
-                className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+                className={FILTER_CONTROL_CLASSNAME}
               >
                 <option value={FilterOptions.TODOS}>Todos os Status</option>
                 <option value={StatusUsuario.ATIVO}>Ativos</option>

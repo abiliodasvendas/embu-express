@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { TableSearchInput } from "@/components/ui/TableSearchInput";
@@ -46,7 +48,7 @@ export function AvulsasToolbar({
         <NativeSelect
           value={String(mes)}
           onChange={(e) => onMesChange(Number(e.target.value))}
-          className="h-10 w-[120px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[120px]")}
         >
           {meses.map((m, i) => (
             <option key={i + 1} value={String(i + 1)}>
@@ -58,7 +60,7 @@ export function AvulsasToolbar({
         <NativeSelect
           value={String(ano)}
           onChange={(e) => onAnoChange(Number(e.target.value))}
-          className="h-10 w-[84px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[84px]")}
         >
           {[anoAtual - 1, anoAtual, anoAtual + 1].map((a) => (
             <option key={a} value={String(a)}>
@@ -71,7 +73,7 @@ export function AvulsasToolbar({
           <NativeSelect
             value={tipoMovimentacaoFiltro}
             onChange={(e) => onTipoMovimentacaoChange(e.target.value)}
-            className="h-10 w-44 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-44")}
           >
             <option value="todos">Todas as Operações</option>
             <option value="ENTRADA">Apenas Entradas</option>
@@ -84,7 +86,7 @@ export function AvulsasToolbar({
         <Button
           size="sm"
           onClick={onNovoLancamento}
-          className="h-10 rounded-[18px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-4 gap-2 shadow-xs transition-all active:scale-95 text-xs shrink-0 cursor-pointer select-none"
+          className="h-11 rounded-[18px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-4 gap-2 shadow-xs transition-all active:scale-95 text-xs shrink-0 cursor-pointer select-none"
         >
           <Plus className="h-4 w-4" />
           <span>

@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { useLiquidacaoLoteViewModel } from "@/hooks/ui/faturamento";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -194,7 +195,6 @@ export function LiquidacaoLoteTab({ mes: mesInicial, ano: anoInicial, onVoltar }
                     value={vm.searchCliente}
                     onChange={vm.setSearchCliente}
                     placeholder="Filtrar por nome do cliente..."
-                    className="h-10 rounded-[14px]"
                   />
                 </div>
 
@@ -202,7 +202,7 @@ export function LiquidacaoLoteTab({ mes: mesInicial, ano: anoInicial, onVoltar }
                   <NativeSelect
                     value={vm.periodoFiltro}
                     onChange={(e) => vm.setPeriodoFiltro(e.target.value)}
-                    className="h-10 rounded-[14px] bg-background border-border text-xs font-medium"
+                    className={FILTER_CONTROL_CLASSNAME}
                   >
                     <option value={FILTRO_PERIODO_FATURA.TODOS}>Todos os Períodos</option>
                     <option value={FILTRO_PERIODO_FATURA.QUINZENA_1}>1ª Quinzena</option>
@@ -220,7 +220,7 @@ export function LiquidacaoLoteTab({ mes: mesInicial, ano: anoInicial, onVoltar }
                   <NativeSelect
                     value={String(vm.mes)}
                     onChange={(e) => vm.setMes(Number(e.target.value))}
-                    className="h-10 rounded-[14px] bg-background border-border text-xs font-medium"
+                    className={FILTER_CONTROL_CLASSNAME}
                   >
                     {meses.map((m, i) => (
                       <option key={i + 1} value={String(i + 1)}>
@@ -234,7 +234,7 @@ export function LiquidacaoLoteTab({ mes: mesInicial, ano: anoInicial, onVoltar }
                   <NativeSelect
                     value={String(vm.ano)}
                     onChange={(e) => vm.setAno(Number(e.target.value))}
-                    className="h-10 rounded-[14px] bg-background border-border text-xs font-medium"
+                    className={FILTER_CONTROL_CLASSNAME}
                   >
                     {[anoAtual - 1, anoAtual, anoAtual + 1].map((a) => (
                       <option key={a} value={String(a)}>

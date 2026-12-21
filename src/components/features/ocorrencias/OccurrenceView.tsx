@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { UnifiedEmptyState } from "@/components/empty/UnifiedEmptyState";
 import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapper";
 import { Combobox } from "@/components/ui/combobox";
@@ -114,7 +115,7 @@ export function OccurrenceView({
                   placeholder="Selecione um colaborador..."
                   searchPlaceholder="Buscar colaborador..."
                   emptyText="Nenhum colaborador encontrado."
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+                  className={FILTER_CONTROL_CLASSNAME}
                 />
               </div>
             )}
@@ -129,7 +130,7 @@ export function OccurrenceView({
                 value={vm.filters.selectedTipo || FilterOptions.TODOS}
                 onSelect={(val) => vm.setTipo(val || FilterOptions.TODOS)}
                 placeholder="Filtrar por tipo..."
-                className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+                className={FILTER_CONTROL_CLASSNAME}
               />
             </div>
 
@@ -145,7 +146,7 @@ export function OccurrenceView({
                   value={vm.filters.selectedImpacto || FilterOptions.TODOS}
                   onSelect={(val) => vm.setImpacto(val || FilterOptions.TODOS)}
                   placeholder="Filtrar por impacto..."
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+                  className={FILTER_CONTROL_CLASSNAME}
                 />
               </div>
             )}

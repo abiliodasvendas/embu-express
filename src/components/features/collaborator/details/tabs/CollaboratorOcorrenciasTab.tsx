@@ -42,7 +42,7 @@ export function CollaboratorOcorrenciasTab({
 
           <Button
             onClick={onRegisterOccurrence}
-            className="h-10 rounded-[18px] px-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs gap-1.5 shadow-xs"
+            className="h-11 rounded-[18px] px-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs gap-1.5 shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Registrar</span>

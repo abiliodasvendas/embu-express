@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -91,7 +92,7 @@ export function ItensEquipamentosToolbar({
             placeholder="Buscar por nome do item..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -112,7 +113,7 @@ export function ItensEquipamentosToolbar({
             <NativeSelect
               value={selectedCategoria}
               onChange={(e) => onCategoriaChange(e.target.value)}
-              className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium w-full cursor-pointer"
+              className={cn(FILTER_CONTROL_CLASSNAME, "w-full cursor-pointer")}
             >
               <option value="todos">Todas as categorias</option>
               {categorias.map((cat) => (
@@ -144,7 +145,7 @@ export function ItensEquipamentosToolbar({
             placeholder="Buscar itens..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button
@@ -199,7 +200,7 @@ export function ItensEquipamentosToolbar({
                   <NativeSelect
                     value={mobileCategoria}
                     onChange={(e) => setMobileCategoria(e.target.value)}
-                    className="h-11 rounded-[18px] bg-card border-border text-xs font-medium"
+                    className={FILTER_CONTROL_CLASSNAME}
                   >
                     <option value="todos">Todas as categorias</option>
                     {categorias.map((cat) => (

@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { DateNavigation } from "@/components/common/DateNavigation";
 import { Combobox } from "@/components/ui/combobox";
 import { Label } from "@/components/ui/label";
@@ -75,7 +76,7 @@ export function TimeTrackingToolbar({
               placeholder="Todos os Colaboradores"
               searchPlaceholder="Buscar colaborador..."
               emptyText="Nenhum colaborador encontrado."
-              className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+              className={FILTER_CONTROL_CLASSNAME}
             />
           </div>
 
@@ -91,7 +92,7 @@ export function TimeTrackingToolbar({
               placeholder="Todos os Clientes"
               searchPlaceholder="Buscar cliente..."
               emptyText="Nenhum cliente encontrado."
-              className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
+              className={FILTER_CONTROL_CLASSNAME}
             />
           </div>
 
@@ -100,7 +101,7 @@ export function TimeTrackingToolbar({
             <NativeSelect
               value={filters.turno}
               onChange={(e) => onFiltersChange("turno", e.target.value)}
-              className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+              className={FILTER_CONTROL_CLASSNAME}
             >
               <option value={FilterOptions.TODOS}>Todos os Turnos</option>
               {uniqueShifts.map((shift) => (

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Bike, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -42,7 +44,7 @@ export function RetaguardaHeader({
         <NativeSelect
           value={String(mes)}
           onChange={(e) => setMes(Number(e.target.value))}
-          className="h-11 w-[140px] sm:w-[150px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[140px] sm:w-[150px]")}
         >
           {meses.map((label, index) => (
             <option key={index + 1} value={String(index + 1)}>
@@ -54,7 +56,7 @@ export function RetaguardaHeader({
         <NativeSelect
           value={String(ano)}
           onChange={(e) => setAno(Number(e.target.value))}
-          className="h-11 w-[90px] sm:w-[110px] rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[90px] sm:w-[110px]")}
         >
           {[anoAtual - 1, anoAtual, anoAtual + 1].map((a) => (
             <option key={a} value={String(a)}>

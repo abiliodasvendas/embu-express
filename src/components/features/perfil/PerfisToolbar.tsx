@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/ui/useDebounce";
@@ -47,7 +49,7 @@ export function PerfisToolbar({
             placeholder="Buscar perfil por nome ou descrição..."
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
-            className="pl-10 pr-9 h-11 rounded-[18px] bg-card border-border shadow-xs text-xs font-medium focus:bg-white focus:border-primary transition-all"
+            className={cn(FILTER_CONTROL_CLASSNAME, "pl-10 pr-9")}
           />
           {localSearch && (
             <button

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { TableSearchInput } from "@/components/ui/TableSearchInput";
@@ -48,7 +50,7 @@ export function ExtratoToolbar({
           onChange={(e) =>
             onTipoFiltroChange(e.target.value as TipoFiltroExtrato)
           }
-          className="h-10 w-[148px] rounded-[18px] bg-card border-border text-xs font-medium"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[148px]")}
         >
           <option value={FILTRO_EXTRATO_TIPO.TODOS}>Todas Movimentações</option>
           <option value={FILTRO_EXTRATO_TIPO.ENTRADA}>Apenas Entradas (+)</option>
@@ -58,7 +60,7 @@ export function ExtratoToolbar({
         <NativeSelect
           value={String(mes)}
           onChange={(e) => onMesChange(Number(e.target.value))}
-          className="h-10 w-[120px] rounded-[18px] bg-card border-border text-xs font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[120px]")}
         >
           {meses.map((nomeMes, idx) => (
             <option key={idx + 1} value={String(idx + 1)}>
@@ -70,7 +72,7 @@ export function ExtratoToolbar({
         <NativeSelect
           value={String(ano)}
           onChange={(e) => onAnoChange(Number(e.target.value))}
-          className="h-10 w-[84px] rounded-[18px] bg-card border-border text-xs font-semibold"
+          className={cn(FILTER_CONTROL_CLASSNAME, "w-[84px]")}
         >
           {anosDisponiveis.map((a) => (
             <option key={a} value={String(a)}>
@@ -86,7 +88,7 @@ export function ExtratoToolbar({
           variant="outline"
           size="sm"
           onClick={onNovaTransferencia}
-          className="h-10 rounded-[18px] px-3.5 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-surface-alt cursor-pointer"
+          className="h-11 rounded-[18px] px-3.5 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-surface-alt cursor-pointer"
         >
           <ArrowLeftRight className="w-3.5 h-3.5 text-primary" />
           <span>Transferir</span>
@@ -96,7 +98,7 @@ export function ExtratoToolbar({
           type="button"
           size="sm"
           onClick={onNovoLancamento}
-          className="h-10 rounded-[18px] px-4 text-xs font-semibold gap-1.5 bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs cursor-pointer"
+          className="h-11 rounded-[18px] px-4 text-xs font-semibold gap-1.5 bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Lançamento</span>

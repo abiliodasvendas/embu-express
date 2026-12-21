@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { ConvenioAuditoriaSection } from "@/components/features/convenios/ConvenioAuditoriaSection";
 import {
   ConvenioDetailsHeader,
@@ -114,7 +115,7 @@ export default function ConvenioDetails() {
                   placeholder="Pesquisar..."
                   value={vm.searchQuery}
                   onChange={(e) => vm.setSearchQuery(e.target.value)}
-                  className="pl-10 h-11 bg-card border-border rounded-[18px] text-xs sm:text-sm placeholder:text-muted-foreground focus:bg-white focus:border-primary shadow-xs transition-all font-normal"
+                  className={cn(FILTER_CONTROL_CLASSNAME, "pl-10")}
                 />
               </div>
             )}

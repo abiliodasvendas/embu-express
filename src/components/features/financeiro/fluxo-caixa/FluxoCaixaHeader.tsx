@@ -1,3 +1,4 @@
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Building2 } from "lucide-react";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { Empresa } from "@/types/database";
@@ -37,7 +38,7 @@ export function FluxoCaixaHeader({
         <NativeSelect
           value={selectedEmpresaId}
           onChange={(e) => setSelectedEmpresaId(e.target.value)}
-          className="h-11 rounded-[18px] bg-background border-border text-xs sm:text-sm font-medium focus:border-primary shadow-xs"
+          className={FILTER_CONTROL_CLASSNAME}
         >
           <option value="todas">Consolidado (Holding - 4 CNPJs)</option>
           {empresas.map((emp) => (

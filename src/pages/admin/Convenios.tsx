@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { lazy, Suspense } from "react";
 import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapper";
 import { ListSkeleton } from "@/components/skeletons";
@@ -64,7 +66,7 @@ export function Convenios() {
                 <NativeSelect
                   value={String(vm.mes)}
                   onChange={(e) => vm.setMes(Number(e.target.value))}
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold flex-1 sm:w-36"
+                  className={cn(FILTER_CONTROL_CLASSNAME, "flex-1 sm:w-36")}
                 >
                   {MESES.map((m) => (
                     <option key={m.value} value={String(m.value)}>
@@ -76,7 +78,7 @@ export function Convenios() {
                 <NativeSelect
                   value={String(vm.ano)}
                   onChange={(e) => vm.setAno(Number(e.target.value))}
-                  className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold w-24 shrink-0"
+                  className={cn(FILTER_CONTROL_CLASSNAME, "w-24 shrink-0")}
                 >
                   {[2024, 2025, 2026, 2027].map((a) => (
                     <option key={a} value={String(a)}>

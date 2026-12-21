@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { FILTER_CONTROL_CLASSNAME } from "@/components/filters/filterStyles";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { TableSearchInput } from "@/components/ui/TableSearchInput";
@@ -70,7 +72,7 @@ export function FaturasToolbar({
           <NativeSelect
             value={String(mes)}
             onChange={(e) => onMesChange(Number(e.target.value))}
-            className="h-10 w-[120px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[120px]")}
           >
             {meses.map((m, i) => (
               <option key={i + 1} value={String(i + 1)}>
@@ -82,7 +84,7 @@ export function FaturasToolbar({
           <NativeSelect
             value={String(ano)}
             onChange={(e) => onAnoChange(Number(e.target.value))}
-            className="h-10 w-[84px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[84px]")}
           >
             {[anoAtual - 1, anoAtual, anoAtual + 1].map((a) => (
               <option key={a} value={String(a)}>
@@ -94,7 +96,7 @@ export function FaturasToolbar({
           <NativeSelect
             value={empresaFaturaFiltro}
             onChange={(e) => onEmpresaChange(e.target.value)}
-            className="h-10 w-[165px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[165px]")}
           >
             <option value="todas">Todas as Empresas</option>
             {empresasList.map((emp) => (
@@ -107,7 +109,7 @@ export function FaturasToolbar({
           <NativeSelect
             value={periodoFiltro}
             onChange={(e) => onPeriodoChange(e.target.value)}
-            className="h-10 w-[145px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[145px]")}
           >
             <option value={FILTRO_PERIODO_FATURA.TODOS}>Todos os Períodos</option>
             <option value={FILTRO_PERIODO_FATURA.QUINZENA_1}>1ª Quinzena (01-15)</option>
@@ -123,7 +125,7 @@ export function FaturasToolbar({
           <NativeSelect
             value={statusFiltro}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="h-10 w-[138px] rounded-[18px] bg-card border-border shadow-xs text-xs font-medium"
+            className={cn(FILTER_CONTROL_CLASSNAME, "w-[138px]")}
           >
             <option value="todos">Todos os Status</option>
             <option value={STATUS_FATURA.PENDENTE}>Pendente / Em Aberto</option>
@@ -137,7 +139,7 @@ export function FaturasToolbar({
           <Button
             size="sm"
             onClick={onNovaFatura}
-            className="h-10 rounded-[18px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-4 gap-2 shadow-xs transition-all active:scale-95 text-xs shrink-0 cursor-pointer select-none"
+            className="h-11 rounded-[18px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-4 gap-2 shadow-xs transition-all active:scale-95 text-xs shrink-0 cursor-pointer select-none"
           >
             <Plus className="h-4 w-4" />
             <span>Nova Fatura</span>

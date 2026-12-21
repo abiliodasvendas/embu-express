@@ -12,6 +12,8 @@ import { useLayout } from "@/contexts/LayoutContext";
 import { useDeleteOcorrencia } from "@/hooks/api/useOcorrenciaMutations";
 import { useCollaborators } from "@/hooks/api/useCollaborators";
 import { OccurrenceDailyItem } from "./OccurrenceDailyItem";
+import { OccurrencePrintSection } from "./OccurrencePrintSection";
+import { cpfMask } from "@/utils/masks";
 import { useMemo } from "react";
 import { Ocorrencia } from "@/types/database";
 import { cn } from "@/lib/utils";
@@ -21,7 +23,9 @@ interface OccurrenceViewProps {
   periodo?: Periodo;
   showFilters?: boolean;
   onOccurrenceDeleted?: () => void;
-  impactoFinanceiro?: boolean;
+  impactoPadrao?: string;
+  colaboradorNome?: string;
+  cpf?: string;
 }
 
 export function OccurrenceView({
@@ -29,7 +33,9 @@ export function OccurrenceView({
   periodo,
   showFilters = true,
   onOccurrenceDeleted,
-  impactoFinanceiro,
+  impactoPadrao,
+  colaboradorNome,
+  cpf,
 }: OccurrenceViewProps) {
   const {
     openConfirmationDialog,
@@ -49,9 +55,13 @@ export function OccurrenceView({
   const vm = useOccurrenceViewModel({
     usuarioId,
     periodo,
-    impactoFinanceiro,
+    impactoPadrao,
     syncWithUrl: !usuarioId,
   });
+
+  const printUsuarioId =
+    usuarioId ?? (vm.filters.selectedUsuario !== FilterOptions.TODOS ? vm.filters.selectedUsuario : undefined);
+  const printColaborador = collaborators.find((c) => String(c.id) === printUsuarioId);
 
   const handleDelete = (occurrence: Ocorrencia) => {
     if (!occurrence.id) return;
@@ -99,9 +109,22 @@ export function OccurrenceView({
 
   return (
     <PullToRefreshWrapper onRefresh={async () => { await vm.refetch(); }}>
-      <div className="space-y-6">
+      {printUsuarioId && (
+        <OccurrencePrintSection
+          ocorrencias={displayOccurrences}
+          periodo={vm.periodo}
+          colaboradorNome={colaboradorNome ?? printColaborador?.nome_completo ?? displayOccurrences[0]?.colaborador?.nome_completo}
+          cpf={cpf ?? (printColaborador?.cpf ? cpfMask(printColaborador.cpf) : undefined)}
+        />
+      )}
+      <div className="space-y-6 print:hidden">
         {showFilters && (
-          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-3 items-end">
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-3 items-end",
+              usuarioId ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-4 lg:grid-cols-6"
+            )}
+          >
             {!usuarioId && (
               <div className="md:col-span-2 space-y-1.5">
                 <Label className="text-xs font-medium text-muted-foreground ml-1">Colaborador</Label>
@@ -134,27 +157,27 @@ export function OccurrenceView({
               />
             </div>
 
-            {impactoFinanceiro === undefined && (
-              <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground ml-1">Financeiro</Label>
-                <Combobox
-                  options={[
-                    { value: FilterOptions.TODOS, label: "Todas" },
-                    { value: OcorrenciaImpactoFilter.FINANCEIRAS, label: "Financeiras" },
-                    { value: OcorrenciaImpactoFilter.NAO_FINANCEIRAS, label: "Não financeiras" },
-                  ]}
-                  value={vm.filters.selectedImpacto || FilterOptions.TODOS}
-                  onSelect={(val) => vm.setImpacto(val || FilterOptions.TODOS)}
-                  placeholder="Filtrar por impacto..."
-                  className={FILTER_CONTROL_CLASSNAME}
-                />
+            <div className="space-y-1.5">
+              <Label className="text-xs font-medium text-muted-foreground ml-1">Financeiro</Label>
+              <Combobox
+                options={[
+                  { value: FilterOptions.TODOS, label: "Todas" },
+                  { value: OcorrenciaImpactoFilter.FINANCEIRAS, label: "Financeiras" },
+                  { value: OcorrenciaImpactoFilter.NAO_FINANCEIRAS, label: "Não financeiras" },
+                ]}
+                value={vm.filters.selectedImpacto || FilterOptions.TODOS}
+                onSelect={(val) => vm.setImpacto(val || FilterOptions.TODOS)}
+                placeholder="Filtrar por impacto..."
+                className={FILTER_CONTROL_CLASSNAME}
+              />
+            </div>
+
+            {!periodo && (
+              <div className="md:col-span-2 space-y-1.5">
+                <Label className="text-xs font-medium text-muted-foreground ml-1">Período</Label>
+                <PeriodoFilter value={vm.periodo} onChange={vm.setPeriodo} />
               </div>
             )}
-
-            <div className="md:col-span-2 space-y-1.5">
-              <Label className="text-xs font-medium text-muted-foreground ml-1">Período</Label>
-              <PeriodoFilter value={vm.periodo} onChange={vm.setPeriodo} />
-            </div>
           </div>
         )}
 

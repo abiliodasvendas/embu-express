@@ -49,7 +49,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main className="pt-[calc(6rem+var(--safe-area-top))] pb-[calc(2.5rem+var(--safe-area-bottom))] md:pb-12 px-4 sm:px-6 lg:px-10 md:ml-72 flex-1 min-w-0 transition-all">
+      <main className="pt-[calc(6rem+var(--safe-area-top))] pb-[calc(2.5rem+var(--safe-area-bottom))] md:pb-12 px-4 sm:px-6 lg:px-10 md:ml-72 flex-1 min-w-0 transition-all print:!p-0 print:!ml-0">
         <Outlet />
       </main>
     </div>

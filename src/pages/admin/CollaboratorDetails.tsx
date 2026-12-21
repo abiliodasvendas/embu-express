@@ -135,6 +135,8 @@ export default function CollaboratorDetails() {
         >
           <CollaboratorOcorrenciasTab
             colaboradorId={vm.id!}
+            colaboradorNome={vm.collaborator.nome_completo}
+            cpf={vm.collaborator.cpf ? cpfMask(vm.collaborator.cpf) : undefined}
             periodo={vm.ocorrenciasPeriodo}
             onChangePeriodo={vm.setOcorrenciasPeriodo}
             onRegisterOccurrence={() =>

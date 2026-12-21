@@ -87,6 +87,9 @@ export function OccurrenceTipoDataSection({
                 disabled={travarTurnoEData}
                 className="h-11 rounded-[18px] bg-background border-border shadow-xs text-xs sm:text-sm font-semibold"
               >
+                <option value="" disabled>
+                  Selecione o turno...
+                </option>
                 <option value="none">Geral (Avulsa)</option>
                 {links.map((link) => (
                   <option key={link.id} value={String(link.id)}>

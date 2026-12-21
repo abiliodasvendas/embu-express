@@ -6,8 +6,9 @@ interface PrintReportHeaderProps {
   colaboradorNome?: string;
   cpf?: string;
   cargo?: string;
-  mes: number;
-  ano: number;
+  mes?: number;
+  ano?: number;
+  referencia?: string;
 }
 
 const NOMETES_MESES = [
@@ -22,8 +23,10 @@ export function PrintReportHeader({
   cargo,
   mes,
   ano,
+  referencia,
 }: PrintReportHeaderProps) {
-  const mesExtenso = NOMETES_MESES[mes - 1] || "";
+  const mesExtenso = mes ? NOMETES_MESES[mes - 1] || "" : "";
+  const referenciaTexto = referencia ?? `${mesExtenso} / ${ano ?? ""}`;
   const dataEmissao = format(new Date(), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR });
 
   return (
@@ -36,7 +39,7 @@ export function PrintReportHeader({
         <div className="text-right">
           <p className="text-[10px] text-gray-500 uppercase font-bold">Referência</p>
           <p className="text-sm font-black text-gray-900 capitalize">
-            {mesExtenso} / {ano}
+            {referenciaTexto}
           </p>
         </div>
       </div>

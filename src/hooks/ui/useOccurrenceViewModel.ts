@@ -11,7 +11,7 @@ import { Periodo } from "../business/periodoHelper";
 interface UseOccurrenceViewModelOptions extends UseFiltersOptions {
   usuarioId?: string;
   periodo?: Periodo;
-  impactoFinanceiro?: boolean;
+  impactoPadrao?: string;
 }
 
 const OCCURRENCE_FILTER_PARAMS = ["usuario", "data_inicio", "data_fim", "tipo_id", "impacto"];
@@ -44,7 +44,7 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
 
   const [selectedImpacto, setSelectedImpacto] = useUrlState<string>({
     key: "impacto",
-    defaultValue: FilterOptions.TODOS,
+    defaultValue: options.impactoPadrao ?? FilterOptions.TODOS,
     syncWithUrl
   });
 
@@ -71,7 +71,7 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
     data_inicio: periodo.inicio,
     data_fim: periodo.fim,
     tipo_id: filters.selectedTipo === FilterOptions.TODOS ? undefined : Number(filters.selectedTipo),
-    impacto_financeiro: options.impactoFinanceiro ?? impactoFilterToBoolean(filters.selectedImpacto),
+    impacto_financeiro: impactoFilterToBoolean(filters.selectedImpacto),
     usuario_id: finalUsuarioId || undefined,
     order: "data_ocorrencia",
     ascending: false,

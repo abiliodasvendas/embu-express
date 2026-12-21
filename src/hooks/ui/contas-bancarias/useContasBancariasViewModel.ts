@@ -11,6 +11,8 @@ import { toast } from "sonner";
 
 export type TipoContaFiltro = "TODOS" | "CORRENTE" | "POUPANCA" | "PAGAMENTO" | "INVESTIMENTO";
 
+const TIPO_CONTA_FILTRO_TODOS: TipoContaFiltro = "TODOS";
+
 export function useContasBancariasViewModel() {
   const {
     openContasBancariasDialog,
@@ -23,7 +25,7 @@ export function useContasBancariasViewModel() {
   const canEdit = can(PERMISSIONS.CONTAS_BANCARIAS.EDITAR);
   const [busca, setBusca] = useState("");
   const [empresaId, setEmpresaId] = useState<number | null>(null);
-  const [tipoConta, setTipoConta] = useState<TipoContaFiltro>("TODOS");
+  const [tipoConta, setTipoConta] = useState<TipoContaFiltro>(TIPO_CONTA_FILTRO_TODOS);
 
   const {
     selectedMes: mes,
@@ -58,7 +60,7 @@ export function useContasBancariasViewModel() {
 
   const contasFiltradas = useMemo(() => {
     return contasComSaldo.filter((conta) => {
-      if (tipoConta !== "TODOS") {
+      if (tipoConta !== TIPO_CONTA_FILTRO_TODOS) {
         if (conta.tipo_conta !== tipoConta) return false;
       }
 
@@ -75,6 +77,9 @@ export function useContasBancariasViewModel() {
       return bancoMatch || agenciaMatch || contaMatch || empresaMatch;
     });
   }, [contasComSaldo, tipoConta, busca]);
+
+  const isFiltroLocalAtivo = busca.trim() !== "" || tipoConta !== TIPO_CONTA_FILTRO_TODOS;
+  const resumoTotalTabela = isFiltroLocalAtivo ? undefined : resumoCaixa;
 
 
   const handleExcluirConta = (conta: ContaBancariaComSaldo) => {
@@ -137,6 +142,7 @@ export function useContasBancariasViewModel() {
     empresas,
     contasFiltradas,
     resumoCaixa,
+    resumoTotalTabela,
     isLoading: isLoadingSaldos || isLoadingResumo || isLoadingEmpresas,
     isFetching: isFetchingSaldos || isFetchingResumo,
     isDeleting: deleteMutation.isPending,

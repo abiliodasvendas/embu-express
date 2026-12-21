@@ -26,6 +26,7 @@ export default function ContasBancarias() {
     empresas,
     contasFiltradas,
     resumoCaixa,
+    resumoTotalTabela,
     isLoading,
     isFetching,
     isDeleting,
@@ -71,6 +72,7 @@ export default function ContasBancarias() {
       <div className="hidden md:block">
         <ContasBancariasTable
           contas={contasFiltradas}
+          resumo={resumoTotalTabela}
           onExcluir={handleExcluirConta}
           onVerExtrato={handleVerExtrato}
           onNovaConta={handleNovaConta}

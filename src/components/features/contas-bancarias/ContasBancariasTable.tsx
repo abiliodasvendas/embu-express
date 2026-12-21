@@ -1,11 +1,13 @@
 import { UnifiedEmptyState } from "@/components/empty/UnifiedEmptyState";
 import { TableSkeleton } from "@/components/skeletons";
-import { ContaBancariaComSaldo } from "@/types/database";
+import { ContaBancariaComSaldo, ResumoCaixaContas } from "@/types/database";
 import { Landmark } from "lucide-react";
 import { ContasBancariasTableRow } from "./ContasBancariasTableRow";
+import { ContasBancariasTableTotalRow } from "./ContasBancariasTableTotalRow";
 
 interface ContasBancariasTableProps {
   contas: ContaBancariaComSaldo[];
+  resumo?: ResumoCaixaContas;
   onExcluir: (conta: ContaBancariaComSaldo) => void;
   onVerExtrato: (conta: ContaBancariaComSaldo) => void;
   onNovaConta?: () => void;
@@ -16,6 +18,7 @@ interface ContasBancariasTableProps {
 
 export function ContasBancariasTable({
   contas,
+  resumo,
   onExcluir,
   onVerExtrato,
   onNovaConta,
@@ -72,6 +75,11 @@ export function ContasBancariasTable({
               />
             ))}
           </tbody>
+          {resumo && (
+            <tfoot>
+              <ContasBancariasTableTotalRow resumo={resumo} />
+            </tfoot>
+          )}
         </table>
       </div>
     </div>

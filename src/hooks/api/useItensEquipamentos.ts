@@ -3,6 +3,7 @@ import { itemEquipamentoApi } from "@/services/api/itemEquipamento.api";
 import { messages } from "@/constants/messages";
 import { toast } from "@/utils/notifications/toast";
 import { ApiError } from "@/types/api";
+import { AssociarItemFormData, DevolverItemFormData } from "@/schemas/itensEquipamentosSchema";
 
 export function useCategoriasQuery() {
   return useQuery({
@@ -134,11 +135,9 @@ export function useAlocadosPorItemQuery(itemId: number, enabled: boolean = true)
 export function useAssociarItens() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { colaborador_id: string; itens_ids: number[]; observacao?: string | null }) =>
-      itemEquipamentoApi.associarItens(data),
+    mutationFn: (data: AssociarItemFormData) => itemEquipamentoApi.associarItens(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["itens-equipamentos"] });
-      queryClient.invalidateQueries({ queryKey: ["itens-equipamentos", "lista"] });
       toast.success(messages.itemEquipamento.sucesso.alocado);
     },
     onError: (error: ApiError) => {
@@ -149,34 +148,50 @@ export function useAssociarItens() {
   });
 }
 
-export function useDesassociarItem() {
+export function useDevolverItem() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => itemEquipamentoApi.desassociarItem(id),
+    mutationFn: ({ alocacaoId, data }: { alocacaoId: number; data: DevolverItemFormData }) =>
+      itemEquipamentoApi.devolverItem(alocacaoId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["itens-equipamentos"] });
-      queryClient.invalidateQueries({ queryKey: ["itens-equipamentos", "lista"] });
-      toast.success("Item devolvido com sucesso!");
+      toast.success(messages.itemEquipamento.sucesso.devolvido);
     },
     onError: (error: ApiError) => {
-      toast.error("Erro ao devolver item", {
+      toast.error(messages.itemEquipamento.erro.devolver, {
         description: error.response?.data?.message || error.message,
       });
     },
   });
 }
 
-export function useDesassociarTodosItens() {
+export function useDevolverTodosItens() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (colaboradorId: string) => itemEquipamentoApi.desassociarTodosItens(colaboradorId),
+    mutationFn: ({ colaboradorId, data }: { colaboradorId: string; data: DevolverItemFormData }) =>
+      itemEquipamentoApi.devolverTodosItens(colaboradorId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["itens-equipamentos"] });
-      queryClient.invalidateQueries({ queryKey: ["itens-equipamentos", "lista"] });
-      toast.success("Todos os itens foram devolvidos com sucesso!");
+      toast.success(messages.itemEquipamento.sucesso.todosDevolvidos);
     },
     onError: (error: ApiError) => {
-      toast.error("Erro ao devolver itens", {
+      toast.error(messages.itemEquipamento.erro.devolver, {
+        description: error.response?.data?.message || error.message,
+      });
+    },
+  });
+}
+
+export function useDesfazerDevolucao() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (alocacaoId: number) => itemEquipamentoApi.desfazerDevolucao(alocacaoId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["itens-equipamentos"] });
+      toast.success(messages.itemEquipamento.sucesso.devolucaoDesfeita);
+    },
+    onError: (error: ApiError) => {
+      toast.error(messages.itemEquipamento.erro.desfazerDevolucao, {
         description: error.response?.data?.message || error.message,
       });
     },

@@ -21,7 +21,9 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { useItemEquipamentoActions } from "@/hooks/business/useItemEquipamentoActions";
+import { formatarTotalAlocados } from "@/hooks/business/alocacaoItemHelper";
 import { ItemEquipamento } from "@/types/database";
+import { TotalAlocadosPill, TotalNaoDevolvidosPill } from "./ItemAlocacaoContagem";
 import { Package } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -146,18 +148,9 @@ export function ItemEquipamentoList({
                 </div>
               </div>
 
-              <div className="shrink-0">
-                <span
-                  className={cn(
-                    "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border",
-                    (item.total_alocado || 0) > 0
-                      ? "bg-muted/80 text-foreground border-border"
-                      : "bg-muted/40 text-muted-foreground border-border"
-                  )}
-                >
-                  {item.total_alocado || 0}{" "}
-                  {(item.total_alocado || 0) === 1 ? "alocado" : "alocados"}
-                </span>
+              <div className="shrink-0 flex flex-col items-end gap-1.5">
+                <TotalAlocadosPill total={item.total_alocado} />
+                <TotalNaoDevolvidosPill total={item.total_nao_devolvido} ocultarSeZero />
               </div>
             </div>
           </div>
@@ -179,7 +172,10 @@ export function ItemEquipamentoList({
                   Categoria
                 </TableHead>
                 <TableHead className="w-[150px] text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Qtd. Alocada
+                  Alocados
+                </TableHead>
+                <TableHead className="w-[170px] text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  Não devolvidos
                 </TableHead>
                 <TableHead className="w-[80px] pr-6 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Ações
@@ -218,9 +214,10 @@ export function ItemEquipamentoList({
                       </Badge>
                     </TableCell>
                     <TableCell className="py-4 align-middle">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-muted/80 text-foreground border border-border">
-                        {item.total_alocado || 0} alocados
-                      </span>
+                      <TotalAlocadosPill total={item.total_alocado} />
+                    </TableCell>
+                    <TableCell className="py-4 align-middle">
+                      <TotalNaoDevolvidosPill total={item.total_nao_devolvido} />
                     </TableCell>
                     <TableCell
                       className="pr-6 py-4 text-right align-middle"
@@ -229,7 +226,7 @@ export function ItemEquipamentoList({
                       <ActionsDropdown
                         actions={actions}
                         title={item.nome}
-                        description={item.categoria?.nome ? `${item.categoria.nome} • ${item.total_alocado || 0} alocados` : `${item.total_alocado || 0} alocados`}
+                        description={item.categoria?.nome ? `${item.categoria.nome} • ${formatarTotalAlocados(item.total_alocado || 0)}` : formatarTotalAlocados(item.total_alocado || 0)}
                       />
                     </TableCell>
                   </TableRow>
@@ -324,7 +321,7 @@ export function ItemEquipamentoList({
           open={!!selectedItemForAction}
           onOpenChange={(open) => !open && setSelectedItemForAction(null)}
           title={selectedItemForAction.nome}
-          description={selectedItemForAction.categoria?.nome ? `${selectedItemForAction.categoria.nome} • ${selectedItemForAction.total_alocado || 0} alocados` : `${selectedItemForAction.total_alocado || 0} alocados`}
+          description={selectedItemForAction.categoria?.nome ? `${selectedItemForAction.categoria.nome} • ${formatarTotalAlocados(selectedItemForAction.total_alocado || 0)}` : formatarTotalAlocados(selectedItemForAction.total_alocado || 0)}
           actions={getItemActions(selectedItemForAction)}
         />
       )}

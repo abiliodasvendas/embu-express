@@ -2,6 +2,7 @@ import { createContext, ReactNode, useContext } from 'react';
 import { LeadTipo } from "@/types/enums";
 import { Client, ColaboradorCliente, Usuario as Collaborator, Empresa, Feriado, Ocorrencia, Perfil, RegistroPonto, ItemEquipamento, Ticket, Convenio, FaturaCliente, TransferenciaIntercompany, DespesaOperacional, MovimentacaoAvulsa, TipoMovimentacaoAvulsa, Unidade, LancamentoConvenio, CategoriaFinanceira, EscopoCategoriaFinanceira } from '@/types/database';
 import { OccurrenceFormData } from '@/schemas/occurrenceSchema';
+import type { DevolverItemDialogProps } from '@/components/dialogs/DevolverItemDialog';
 import { OccurrenceFormMode } from '@/types/enums';
 import { DespesaEscopoAcao } from '@/constants/financeiro.constants';
 
@@ -115,6 +116,8 @@ export interface OpenAlocadosPorItemProps {
   itemId: number;
   itemName: string;
 }
+
+export type OpenDevolverItemProps = Omit<DevolverItemDialogProps, "open" | "onOpenChange">;
 
 export interface OpenCreateTicketProps {
   ticketToEdit?: Ticket | null;
@@ -355,6 +358,9 @@ export interface LayoutContextType {
 
   openAlocadosPorItemDialog: (props: OpenAlocadosPorItemProps) => void;
   closeAlocadosPorItemDialog: () => void;
+
+  openDevolverItemDialog: (props: OpenDevolverItemProps) => void;
+  closeDevolverItemDialog: () => void;
 
   openCreateTicketDialog: (props: OpenCreateTicketProps) => void;
   closeCreateTicketDialog: () => void;

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { LayoutContext, OpenConfirmationDialogProps, OpenConfirmarAdiantamentoDialogProps, OpenConfirmarPagamentoSalarioDialogProps, OpenExtratoContaBancariaDialogProps, OpenCollaboratorFormProps, OpenClientFormProps, OpenEmpresaFormProps, OpenPerfilFormProps, OpenMileageDialogProps, OpenCollaboratorTurnProps, OpenTimeRecordDetailsProps, OpenTimeRecordProps, OpenSuccessRegistrationProps, OpenOccurrenceFormProps, OpenFeriadoFormProps, OpenEndTurnProps, OpenOccurrenceDetailsProps, OpenPasswordGuardProps, OpenAlocarEquipamentoProps, OpenItemEquipamentoFormProps, OpenCategoriasProps, OpenAlocadosPorItemProps, OpenCreateTicketProps, OpenTicketDetailsProps, OpenLeadDetailsProps, OpenLeadMotivoProps, OpenConvenioFormProps, OpenFaturaFormProps, OpenLiquidarFaturaDialogProps, OpenAcertoIntercompanyProps, OpenAlocacaoTemporariaProps, OpenContasBancariasProps, OpenDespesaFormProps, OpenDespesaDeleteProps, OpenLiquidarDespesaDialogProps, OpenMovimentacaoAvulsaFormProps, OpenCategoriasFinanceirasDialogProps, OpenUnidadeFormProps, OpenLancamentoConvenioFormProps, OpenGerenciarBloqueioConvenioProps, OpenLiquidarFaturaConvenioProps } from './LayoutContext';
+import { LayoutContext, OpenConfirmationDialogProps, OpenConfirmarAdiantamentoDialogProps, OpenConfirmarPagamentoSalarioDialogProps, OpenExtratoContaBancariaDialogProps, OpenCollaboratorFormProps, OpenClientFormProps, OpenEmpresaFormProps, OpenPerfilFormProps, OpenMileageDialogProps, OpenCollaboratorTurnProps, OpenTimeRecordDetailsProps, OpenTimeRecordProps, OpenSuccessRegistrationProps, OpenOccurrenceFormProps, OpenFeriadoFormProps, OpenEndTurnProps, OpenOccurrenceDetailsProps, OpenPasswordGuardProps, OpenAlocarEquipamentoProps, OpenItemEquipamentoFormProps, OpenCategoriasProps, OpenAlocadosPorItemProps, OpenDevolverItemProps, OpenCreateTicketProps, OpenTicketDetailsProps, OpenLeadDetailsProps, OpenLeadMotivoProps, OpenConvenioFormProps, OpenFaturaFormProps, OpenLiquidarFaturaDialogProps, OpenAcertoIntercompanyProps, OpenAlocacaoTemporariaProps, OpenContasBancariasProps, OpenDespesaFormProps, OpenDespesaDeleteProps, OpenLiquidarDespesaDialogProps, OpenMovimentacaoAvulsaFormProps, OpenCategoriasFinanceirasDialogProps, OpenUnidadeFormProps, OpenLancamentoConvenioFormProps, OpenGerenciarBloqueioConvenioProps, OpenLiquidarFaturaConvenioProps } from './LayoutContext';
 import { useDialogClose } from "@/hooks/ui/useDialogClose";
 import { ClientFormDialog } from "@/components/dialogs/ClientFormDialog";
 import { CollaboratorFormDialog } from "@/components/dialogs/CollaboratorFormDialog";
@@ -27,6 +27,7 @@ import { AlocarEquipamentoDialog } from "@/components/dialogs/AlocarEquipamentoD
 import { ItemEquipamentoFormDialog } from "@/components/dialogs/ItemEquipamentoFormDialog";
 import { CategoriasDialog } from "@/components/dialogs/CategoriasDialog";
 import { AlocadosPorItemDialog } from "@/components/dialogs/AlocadosPorItemDialog";
+import { DevolverItemDialog } from "@/components/dialogs/DevolverItemDialog";
 import { CreateTicketDialog } from "@/components/dialogs/CreateTicketDialog";
 import { TicketDetailsDialog } from "@/components/dialogs/TicketDetailsDialog";
 import { LeadDetailsDialog } from "@/components/dialogs/LeadDetailsDialog";
@@ -84,6 +85,7 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const [itemEquipamentoFormDialogState, setItemEquipamentoFormDialogState] = useState<{ open: boolean; props?: OpenItemEquipamentoFormProps }>({ open: false });
   const [categoriasDialogState, setCategoriasDialogState] = useState<{ open: boolean; props?: OpenCategoriasProps }>({ open: false });
   const [alocadosPorItemDialogState, setAlocadosPorItemDialogState] = useState<{ open: boolean; props?: OpenAlocadosPorItemProps }>({ open: false });
+  const [devolverItemDialogState, setDevolverItemDialogState] = useState<{ open: boolean; props?: OpenDevolverItemProps }>({ open: false });
   const [createTicketDialogState, setCreateTicketDialogState] = useState<{ open: boolean; props?: OpenCreateTicketProps }>({ open: false });
   const [ticketDetailsDialogState, setTicketDetailsDialogState] = useState<{ open: boolean; props?: OpenTicketDetailsProps }>({ open: false });
   const [leadDetailsDialogState, setLeadDetailsDialogState] = useState<{ open: boolean; props?: OpenLeadDetailsProps }>({ open: false });
@@ -185,6 +187,9 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const openAlocadosPorItemDialog = (props: OpenAlocadosPorItemProps) => setAlocadosPorItemDialogState({ open: true, props });
   const closeAlocadosPorItemDialog = () => closeDialog(() => setAlocadosPorItemDialogState((prev) => ({ ...prev, open: false })));
 
+  const openDevolverItemDialog = (props: OpenDevolverItemProps) => setDevolverItemDialogState({ open: true, props });
+  const closeDevolverItemDialog = () => closeDialog(() => setDevolverItemDialogState((prev) => ({ ...prev, open: false })));
+
   const openCreateTicketDialog = (props: OpenCreateTicketProps) => setCreateTicketDialogState({ open: true, props });
   const closeCreateTicketDialog = () => closeDialog(() => setCreateTicketDialogState((prev) => ({ ...prev, open: false })));
 
@@ -272,6 +277,7 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
       openItemEquipamentoFormDialog, closeItemEquipamentoFormDialog,
       openCategoriasDialog, closeCategoriasDialog,
       openAlocadosPorItemDialog, closeAlocadosPorItemDialog,
+      openDevolverItemDialog, closeDevolverItemDialog,
       openCreateTicketDialog, closeCreateTicketDialog,
       openTicketDetailsDialog, closeTicketDetailsDialog,
       openLeadDetailsDialog, closeLeadDetailsDialog,
@@ -351,6 +357,7 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
       {itemEquipamentoFormDialogState.open && <ItemEquipamentoFormDialog open={true} onOpenChange={(open) => !open && closeItemEquipamentoFormDialog()} itemToEdit={itemEquipamentoFormDialogState.props?.itemToEdit} />}
       {categoriasDialogState.open && <CategoriasDialog open={true} onOpenChange={(open) => !open && closeCategoriasDialog()} />}
       {alocadosPorItemDialogState.open && alocadosPorItemDialogState.props && <AlocadosPorItemDialog open={true} onOpenChange={(open) => !open && closeAlocadosPorItemDialog()} itemId={alocadosPorItemDialogState.props.itemId} itemName={alocadosPorItemDialogState.props.itemName} />}
+      {devolverItemDialogState.open && devolverItemDialogState.props && <DevolverItemDialog open={true} onOpenChange={(open) => !open && closeDevolverItemDialog()} {...devolverItemDialogState.props} />}
       {createTicketDialogState.open && <CreateTicketDialog open={true} onOpenChange={(open) => !open && closeCreateTicketDialog()} ticketToEdit={createTicketDialogState.props?.ticketToEdit} onSuccess={() => { createTicketDialogState.props?.onSuccess?.(); closeCreateTicketDialog(); }} />}
       {ticketDetailsDialogState.open && ticketDetailsDialogState.props?.ticketId && <TicketDetailsDialog open={true} onOpenChange={(open) => !open && closeTicketDetailsDialog()} ticketId={ticketDetailsDialogState.props.ticketId} onSuccess={() => { ticketDetailsDialogState.props?.onSuccess?.(); }} />}
       {leadDetailsDialogState.open && leadDetailsDialogState.props && <LeadDetailsDialog open={true} onOpenChange={(open) => !open && closeLeadDetailsDialog()} tipo={leadDetailsDialogState.props.tipo} leadId={leadDetailsDialogState.props.leadId} />}

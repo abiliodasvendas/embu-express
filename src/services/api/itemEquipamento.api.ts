@@ -1,5 +1,6 @@
 import { apiClient } from "./client";
 import { CategoriaItem, ItemEquipamento, ColaboradorItem } from "@/types/database";
+import { AssociarItemFormData, DevolverItemFormData } from "@/schemas/itensEquipamentosSchema";
 
 export const itemEquipamentoApi = {
   listCategorias: (): Promise<CategoriaItem[]> =>
@@ -26,7 +27,7 @@ export const itemEquipamentoApi = {
   deleteItem: (id: number): Promise<{ success: boolean }> =>
     apiClient.delete(`/itens-equipamentos/${id}`).then((res) => res.data),
 
-  associarItens: (data: { colaborador_id: string; itens_ids: number[]; observacao?: string | null }): Promise<ColaboradorItem[]> =>
+  associarItens: (data: AssociarItemFormData): Promise<ColaboradorItem[]> =>
     apiClient.post("/itens-equipamentos/alocar", data).then((res) => res.data),
 
   listAlocadosPorItem: (id: number): Promise<ColaboradorItem[]> =>
@@ -35,9 +36,12 @@ export const itemEquipamentoApi = {
   listItensColaborador: (id: string): Promise<ColaboradorItem[]> =>
     apiClient.get(`/itens-equipamentos/colaborador/${id}`).then((res) => res.data),
 
-  desassociarItem: (id: number): Promise<{ success: boolean }> =>
-    apiClient.delete(`/itens-equipamentos/alocacao/${id}`).then((res) => res.data),
+  devolverItem: (alocacaoId: number, data: DevolverItemFormData): Promise<{ success: boolean }> =>
+    apiClient.post(`/itens-equipamentos/alocacao/${alocacaoId}/devolver`, data).then((res) => res.data),
 
-  desassociarTodosItens: (colaboradorId: string): Promise<{ success: boolean }> =>
-    apiClient.delete(`/itens-equipamentos/alocacao/colaborador/${colaboradorId}`).then((res) => res.data),
+  devolverTodosItens: (colaboradorId: string, data: DevolverItemFormData): Promise<{ success: boolean }> =>
+    apiClient.post(`/itens-equipamentos/alocacao/colaborador/${colaboradorId}/devolver`, data).then((res) => res.data),
+
+  desfazerDevolucao: (alocacaoId: number): Promise<{ success: boolean }> =>
+    apiClient.post(`/itens-equipamentos/alocacao/${alocacaoId}/desfazer-devolucao`).then((res) => res.data),
 };

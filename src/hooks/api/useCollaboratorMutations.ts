@@ -18,6 +18,7 @@ async function invalidateCollaboratorCache(queryClient: QueryClient, id?: string
   await queryClient.invalidateQueries({ queryKey: ["active-collaborators-combo"] });
   await queryClient.invalidateQueries({ queryKey: ["financeiro-status-geral"] });
   await queryClient.invalidateQueries({ queryKey: ["financeiro-dashboard"] });
+  await queryClient.invalidateQueries({ queryKey: ["itens-equipamentos"] });
 
   if (id) {
     // Invalida o colaborador específico

@@ -9,6 +9,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { messages } from "@/constants/messages";
 import { useCollaborators } from "@/hooks/api/useCollaborators";
@@ -19,6 +20,7 @@ import {
 import { cn } from "@/lib/utils";
 import { associarItemSchema } from "@/schemas/itensEquipamentosSchema";
 import { safeCloseDialog } from "@/utils/dialogUtils";
+import { toLocalDateString } from "@/utils/formatters/date";
 import { toast } from "@/utils/notifications/toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, Package } from "lucide-react";
@@ -54,6 +56,7 @@ export function AlocarEquipamentoDialog({
     defaultValues: {
       colaborador_id: colaboradorId || "",
       itens_ids: [],
+      data_alocacao: toLocalDateString(),
       observacao: "",
     },
   });
@@ -65,6 +68,7 @@ export function AlocarEquipamentoDialog({
       form.reset({
         colaborador_id: colaboradorId || "",
         itens_ids: [],
+        data_alocacao: toLocalDateString(),
         observacao: "",
       });
     }
@@ -75,6 +79,7 @@ export function AlocarEquipamentoDialog({
       await associarMutation.mutateAsync({
         colaborador_id: values.colaborador_id,
         itens_ids: values.itens_ids,
+        data_alocacao: values.data_alocacao,
         observacao: values.observacao || null,
       });
       safeCloseDialog(() => onOpenChange(false));
@@ -142,6 +147,27 @@ export function AlocarEquipamentoDialog({
                         "h-11 rounded-[16px] bg-background border-border text-xs font-medium focus-visible:ring-primary/20",
                         form.formState.errors.colaborador_id && "border-destructive"
                       )}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-[11px]" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="data_alocacao"
+              render={({ field }) => (
+                <FormItem className="space-y-1.5">
+                  <FormLabel className="text-xs font-semibold text-foreground">
+                    Data da Alocação <span className="text-destructive">*</span>
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="date"
+                      {...field}
+                      max={toLocalDateString()}
+                      className="h-11 rounded-[16px] bg-background border-border text-xs font-medium focus-visible:ring-primary/20"
                     />
                   </FormControl>
                   <FormMessage className="text-[11px]" />

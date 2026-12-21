@@ -1,4 +1,4 @@
-import { StatusUsuario, TicketType, TicketStatus, TicketPriority } from "./enums";
+import { SituacaoAlocacaoItem, StatusUsuario, TicketType, TicketStatus, TicketPriority } from "./enums";
 import type { TipoContaPagarType } from "@/constants/financeiro.constants";
 
 export interface Perfil {
@@ -320,6 +320,7 @@ export interface ItemEquipamento {
   updated_at?: string;
   categoria?: CategoriaItem;
   total_alocado?: number;
+  total_nao_devolvido?: number;
 }
 
 export interface ColaboradorItem {
@@ -327,13 +328,19 @@ export interface ColaboradorItem {
   colaborador_id: string;
   item_id: number;
   quantidade: number;
+  data_alocacao: string;
+  data_devolucao: string | null;
+  devolvido_por: string | null;
   observacao?: string | null;
+  observacao_devolucao: string | null;
   criado_por?: string | null;
   created_at?: string;
   updated_at?: string;
+  situacao: SituacaoAlocacaoItem;
   item?: ItemEquipamento;
   colaborador?: { nome_completo: string; cpf: string; status: StatusUsuario };
-  criado_por_usuario?: { nome_completo: string };
+  criado_por_usuario?: { nome_completo: string } | null;
+  devolvido_por_usuario?: { nome_completo: string } | null;
 }
 
 export interface Ticket {

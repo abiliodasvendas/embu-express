@@ -1,3 +1,9 @@
+export enum SituacaoAlocacaoItem {
+  ALOCADO = 'ALOCADO',
+  NAO_DEVOLVIDO = 'NAO_DEVOLVIDO',
+  DEVOLVIDO = 'DEVOLVIDO'
+}
+
 export enum StatusUsuario {
   ATIVO = 'ATIVO',
   INATIVO = 'INATIVO',

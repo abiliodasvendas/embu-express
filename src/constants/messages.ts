@@ -420,6 +420,8 @@ export const messages = {
       atualizar: "Erro ao atualizar item.",
       excluir: "Erro ao excluir item.",
       alocar: "Erro ao realizar a alocação de itens.",
+      devolver: "Erro ao registrar a devolução.",
+      desfazerDevolucao: "Erro ao desfazer a devolução.",
       categoria: {
         criar: "Erro ao cadastrar categoria.",
         atualizar: "Erro ao atualizar categoria.",
@@ -431,11 +433,24 @@ export const messages = {
       atualizado: "Item atualizado com sucesso.",
       excluido: "Item removido com sucesso.",
       alocado: "Equipamentos alocados com sucesso!",
+      devolvido: "Devolução registrada com sucesso.",
+      todosDevolvidos: "Devolução de todos os itens registrada com sucesso.",
+      devolucaoDesfeita: "Devolução desfeita. O item voltou para os alocados.",
       categoria: {
         criado: "Categoria cadastrada com sucesso.",
         atualizado: "Categoria atualizada com sucesso.",
         excluido: "Categoria removida com sucesso.",
       },
+    },
+    situacao: {
+      alocado: "Alocado",
+      naoDevolvido: "Não devolvido",
+      devolvido: "Devolvido",
+    },
+    validacao: {
+      dataObrigatoria: "Informe a data.",
+      dataFutura: "A data não pode ser futura.",
+      devolucaoAntesDaAlocacao: "A devolução não pode ser anterior à alocação.",
     },
   },
 

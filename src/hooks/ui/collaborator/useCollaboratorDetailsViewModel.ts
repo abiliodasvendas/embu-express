@@ -18,6 +18,7 @@ import {
   useUpdateVinculo,
 } from "@/hooks/api/useCollaboratorMutations";
 import { useItensColaboradorQuery } from "@/hooks/api/useItensEquipamentos";
+import { possuiItensEmAberto } from "@/hooks/business/alocacaoItemHelper";
 import { useBloqueiosColaborador } from "@/hooks/api/useBloqueiosConvenios";
 import { useCollaboratorActions } from "@/hooks/business/useCollaboratorActions";
 import { getPeriodoDoMes } from "@/hooks/business/periodoHelper";
@@ -292,7 +293,7 @@ export function useCollaboratorDetailsViewModel() {
     collaborator,
     isLoading,
     role,
-    possuiItens: itensAlocados.length > 0,
+    possuiItens: possuiItensEmAberto(itensAlocados),
     bloqueioData,
     activeLinks,
     closedLinks,

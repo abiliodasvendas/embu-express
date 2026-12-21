@@ -1,11 +1,12 @@
 import { ActionsDropdown } from "@/components/common/ActionsDropdown";
 import { UnifiedEmptyState } from "@/components/empty/UnifiedEmptyState";
 import { BaseDialog } from "@/components/ui/BaseDialog";
-import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/common/StatusBadge";
-import { useAlocadosPorItemQuery, useDesassociarItem } from "@/hooks/api/useItensEquipamentos";
+import { useAlocadosPorItemQuery } from "@/hooks/api/useItensEquipamentos";
 import { useLayout } from "@/contexts/LayoutContext";
+import { ColaboradorItem } from "@/types/database";
 import { safeCloseDialog } from "@/utils/dialogUtils";
+import { formatDateToBR } from "@/utils/formatters/date";
 import { Loader2, RotateCcw, Users } from "lucide-react";
 
 interface AlocadosPorItemDialogProps {
@@ -22,24 +23,15 @@ export function AlocadosPorItemDialog({
   itemName,
 }: AlocadosPorItemDialogProps) {
   const { data: alocados = [], isLoading } = useAlocadosPorItemQuery(itemId, open);
-  const devolverMutation = useDesassociarItem();
-  const { openConfirmationDialog, closeConfirmationDialog } = useLayout();
+  const { openDevolverItemDialog } = useLayout();
 
-  const handleDevolver = (alocacaoId: number, colaboradorNome?: string) => {
-    openConfirmationDialog({
-      title: "Devolver Equipamento",
-      description: `Tem certeza que deseja registrar a devolução deste equipamento para "${colaboradorNome || "o colaborador"}"?`,
-      confirmText: "Sim, devolver",
-      variant: "destructive",
-      onConfirm: async () => {
-        try {
-          await devolverMutation.mutateAsync(alocacaoId);
-        } finally {
-          safeCloseDialog(closeConfirmationDialog);
-        }
-      },
+  const handleDevolver = (alocacao: ColaboradorItem) =>
+    openDevolverItemDialog({
+      titulo: "Devolver Equipamento",
+      subtitulo: `${itemName} • ${alocacao.colaborador?.nome_completo ?? ""}`,
+      dataMinima: alocacao.data_alocacao,
+      alocacaoId: alocacao.id,
     });
-  };
 
   return (
     <BaseDialog
@@ -76,8 +68,11 @@ export function AlocadosPorItemDialog({
                       <h4 className="font-semibold text-foreground text-sm truncate">
                         {aloc.colaborador?.nome_completo}
                       </h4>
-                      <div className="mt-1">
-                        <StatusBadge status={aloc.colaborador?.status} />
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        <StatusBadge status={aloc.situacao} />
+                        <span className="text-xs text-muted-foreground font-medium">
+                          Alocado em {formatDateToBR(aloc.data_alocacao)}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -88,9 +83,7 @@ export function AlocadosPorItemDialog({
                         {
                           label: "Devolver Item",
                           icon: <RotateCcw className="h-4 w-4" />,
-                          onClick: () => handleDevolver(aloc.id, aloc.colaborador?.nome_completo),
-                          isDestructive: true,
-                          disabled: devolverMutation.isPending,
+                          onClick: () => handleDevolver(aloc),
                         },
                       ]}
                       title={aloc.colaborador?.nome_completo}

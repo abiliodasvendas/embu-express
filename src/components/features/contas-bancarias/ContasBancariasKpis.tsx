@@ -2,17 +2,10 @@ import { formatCurrency } from "@/utils/formatters/currency";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Landmark, TrendingUp, ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ResumoKpisContasBancarias } from "@/hooks/business/contasBancariasHelper";
 
 interface ContasBancariasKpisProps {
-  kpis: {
-    saldoAtual: number;
-    saldoProjetado: number;
-    entradasRealizadas: number;
-    entradasPrevistas: number;
-    saidasRealizadas: number;
-    saidasPrevistas: number;
-    totalContas: number;
-  };
+  kpis: ResumoKpisContasBancarias;
   mes: number;
   ano: number;
   isLoading?: boolean;

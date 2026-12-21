@@ -418,15 +418,19 @@ export interface ContaBancariaComSaldo extends ContaBancaria {
   total_transferencias_saida: number;
 }
 
-export interface ResumoCaixaContas {
-  total_contas: number;
+export interface IndicadoresCaixa {
   saldo_inicio_mes: number;
   saldo_atual: number;
   entrou_no_mes: number;
   saiu_no_mes: number;
+  resultado_do_mes: number;
   falta_receber: number;
   falta_pagar: number;
   saldo_previsto_fim_mes: number;
+}
+
+export interface ResumoCaixaContas extends IndicadoresCaixa {
+  total_contas: number;
 }
 
 export type StatusFatura = 'PENDENTE' | 'PAGO_PARCIAL' | 'LIQUIDADA' | 'CANCELADA';

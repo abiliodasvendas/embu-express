@@ -97,9 +97,9 @@ export function PeriodoFilter({ value, onChange, disabled, className }: PeriodoF
             type="button"
             variant="ghost"
             disabled={disabled}
-            className="flex-1 min-w-0 flex items-center justify-center gap-2 h-8 px-2 font-medium text-xs sm:text-sm text-foreground hover:bg-muted/70 rounded-[12px] transition-colors cursor-pointer"
+            className="flex-1 min-w-0 flex items-center justify-center gap-2 h-8 px-2 font-normal text-xs sm:text-sm text-foreground hover:bg-transparent data-[state=open]:bg-transparent rounded-[12px] transition-colors cursor-pointer"
           >
-            <CalendarDays className="h-4 w-4 shrink-0" />
+            <CalendarDays className="h-4 w-4 shrink-0 opacity-50" />
             <span className="truncate">{formatPeriodoLabel(value)}</span>
           </Button>
         </PopoverTrigger>

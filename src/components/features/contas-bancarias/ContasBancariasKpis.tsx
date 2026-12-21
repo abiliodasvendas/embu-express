@@ -15,7 +15,7 @@ export function ContasBancariasKpis({ resumo, isLoading = false }: ContasBancari
   const saldoAtual = resumo?.saldo_atual ?? 0;
 
   return (
-    <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-3 overflow-x-auto [scrollbar-width:none] pb-1 sm:grid sm:grid-cols-3 xl:grid-cols-5">
+    <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-3 overflow-x-auto [scrollbar-width:none] pb-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
       <KpiCaixaCard
         titulo="Saldo em Conta"
         valor={saldoAtual}

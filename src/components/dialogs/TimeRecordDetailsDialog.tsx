@@ -13,7 +13,7 @@ import { formatMinutes, getStatusColorClass, getStatusLabel, formatTime } from "
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Building2, CalendarClock, Clock, Edit2, MapPin, Pause } from "lucide-react";
-import { usePermissions } from "@/hooks/business/usePermissions";
+import { useRegistroAtualizado } from "@/hooks/ui/useRegistroAtualizado";
 
 interface TimeRecordDetailsDialogProps {
   isOpen: boolean;
@@ -26,10 +26,10 @@ interface TimeRecordDetailsDialogProps {
 export function TimeRecordDetailsDialog({
   isOpen,
   onClose,
-  record,
+  record: registroInicial,
   onEdit
 }: TimeRecordDetailsDialogProps) {
-  const { can } = usePermissions();
+  const record = useRegistroAtualizado(registroInicial);
   if (!record) return null;
 
   const formatDate = (dateStr: string) => {

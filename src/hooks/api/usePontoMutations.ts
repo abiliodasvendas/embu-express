@@ -1,4 +1,5 @@
 import { messages } from "@/constants/messages";
+import { TIME_RECORD_QUERY_KEY } from "./useTimeRecord";
 import { TURNOS_BLOQUEADOS_HOJE_QUERY_KEY } from "./useTurnosBloqueadosHoje";
 import { pontoApi } from "@/services/api/ponto.api";
 import { RegistroPonto, PontoLocation } from "@/types/database";
@@ -14,6 +15,7 @@ async function invalidatePontoCache(queryClient: QueryClient, _colaboradorId?: s
   // Invalidar a chave pai já invalida todas as chaves filhas/específicas por padrão no React Query
   await Promise.all([
     queryClient.invalidateQueries({ queryKey: ["time-records"] }),
+    queryClient.invalidateQueries({ queryKey: [TIME_RECORD_QUERY_KEY] }),
     queryClient.invalidateQueries({ queryKey: ["time-mirror"] }),
     queryClient.invalidateQueries({ queryKey: ["financeiro-extrato"] }),
     queryClient.invalidateQueries({ queryKey: ["ocorrencias"] }),

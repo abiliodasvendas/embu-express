@@ -1,12 +1,15 @@
 import { PONTO_STATUS_UI_CONFIG } from "@/config/ponto-ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ManagementStatus } from "@/types/enums";
+import { ORDEM_SITUACOES } from "@/hooks/business/controleAtividadeHelper";
 import { cn } from "@/lib/utils";
+
+const FILTROS_SITUACAO = [ManagementStatus.ALL, ...ORDEM_SITUACOES];
 
 interface TimeTrackingKpiFiltersProps {
   activeFilter: ManagementStatus | null;
   counts: Record<string, number>;
-  onFilterClick: (status: ManagementStatus | "ALL") => void;
+  onFilterClick: (status: ManagementStatus) => void;
   className?: string;
   isLoading?: boolean;
 }
@@ -18,28 +21,18 @@ export function TimeTrackingKpiFilters({
   className,
   isLoading = false,
 }: TimeTrackingKpiFiltersProps) {
-  const statuses = [
-    ManagementStatus.ALL,
-    ManagementStatus.LATE,
-    ManagementStatus.OVERTIME,
-    ManagementStatus.WORKING,
-    ManagementStatus.ABSENT,
-    ManagementStatus.WAITING,
-    ManagementStatus.DONE
-  ];
-
   return (
     <div
       className={cn(
-        "-mx-4 sm:mx-0 px-4 sm:px-0 flex sm:grid sm:grid-cols-4 md:grid-cols-7 gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 sm:pb-0",
+        "-mx-4 sm:mx-0 px-4 sm:px-0 flex sm:grid sm:grid-cols-4 min-[1440px]:grid-cols-8 gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 sm:pb-0",
         className
       )}
     >
-      {statuses.map((status) => {
-        const config = PONTO_STATUS_UI_CONFIG[status as ManagementStatus];
+      {FILTROS_SITUACAO.map((status) => {
+        const config = PONTO_STATUS_UI_CONFIG[status];
         const isActive =
           (status === ManagementStatus.ALL && activeFilter === null) ||
-          activeFilter === (status as ManagementStatus);
+          activeFilter === status;
         const count = counts[status] || 0;
         const Icon = config.icon;
 
@@ -49,9 +42,9 @@ export function TimeTrackingKpiFilters({
             type="button"
             onClick={() => onFilterClick(status)}
             className={cn(
-              "min-w-[110px] sm:min-w-0 flex-1 flex flex-col items-center justify-center p-3 rounded-[18px] transition-all text-center select-none cursor-pointer active:scale-95",
+              "min-w-[128px] sm:min-w-0 flex-1 flex flex-col items-center justify-center px-2 py-3 rounded-[18px] transition-all text-center select-none cursor-pointer active:scale-95",
               isActive
-                ? cn("border-2 shadow-xs scale-[1.02]", config.border, config.bg)
+                ? cn("border-2 shadow-xs", config.border, config.bg)
                 : "border border-border bg-card hover:bg-muted/40 shadow-xs hover:border-border/80"
             )}
           >

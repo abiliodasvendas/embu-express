@@ -62,7 +62,8 @@ export default function PublicTimeTracking() {
                                 onChange={(e) => vm.setSelectedTurno(e.target.value)}
                                 icon={<Timer className="h-4 w-4" />}
                                 variant="white"
-                                className="h-11 rounded-[18px] w-full sm:w-[200px] text-xs sm:text-sm"
+                                className="h-11 rounded-[18px] text-xs sm:text-sm"
+                                wrapperClassName="sm:w-[200px]"
                             >
                                 <option value={FilterOptions.TODOS}>Todos os turnos</option>
                                 {vm.uniqueShifts.map((label: string) => (
@@ -85,9 +86,7 @@ export default function PublicTimeTracking() {
                     ) : (
                         <TimeTrackingList
                             records={vm.filteredRecords}
-                            date={vm.date}
                             showActions={false}
-                            ausenciasManuais={vm.ausenciasManuais}
                         />
                     )}
                 </div>

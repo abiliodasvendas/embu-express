@@ -74,12 +74,15 @@ export enum PontoSide {
 export enum ManagementStatus {
   ALL = 'ALL',
   LATE = 'LATE',
+  STARTING_SOON = 'STARTING_SOON',
   WORKING = 'WORKING',
   OVERTIME = 'OVERTIME',
   DONE = 'DONE',
   WAITING = 'WAITING',
   ABSENT = 'ABSENT'
 }
+
+export type SituacaoAtividade = Exclude<ManagementStatus, ManagementStatus.ALL>;
 
 export enum TicketType {
   BUG = 'BUG',

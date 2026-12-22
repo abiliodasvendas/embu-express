@@ -1,8 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useSearchFilters, usePontoFilters, useHierarchyFilters, useFiltersManager, useBatchFilters } from './useFilters';
 import { useTimeTrackingBusiness } from '../business/useTimeTrackingBusiness';
-import { getManagementStatus } from "@/utils/ponto";
-import { FilterOptions, ManagementStatus, StatusVisualPonto } from '@/types/enums';
+import { FilterOptions, ManagementStatus } from '@/types/enums';
 import { RegistroPonto, Usuario, ColaboradorCliente } from '@/types/database';
 import { useLayout } from '@/contexts/LayoutContext';
 import { useCreatePonto, useUpdatePonto, useDeletePonto } from '../api/usePontoMutations';
@@ -14,6 +13,7 @@ import { safeCloseDialog } from './useDialogClose';
 import { useManualAbsences } from '../api/useManualAbsences';
 import { useTentativasBloqueadas } from '../api/useTentativasBloqueadas';
 import { resumirTentativasPorTurno } from '../business/pontoBloqueioHelper';
+import { contarPorSituacao } from '../business/controleAtividadeHelper';
 
 interface UseTimeTrackingViewModelProps {
     uuid?: string;
@@ -65,7 +65,7 @@ export function useTimeTrackingViewModel({
         searchTerm: searchTerm
     });
 
-    const { ausenciasManuais, addManualAbsence, removeManualAbsence, isLoading: isManualAbsenceLoading } = useManualAbsences(date, !uuid);
+    const { addManualAbsence, removeManualAbsence } = useManualAbsences(formattedDateString);
     const { data: tentativasBloqueadas = [] } = useTentativasBloqueadas(formattedDateString, isAdmin && !uuid);
     const resumoTentativasPorTurno = useMemo(() => resumirTentativasPorTurno(tentativasBloqueadas), [tentativasBloqueadas]);
 
@@ -74,7 +74,7 @@ export function useTimeTrackingViewModel({
 
     const records = uuid ? (publicRecords || []) : (externalRecords || adminRecords);
     const collaborators = uuid ? (publicCollabs as Usuario[]) : externalCollaborators;
-    const isLoading = uuid ? (isPublicLoading || isManualAbsenceLoading) : (isAdminLoading || isManualAbsenceLoading);
+    const isLoading = uuid ? isPublicLoading : isAdminLoading;
     const isInitialLoading = isLoading && (!records || records.length === 0);
     const refetch = uuid ? refetchPublic : refetchAdmin;
 
@@ -84,9 +84,7 @@ export function useTimeTrackingViewModel({
 
     const { processedRecords, uniqueShifts } = useTimeTrackingBusiness({
         records,
-        date,
-        collaborators,
-        ausenciasManuais
+        collaborators
     });
 
     const activeParams = ["search", "usuario", "cliente", "turno"];
@@ -154,27 +152,11 @@ export function useTimeTrackingViewModel({
         });
     }, [processedRecords, searchTerm, selectedUsuario, selectedCliente, selectedTurno]);
 
-    const dynamicKpiCounts = useMemo(() => {
-        const counts: Record<string, number> = {
-            [ManagementStatus.ALL]: baseFilteredRecords.length,
-            [ManagementStatus.LATE]: 0,
-            [ManagementStatus.WORKING]: 0,
-            [ManagementStatus.OVERTIME]: 0,
-            [ManagementStatus.DONE]: 0,
-            [ManagementStatus.WAITING]: 0,
-            [ManagementStatus.ABSENT]: 0
-        };
-        baseFilteredRecords.forEach(r => {
-            if (counts[r.mgtStatus] !== undefined) {
-                counts[r.mgtStatus]++;
-            }
-        });
-        return counts;
-    }, [baseFilteredRecords]);
+    const dynamicKpiCounts = useMemo(() => contarPorSituacao(baseFilteredRecords), [baseFilteredRecords]);
 
     const filteredRecords = useMemo(() => {
         if (!activeKpiFilter) return baseFilteredRecords;
-        return baseFilteredRecords.filter(r => r.mgtStatus === activeKpiFilter);
+        return baseFilteredRecords.filter(r => r.situacao === activeKpiFilter);
     }, [baseFilteredRecords, activeKpiFilter]);
 
     const activeFiltersCount = useMemo(() => {
@@ -207,7 +189,6 @@ export function useTimeTrackingViewModel({
         dynamicKpiCounts,
         uniqueShifts,
         collaborators,
-        ausenciasManuais,
         resumoTentativasPorTurno,
 
         isLoading,

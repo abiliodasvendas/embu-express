@@ -1,4 +1,4 @@
-import { SituacaoAlocacaoItem, StatusUsuario, TicketType, TicketStatus, TicketPriority } from "./enums";
+import { SituacaoAlocacaoItem, StatusUsuario, TicketType, TicketStatus, TicketPriority, SituacaoAtividade } from "./enums";
 import type { TipoContaPagarType } from "@/constants/financeiro.constants";
 
 export interface Perfil {
@@ -176,6 +176,8 @@ export interface RegistroPonto {
   colaborador_cliente?: ColaboradorCliente;
   observacao?: string | null;
   ausente?: boolean;
+  ausencia_manual?: boolean;
+  situacao?: SituacaoAtividade;
 }
 
 export interface RelatorioPonto extends RegistroPonto {

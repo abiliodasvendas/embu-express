@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { CONTROLE_ATIVIDADE_REFETCH_MS } from "@/constants/ponto";
 import { api } from "@/services/api/client";
 import { RegistroPonto, Usuario, Client } from "@/types/database";
 import { EspelhoPontoMensal } from "@/types/ponto-relatorio";
@@ -38,6 +39,7 @@ export function usePublicTimeTracking(uuid?: string, date?: string) {
             });
             return data;
         },
+        refetchInterval: CONTROLE_ATIVIDADE_REFETCH_MS,
         enabled: !!uuid && !!date
     });
 }

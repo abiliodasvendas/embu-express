@@ -1,6 +1,6 @@
 import { RegistroPonto, Pausa, PontoLocation } from "@/types/database";
 import { EspelhoPontoMensal } from "@/types/ponto-relatorio";
-import { AusenciaManual, AusenciaManualTurnoPayload, TentativaInicioBloqueada, TurnosBloqueados } from "@/types/ponto-bloqueio";
+import { AusenciaManualTurnoPayload, TentativaInicioBloqueada, TurnosBloqueados } from "@/types/ponto-bloqueio";
 import { apiClient } from "./client";
 
 export const pontoApi = {
@@ -36,9 +36,6 @@ export const pontoApi = {
 
   getById: (id: number): Promise<RegistroPonto> =>
     apiClient.get(`/pontos/${id}`).then(res => res.data),
-
-  listManualAbsences: (date: string): Promise<AusenciaManual[]> =>
-    apiClient.get(`/pontos/manual-absence`, { params: { date } }).then(res => res.data),
 
   addManualAbsence: (date: string, { usuarioId, colaboradorClienteId }: AusenciaManualTurnoPayload): Promise<void> =>
     apiClient.post(`/pontos/manual-absence`, { date, userId: usuarioId, colaboradorClienteId }).then(res => res.data),

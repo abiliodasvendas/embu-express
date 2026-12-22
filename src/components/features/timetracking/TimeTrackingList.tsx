@@ -1,10 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useDeletePonto } from "@/hooks/api/usePontoMutations";
 import { useTimeRecordActions } from "@/hooks/business/useTimeRecordActions";
 import { useLayout } from "@/contexts/LayoutContext";
 import { RegistroPonto } from "@/types/database";
-import { ManagementStatus, OccurrenceFormMode } from "@/types/enums";
-import { getManagementStatus } from "@/utils/ponto";
+import { OccurrenceFormMode } from "@/types/enums";
 import { TimeRecordCard } from "./TimeRecordCard";
 import { safeCloseDialog } from "@/hooks";
 import { useTiposOcorrencia } from "@/hooks/api/useOcorrencias";
@@ -13,67 +12,64 @@ import { ocorrenciaService } from "@/services/api/ocorrencia.service";
 import { PONTO_STATUS_UI_CONFIG } from "@/config/ponto-ui";
 import { cn } from "@/lib/utils";
 import { TIPO_OCORRENCIA_SEM_ATIVIDADE } from "@/constants/ponto";
-import { AusenciaManual, AusenciaManualTurnoPayload, ResumoTentativasTurno } from "@/types/ponto-bloqueio";
-import { buscarResumoTentativasDoTurno, isAusenciaManualDoTurno } from "@/hooks/business/pontoBloqueioHelper";
+import { AusenciaManualTurnoPayload, ResumoTentativasTurno } from "@/types/ponto-bloqueio";
+import { buscarResumoTentativasDoTurno } from "@/hooks/business/pontoBloqueioHelper";
+import { agruparPorSituacao, getChaveDoRegistro, getTurnoDoRegistro } from "@/hooks/business/controleAtividadeHelper";
 import { getLocalDate } from "@/utils/date";
 
 interface TimeTrackingListProps {
   records: RegistroPonto[];
-  date: Date;
   showClient?: boolean;
   showActions?: boolean;
-  ausenciasManuais?: AusenciaManual[];
   resumoTentativasPorTurno?: Record<string, ResumoTentativasTurno>;
   addManualAbsence?: { mutateAsync: (payload: AusenciaManualTurnoPayload) => Promise<unknown> };
   removeManualAbsence?: { mutateAsync: (payload: AusenciaManualTurnoPayload) => Promise<unknown> };
 }
 
 interface TimeTrackingItemProps {
-  record: RegistroPonto & { mgtStatus?: ManagementStatus };
-  date: Date;
+  record: RegistroPonto;
+  isExpanded: boolean;
+  onExpandedChange: (isExpanded: boolean) => void;
   showClient?: boolean;
   showActions?: boolean;
   onDetails: (record: RegistroPonto) => void;
   onEdit: (record: RegistroPonto) => void;
   onDelete: (record: RegistroPonto) => void;
   onMarkAbsent: (record: RegistroPonto) => void;
-  isManuallyAbsent: boolean;
   isInicioBloqueado: boolean;
   resumoTentativas: ResumoTentativasTurno | null;
 }
 
 function TimeTrackingItem({
   record,
-  date,
+  isExpanded,
+  onExpandedChange,
   showClient,
   showActions = true,
   onDetails,
   onEdit,
   onDelete,
   onMarkAbsent,
-  isManuallyAbsent,
   isInicioBloqueado,
   resumoTentativas
 }: TimeTrackingItemProps) {
   const actions = useTimeRecordActions({
     record,
-    date,
     onDetails,
     onEdit,
     onDelete,
-    onMarkAbsent,
-    isManuallyAbsent
+    onMarkAbsent
   });
 
   return (
     <TimeRecordCard
       record={record}
-      date={date}
+      isExpanded={isExpanded}
+      onExpandedChange={onExpandedChange}
       onDetails={onDetails}
       actions={showActions ? actions : []}
       showActions={showActions}
       showClient={showClient}
-      isManual={isManuallyAbsent}
       isInicioBloqueado={isInicioBloqueado}
       resumoTentativas={resumoTentativas}
     />
@@ -82,10 +78,8 @@ function TimeTrackingItem({
 
 export function TimeTrackingList({
   records,
-  date,
   showClient = false,
   showActions = true,
-  ausenciasManuais = [],
   resumoTentativasPorTurno = {},
   addManualAbsence,
   removeManualAbsence
@@ -131,12 +125,6 @@ export function TimeTrackingList({
     });
   };
 
-  const getTurnoDoRegistro = (record: RegistroPonto): number | null =>
-    record.colaborador_cliente_id ?? record.colaborador_cliente?.id ?? null;
-
-  const isAusenteNoTurno = (record: RegistroPonto): boolean =>
-    isAusenciaManualDoTurno(ausenciasManuais, record.usuario_id, getTurnoDoRegistro(record));
-
   const removerOcorrenciasSemAtividade = async (record: RegistroPonto, tipoId: number, colaboradorClienteId: number | null) => {
     const ocorrencias = await ocorrenciaService.listOcorrencias({
       usuario_id: record.usuario_id,
@@ -160,7 +148,7 @@ export function TimeTrackingList({
     const colaboradorClienteId = getTurnoDoRegistro(record);
     const payload: AusenciaManualTurnoPayload = { usuarioId: record.usuario_id, colaboradorClienteId };
 
-    if (isAusenteNoTurno(record)) {
+    if (record.ausencia_manual) {
       if (tipoSemAtividade) {
         try {
           await removerOcorrenciasSemAtividade(record, tipoSemAtividade.id, colaboradorClienteId);
@@ -197,60 +185,45 @@ export function TimeTrackingList({
 
   const hoje = getLocalDate();
 
-  const statusOrder = [
-    { key: ManagementStatus.LATE, label: "Atrasados" },
-    { key: ManagementStatus.OVERTIME, label: "Hora Extra" },
-    { key: ManagementStatus.WORKING, label: "Trabalhando" },
-    { key: ManagementStatus.ABSENT, label: "Sem Atividade" },
-    { key: ManagementStatus.WAITING, label: "Aguardando Início" },
-    { key: ManagementStatus.DONE, label: "Finalizado" }
-  ];
-
-  const grouped = useMemo(() => {
-    return records.reduce((acc, record) => {
-      const status =
-        (record as RegistroPonto & { mgtStatus?: string }).mgtStatus ||
-        getManagementStatus(record, date);
-      if (!acc[status]) acc[status] = [];
-      acc[status].push(record);
-      return acc;
-    }, {} as Record<string, RegistroPonto[]>);
-  }, [records, date]);
+  const secoes = useMemo(() => agruparPorSituacao(records), [records]);
+  const [registrosExpandidos, setRegistrosExpandidos] = useState<Record<string, boolean>>({});
 
   return (
     <div className="space-y-10">
-      {statusOrder.map(({ key, label }) => {
-        const groupRecords = grouped[key] || [];
-        if (groupRecords.length === 0) return null;
-        const config = PONTO_STATUS_UI_CONFIG[key as ManagementStatus];
+      {secoes.map(({ situacao, registros }) => {
+        const config = PONTO_STATUS_UI_CONFIG[situacao];
 
         return (
-          <div key={key} className="space-y-4">
+          <div key={situacao} className="space-y-4">
             <div className="flex items-center gap-2.5 px-1">
-              <span className={cn("w-2.5 h-2.5 rounded-full shrink-0", config?.borderSide || "bg-muted-foreground")} />
-              <h3 className={cn("text-xs sm:text-sm font-bold uppercase tracking-wider", config?.color || "text-muted-foreground")}>
-                {label} ({groupRecords.length})
+              <span className={cn("w-2.5 h-2.5 rounded-full shrink-0", config.borderSide)} />
+              <h3 className={cn("text-xs sm:text-sm font-bold uppercase tracking-wider", config.color)}>
+                {config.titulo ?? config.label} ({registros.length})
               </h3>
               <div className="h-px bg-border flex-1" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {groupRecords.map((record) => (
-                <TimeTrackingItem
-                  key={record.id}
-                  record={record as RegistroPonto & { mgtStatus?: ManagementStatus }}
-                  date={date}
-                  showClient={showClient}
-                  showActions={showActions}
-                  onDetails={openDetails}
-                  onEdit={handleEdit}
-                  onDelete={handleDelete}
-                  onMarkAbsent={handleMarkAbsent}
-                  isManuallyAbsent={isAusenteNoTurno(record)}
-                  isInicioBloqueado={showActions && isAusenteNoTurno(record) && record.data_referencia >= hoje}
-                  resumoTentativas={buscarResumoTentativasDoTurno(resumoTentativasPorTurno, record.usuario_id, getTurnoDoRegistro(record))}
-                />
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 min-[1440px]:grid-cols-3 gap-4 items-start">
+              {registros.map((record) => {
+                const chave = getChaveDoRegistro(record);
+
+                return (
+                  <TimeTrackingItem
+                    key={chave}
+                    record={record}
+                    isExpanded={!!registrosExpandidos[chave]}
+                    onExpandedChange={(isExpanded) => setRegistrosExpandidos((atuais) => ({ ...atuais, [chave]: isExpanded }))}
+                    showClient={showClient}
+                    showActions={showActions}
+                    onDetails={openDetails}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                    onMarkAbsent={handleMarkAbsent}
+                    isInicioBloqueado={showActions && !!record.ausencia_manual && record.data_referencia >= hoje}
+                    resumoTentativas={buscarResumoTentativasDoTurno(resumoTentativasPorTurno, record.usuario_id, getTurnoDoRegistro(record))}
+                  />
+                );
+              })}
             </div>
           </div>
         );

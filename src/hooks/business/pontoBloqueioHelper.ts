@@ -1,17 +1,4 @@
-import { AusenciaManual, ResumoTentativasTurno, TentativaInicioBloqueada, TurnosBloqueados } from "@/types/ponto-bloqueio";
-
-export function isAusenciaManualDoTurno(
-  ausencias: AusenciaManual[],
-  usuarioId: string | undefined,
-  colaboradorClienteId: number | null | undefined
-): boolean {
-  if (!usuarioId) return false;
-  return ausencias.some(
-    (ausencia) =>
-      ausencia.usuario_id === usuarioId &&
-      (ausencia.colaborador_cliente_id === null || ausencia.colaborador_cliente_id === (colaboradorClienteId ?? null))
-  );
-}
+import { ResumoTentativasTurno, TentativaInicioBloqueada, TurnosBloqueados } from "@/types/ponto-bloqueio";
 
 export function chaveTurnoTentativa(usuarioId: string, colaboradorClienteId: number | null | undefined): string {
   return `${usuarioId}:${colaboradorClienteId ?? "geral"}`;

@@ -87,9 +87,7 @@ export default function TimeTracking() {
                         <div className={cn("transition-opacity duration-200", vm.isFetching && "opacity-60")}>
                             <TimeTrackingList
                                 records={vm.filteredRecords}
-                                date={vm.date}
                                 showClient={true}
-                                ausenciasManuais={vm.ausenciasManuais}
                                 resumoTentativasPorTurno={vm.resumoTentativasPorTurno}
                                 addManualAbsence={vm.addManualAbsence}
                                 removeManualAbsence={vm.removeManualAbsence}

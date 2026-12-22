@@ -1,3 +1,4 @@
+import { CONTROLE_ATIVIDADE_REFETCH_MS } from "@/constants/ponto";
 import { FilterOptions } from "@/types/enums";
 import { apiClient } from "@/services/api/client";
 import { RegistroPonto } from "@/types/database";
@@ -25,10 +26,7 @@ export function useTimeRecords({ date, searchTerm, usuarioId, clienteId, incluir
       const response = await apiClient.get<RegistroPonto[]>(`/pontos?${params.toString()}`);
       return response.data;
     },
-    // Refresh every 30 seconds to keep statuses updated securely
-    refetchInterval: 30000,
-    // FORCE FRESH DATA (User Request)
-    // "Quase como se não houvesse react query"
+    refetchInterval: CONTROLE_ATIVIDADE_REFETCH_MS,
     staleTime: 0,
     gcTime: 0,
     refetchOnMount: true,

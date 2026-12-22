@@ -98,6 +98,8 @@ export const messages = {
     },
     labels: {
       nenhumColaborador: "Nenhum colaborador selecionado",
+      verHorarios: "Ver entrada e saída",
+      ocultarHorarios: "Ocultar entrada e saída",
       escolhaColaborador: "Escolha um colaborador acima para visualizar o espelho de atividade.",
       semRegistros: "Sem registros neste mês",
       semRegistrosDesc: "Não foram encontradas atividades nem escala configurada para este colaborador no período selecionado.",

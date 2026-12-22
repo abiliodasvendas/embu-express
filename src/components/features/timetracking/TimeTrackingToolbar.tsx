@@ -36,7 +36,7 @@ export function TimeTrackingToolbar({
 }: TimeTrackingToolbarProps) {
   return (
     <div className="flex flex-col space-y-4 mb-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="flex flex-col min-[1440px]:flex-row min-[1440px]:items-end justify-between gap-4">
         <div className="flex items-end gap-3">
           <div className="flex flex-col space-y-1.5 w-full sm:w-auto">
             <Label className="text-xs font-medium text-muted-foreground ml-1">Data</Label>
@@ -63,7 +63,7 @@ export function TimeTrackingToolbar({
           )}
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 w-full lg:w-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 w-full min-[1440px]:w-auto">
           <div className="flex flex-col space-y-1.5 flex-1 sm:flex-initial sm:min-w-[220px]">
             <Label className="text-xs font-medium text-muted-foreground ml-1">Colaborador</Label>
             <Combobox

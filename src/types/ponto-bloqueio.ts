@@ -1,9 +1,3 @@
-export interface AusenciaManual {
-  usuario_id: string;
-  colaborador_cliente_id: number | null;
-  data_referencia: string;
-}
-
 export interface AusenciaManualTurnoPayload {
   usuarioId: string;
   colaboradorClienteId: number | null;

@@ -38,7 +38,7 @@ export default function Configuracoes() {
             Configurações
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Parametrizações operacionais de jornada, tolerâncias e regras financeiras
+            Parametrizações operacionais de atividade, tolerâncias e regras financeiras
           </p>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default function Configuracoes() {
         <TabsList className="w-full sm:w-auto inline-flex">
           <TabsTrigger value="jornada" className="gap-2">
             <Clock className="h-4 w-4" />
-            <span>Jornada & Ponto</span>
+            <span>Registro de Atividade</span>
           </TabsTrigger>
           <TabsTrigger value="financeiro" className="gap-2">
             <CircleDollarSign className="h-4 w-4" />

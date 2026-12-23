@@ -32,10 +32,10 @@ export function RetaguardaHeader({
         </div>
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Retaguarda Operacional & Risco de Folha
+            Retaguarda Operacional & Risco de Adiantamentos
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Acompanhamento de coberturas por equipe interna e previsão de risco nos vales do dia 20
+            Acompanhamento de coberturas por equipe interna e previsão de risco nos adiantamentos do dia 20
           </p>
         </div>
       </div>

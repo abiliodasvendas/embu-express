@@ -17,10 +17,10 @@ export function FluxoCaixaMarcosSection({
         </div>
         <div className="min-w-0">
           <p className="text-xs font-bold text-foreground leading-tight truncate">
-            Desembolso de Salários
+            Pagamento dos Contratos
           </p>
           <p className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
-            Saldo Líquido da Folha Anterior
+            Saldo Líquido do Mês Anterior
           </p>
         </div>
       </div>
@@ -45,10 +45,10 @@ export function FluxoCaixaMarcosSection({
         </div>
         <div className="min-w-0">
           <p className="text-xs font-bold text-foreground leading-tight truncate">
-            Vales + DAS
+            Adiantamentos + DAS
           </p>
           <p className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
-            Adiantamento Quinzenal e Simples
+            Serviço Prestado e Simples
           </p>
         </div>
       </div>

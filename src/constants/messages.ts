@@ -161,7 +161,7 @@ export const messages = {
       ok: "OK",
       off: "OFF",
       futuro: "FUTURO",
-      trabalhado: "Trabalhado",
+      trabalhado: "Com Atividade",
       ausencia: "Sem Atividade",
       naoVigente: "Não Vigente",
       dataFutura: "Data Futura",
@@ -381,7 +381,7 @@ export const messages = {
     },
     calendario: {
       labels: {
-        trabalhado: "Trabalhado",
+        trabalhado: "Com Atividade",
         ausencia: "Sem Atividade",
         verTutorialLocalizacao: "Como ativar a localização",
         futuro: "Futuro",

@@ -137,7 +137,7 @@ export function ConvenioAuditoriaKpis({
             <div className="mt-2 text-xs text-muted-foreground flex items-center justify-between">
               <span>{auditoria.lancamentos_motoboys.length} lançamentos</span>
               <span className="text-[10px] font-bold text-foreground bg-muted px-2 py-0.5 rounded-[6px] border border-border">
-                Retido na Folha
+                Retido no Fechamento
               </span>
             </div>
           </>

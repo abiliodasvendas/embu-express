@@ -75,7 +75,7 @@ export const pagesItems: PageItem[] = [
         category: MENU_CATEGORIES.PONTO
     },
     {
-        title: "Mapa de Jornada",
+        title: "Mapa de Atividade",
         href: ROUTES.PRIVATE.MAPA_ATIVIDADE,
         icon: MapPin,
         permissionKey: PERMISSIONS.PONTO.ADMIN_VER,

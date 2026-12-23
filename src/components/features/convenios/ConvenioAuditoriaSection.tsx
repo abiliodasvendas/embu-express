@@ -241,7 +241,7 @@ export function ConvenioAuditoriaSection({
                               variant="outline"
                               className="text-[10px] font-semibold bg-muted text-foreground border-border"
                             >
-                              Desconto Folha
+                              Desconto no Fechamento
                             </Badge>
                           ) : (
                             <Badge

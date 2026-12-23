@@ -100,7 +100,7 @@ export function ExtratoKpis({
                         onClick={onDispensarAdiantamento}
                       >
                         <Ban className="h-4 w-4 mr-2" />
-                        Dispensar Vale
+                        Dispensar Adiantamento
                       </Button>
                     )}
                     <Button
@@ -121,7 +121,7 @@ export function ExtratoKpis({
                   >
                     <X className="h-4 w-4 mr-2" />
                     {(extrato.totais?.total_adiantamento || 0) === 0
-                      ? "Desfazer Dispensa do Vale"
+                      ? "Desfazer Dispensa do Adiantamento"
                       : getMessage("financeiro.confirmacao.desfazer_adiantamento.titulo")}
                   </Button>
                 )}

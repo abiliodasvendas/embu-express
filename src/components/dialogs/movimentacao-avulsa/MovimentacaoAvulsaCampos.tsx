@@ -167,7 +167,7 @@ export function MovimentacaoAvulsaCampos({
               </FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Ex: Transferência para cobertura de folha Omie"
+                  placeholder="Ex: Transferência para pagamento de prestadores Omie"
                   {...field}
                   className="h-11 rounded-[18px] bg-background text-xs sm:text-sm font-medium"
                 />

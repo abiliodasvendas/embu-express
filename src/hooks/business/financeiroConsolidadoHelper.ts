@@ -138,7 +138,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
       items.push({
         id: `turno-adiantamento-${idx}`,
         grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
-        descricao: `Adiantamento Quinzenal`,
+        descricao: `Adiantamento de Serviço Prestado`,
         tipo: "SAIDA",
         valor: parseFloat(resumo.valores_fixos.adiantamento.toFixed(2)),
       });

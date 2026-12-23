@@ -28,9 +28,9 @@ export function FinanceiroTab({
           config={configSalarios}
           onSave={(valor) => onSave(configSalarios.chave, valor)}
           isSaving={isSaving(configSalarios.chave)}
-          title="Dia de Desembolso de Salários"
-          description="Dia padrão do mês previsto para pagamento do saldo líquido da folha anterior aos colaboradores."
-          example="Ex: Se definido como 7, o fluxo de caixa projeta a saída do salário no dia 07 do mês."
+          title="Dia de Pagamento dos Contratos"
+          description="Dia padrão do mês previsto para pagamento do saldo líquido dos contratos do mês anterior."
+          example="Ex: Se definido como 7, o fluxo de caixa projeta a saída dos contratos no dia 07 do mês."
           icon={CircleDollarSign}
         />
       )}
@@ -40,9 +40,9 @@ export function FinanceiroTab({
           config={configVales}
           onSave={(valor) => onSave(configVales.chave, valor)}
           isSaving={isSaving(configVales.chave)}
-          title="Dia de Adiantamento Salarial (Vales)"
-          description="Dia padrão do mês previsto para pagamento de adiantamento aos colaboradores."
-          example="Ex: Se definido como 20 (ou 15), o adiantamento salarial será projetado para este dia no fluxo de caixa."
+          title="Dia do Adiantamento de Serviço Prestado"
+          description="Dia padrão do mês previsto para pagamento do adiantamento de serviço prestado."
+          example="Ex: Se definido como 20 (ou 15), o adiantamento será projetado para este dia no fluxo de caixa."
           icon={Clock}
         />
       )}

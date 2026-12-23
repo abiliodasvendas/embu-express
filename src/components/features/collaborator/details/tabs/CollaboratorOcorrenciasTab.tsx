@@ -36,7 +36,7 @@ export function CollaboratorOcorrenciasTab({
             <div>
               <span className="block font-semibold">Histórico de Ocorrências</span>
               <span className="text-xs text-muted-foreground font-medium mt-0.5">
-                Registros de ausências, atrasos e outros eventos.
+                Registros de dias sem atividade, atrasos e outros eventos.
               </span>
             </div>
           </CardTitle>

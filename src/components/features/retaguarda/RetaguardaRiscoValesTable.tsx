@@ -40,10 +40,10 @@ export function RetaguardaRiscoValesTable({
           </div>
           <div>
             <h3 className="font-semibold text-foreground text-sm uppercase tracking-tight">
-              Prevenção de Saldo Negativo na Folha (Adiantamentos Salariais)
+              Prevenção de Saldo Negativo (Adiantamentos de Serviço Prestado)
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Cruzamento preditivo de faltas e convênios integrado às confirmações manuais de adiantamento.
+              Cruzamento preditivo de dias sem atividade e convênios integrado às confirmações manuais de adiantamento.
             </p>
           </div>
         </div>
@@ -115,15 +115,15 @@ export function RetaguardaRiscoValesTable({
               <thead className="bg-muted/30">
                 <tr className="border-b border-border text-muted-foreground uppercase tracking-wider font-semibold text-[11px]">
                   <th className="py-3.5 px-4 pl-6">Colaborador</th>
-                  <th className="py-3.5 px-4 text-right">Salário Base</th>
-                  <th className="py-3.5 px-4 text-right">Vale Previsto</th>
-                  <th className="py-3.5 px-4 text-center">Situação do Vale</th>
-                  <th className="py-3.5 px-4 text-center">Faltas Q1</th>
-                  <th className="py-3.5 px-4 text-right">Desc. Faltas</th>
+                  <th className="py-3.5 px-4 text-right">Contrato Base</th>
+                  <th className="py-3.5 px-4 text-right">Adiantamento Previsto</th>
+                  <th className="py-3.5 px-4 text-center">Situação do Adiantamento</th>
+                  <th className="py-3.5 px-4 text-center">Sem Ativ. Q1</th>
+                  <th className="py-3.5 px-4 text-right">Desc. Sem Ativ.</th>
                   <th className="py-3.5 px-4 text-right">Convênios Q1</th>
                   <th className="py-3.5 px-4 text-right">Saldo Proj. Dia 07</th>
                   <th className="py-3.5 px-4 text-center">Grau de Risco</th>
-                  <th className="py-3.5 px-4 pr-6 text-right">Sugestão Vale Seguro</th>
+                  <th className="py-3.5 px-4 pr-6 text-right">Sugestão de Adiantamento Seguro</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">

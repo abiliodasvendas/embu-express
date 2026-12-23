@@ -44,10 +44,10 @@ export function JornadaTab({
             config={configHeExcessiva}
             onSave={(valor) => onSave(configHeExcessiva.chave, valor)}
             isSaving={isSaving(configHeExcessiva.chave)}
-            title="Limite de Hora Extra Alerta"
-            description="Define o tempo de jornada excedente que dispara um alerta de segurança/fadiga para a gerência."
+            title="Limite de Tempo Adicional"
+            description="Define o tempo de atividade excedente que dispara um alerta de segurança/fadiga para a gerência."
             icon={AlertTriangle}
-            example="Ex: Se definido como 120 min, o sistema avisa quando o colaborador trabalhar 2h além do seu horário."
+            example="Ex: Se definido como 120 min, o sistema avisa quando a atividade passar 2h do horário previsto."
           />
         )}
 

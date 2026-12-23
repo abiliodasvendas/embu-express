@@ -163,10 +163,10 @@ export function useFinancialReportView({
     const isDispensa = (extrato?.totais?.total_adiantamento || 0) === 0;
     openConfirmationDialog({
       title: isDispensa
-        ? "Desfazer Dispensa do Vale"
+        ? "Desfazer Dispensa do Adiantamento"
         : getMessage("financeiro.confirmacao.desfazer_adiantamento.titulo"),
       description: isDispensa
-        ? "Deseja desfazer a dispensa do vale nesta competência? O adiantamento voltará a aparecer como pendente caso o colaborador seja elegível."
+        ? "Deseja desfazer a dispensa do adiantamento nesta competência? Ele voltará a aparecer como pendente caso o colaborador seja elegível."
         : getMessage("financeiro.confirmacao.desfazer_adiantamento.descricao"),
       confirmText: isDispensa
         ? "Desfazer Dispensa"
@@ -188,8 +188,8 @@ export function useFinancialReportView({
     openConfirmationDialog({
       title: "Dispensar Adiantamento no Mês",
       description:
-        "Deseja dispensar o adiantamento deste colaborador nesta competência? O lançamento sairá das pendências sem movimentar conta bancária e sem descontar do salário.",
-      confirmText: "Dispensar Vale",
+        "Deseja dispensar o adiantamento deste colaborador nesta competência? O lançamento sairá das pendências sem movimentar conta bancária e sem descontar do contrato.",
+      confirmText: "Dispensar Adiantamento",
       variant: "destructive",
       onConfirm: async () => {
         await dispensarAdiantamentoMutation.mutateAsync({

@@ -197,9 +197,9 @@ export function useCollaboratorsViewModel() {
     const handleStatusChange = useCallback((collaborator: Collaborator, newStatus: string) => {
         const isActivating = newStatus === StatusUsuario.ATIVO;
         openConfirmationDialog({
-            title: isActivating ? "Ativar Colaborador" : "Desligar Colaborador",
-            description: `Tem certeza que deseja ${isActivating ? "ativar" : "desligar"} o colaborador "${collaborator.nome_completo}"?`,
-            confirmText: isActivating ? "Ativar" : "Desligar",
+            title: isActivating ? "Ativar Colaborador" : "Desativar Colaborador",
+            description: `Tem certeza que deseja ${isActivating ? "ativar" : "desativar"} o colaborador "${collaborator.nome_completo}"?`,
+            confirmText: isActivating ? "Ativar" : "Desativar",
             variant: isActivating ? "default" : "destructive",
             onConfirm: async () => {
                 await updateStatus.mutateAsync({

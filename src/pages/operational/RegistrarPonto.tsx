@@ -52,7 +52,7 @@ export default function RegistrarPonto() {
 
                             <p className="text-sm text-muted-foreground max-w-sm">
                                 {geo.permissionStatus === "denied"
-                                    ? "A permissão de localização é obrigatória para registrar a jornada de trabalho."
+                                    ? "A permissão de localização é obrigatória para registrar a atividade."
                                     : "Verifique se o GPS está ativo e com boa recepção de sinal para prosseguir."}
                             </p>
 

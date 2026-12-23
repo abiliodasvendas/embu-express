@@ -139,7 +139,7 @@ export function useContasPagarViewModel() {
                 data_pagamento: dataPagamento,
               },
             });
-            toast.success("Salário liquidado com sucesso!");
+            toast.success("Contrato liquidado com sucesso!");
             refetch();
           },
         });
@@ -238,7 +238,7 @@ export function useContasPagarViewModel() {
                 data_pagamento: dataPagamento,
               },
             });
-            toast.success("Pagamento de salário atualizado com sucesso!");
+            toast.success("Pagamento de contrato atualizado com sucesso!");
             refetch();
           },
         });
@@ -324,8 +324,8 @@ export function useContasPagarViewModel() {
   const handleDispensarValeItem = (item: ContaPagarItem) => {
     openConfirmationDialog({
       title: "Dispensar Adiantamento no Mês",
-      description: `Deseja dispensar o adiantamento de "${item.colaborador_nome || item.descricao}" nesta competência? O lançamento sairá das pendências sem movimentar conta bancária e sem descontar do salário.`,
-      confirmText: "Dispensar Vale",
+      description: `Deseja dispensar o adiantamento de "${item.colaborador_nome || item.descricao}" nesta competência? O lançamento sairá das pendências sem movimentar conta bancária e sem descontar do contrato.`,
+      confirmText: "Dispensar Adiantamento",
       variant: "destructive",
       onConfirm: async () => {
         try {

@@ -104,7 +104,7 @@ export function TimeRecordDetailsDialog({
     <BaseDialog open={isOpen} onOpenChange={(val) => !val && handleClose()} maxWidth="lg">
       <BaseDialog.Header
         title="Detalhes da Atividade"
-        subtitle="Visualização operacional completa da jornada"
+        subtitle="Visualização operacional completa da atividade"
         icon={<CalendarClock className="w-5 h-5 text-foreground" />}
       />
 
@@ -232,7 +232,7 @@ export function TimeRecordDetailsDialog({
           </div>
 
           <div className="bg-card p-3 rounded-[18px] border border-border shadow-xs flex flex-col items-center justify-center text-center">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Trabalhadas</span>
+            <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Em Atividade</span>
             <span className="text-base font-semibold text-foreground font-mono">
               {record.entrada_hora && record.saida_hora ? (record.detalhes_calculo?.resumo?.horas_trabalhadas || "--:--") : "--:--"}
             </span>
@@ -246,7 +246,7 @@ export function TimeRecordDetailsDialog({
           </div>
 
           <div className="bg-card p-3 rounded-[18px] border border-border shadow-xs flex flex-col items-center justify-center text-center">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">KM Trabalhado</span>
+            <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">KM em Atividade</span>
             <span className="text-base font-semibold text-foreground font-mono">
               {record.entrada_hora && record.saida_hora && record.detalhes_calculo?.resumo?.km_trabalhado !== undefined
                 ? formatKm(record.detalhes_calculo.resumo.km_trabalhado)

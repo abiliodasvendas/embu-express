@@ -265,7 +265,7 @@ export function ContasPagarTable({
                                   size="sm"
                                   onClick={() => onDispensarVale(item)}
                                   className="h-8 rounded-[18px] text-xs font-medium px-2.5 text-muted-foreground hover:text-destructive hover:border-destructive/30 border-border gap-1 cursor-pointer"
-                                  title="Dispensar Vale no Mês"
+                                  title="Dispensar Adiantamento no Mês"
                                 >
                                   <Ban className="h-3.5 w-3.5" />
                                   Dispensar

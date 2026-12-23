@@ -93,7 +93,7 @@ export function ExtratoTurnosTab({
                       variant="outline"
                       className="bg-muted/70 text-foreground border-border text-[10px] font-medium px-2 py-0.5 rounded-lg"
                     >
-                      Sem bônus (Falta registrada)
+                      Sem bônus (Dia sem atividade)
                     </Badge>
                   )}
                 </div>
@@ -137,7 +137,7 @@ export function ExtratoTurnosTab({
                         </Badge>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Trabalhados:</span>
+                        <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Com atividade:</span>
                         <Badge
                           className="text-[10px] font-bold h-5 px-1.5 bg-emerald-600 hover:bg-emerald-600 text-white shadow-xs"
                         >

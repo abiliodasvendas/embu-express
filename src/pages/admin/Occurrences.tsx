@@ -31,7 +31,7 @@ export function Occurrences() {
               Ocorrências
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Gerencie lançamentos operacionais, faltas, atestados e adiantamentos
+              Gerencie lançamentos operacionais, dias sem atividade e adiantamentos
             </p>
           </div>
         </div>

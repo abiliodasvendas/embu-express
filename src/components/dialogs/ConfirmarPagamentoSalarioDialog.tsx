@@ -87,7 +87,7 @@ export function ConfirmarPagamentoSalarioDialog({
     >
       <BaseDialog.Header
         icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />}
-        title={isEditMode ? "Editar Pagamento de Salário" : "Confirmar Pagamento de Salário"}
+        title={isEditMode ? "Editar Pagamento de Contrato" : "Confirmar Pagamento de Contrato"}
         subtitle={
           colaboradorNome
             ? `${colaboradorNome}${referenciaLabel ? ` • Ref. ${referenciaLabel}` : ""}`

@@ -79,7 +79,7 @@ export function CollaboratorDetailsHeader({
     }
   };
 
-  const isDesligarAction = statusAction?.label === "Desligar";
+  const isDesativarAction = statusAction?.label === "Desativar";
 
   return (
     <Card className="border border-border shadow-xs rounded-[24px] overflow-hidden bg-card mb-2 print:hidden">
@@ -191,7 +191,7 @@ export function CollaboratorDetailsHeader({
               onClick={statusAction.onClick}
               className={cn(
                 "h-10 rounded-[18px] border-border font-medium text-xs sm:text-sm shadow-xs gap-1.5 px-4 transition-colors",
-                isDesligarAction
+                isDesativarAction
                   ? "text-muted-foreground hover:text-destructive hover:bg-destructive/10 hover:border-destructive/30"
                   : "text-foreground hover:bg-muted/50"
               )}

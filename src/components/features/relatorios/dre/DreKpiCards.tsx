@@ -47,7 +47,7 @@ export function DreKpiCards({ dre, modoVisao, isLoading = false }: DreKpiCardsPr
             <TrendingUp className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium text-muted-foreground truncate">Custo de Pessoal</p>
+            <p className="text-xs font-medium text-muted-foreground truncate">Custo de Prestadores</p>
             {showSkeleton ? (
               <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
             ) : (
@@ -56,7 +56,7 @@ export function DreKpiCards({ dre, modoVisao, isLoading = false }: DreKpiCardsPr
               </h2>
             )}
             <p className="text-[11px] text-muted-foreground mt-1 truncate font-medium">
-              {modoVisao === "realizado" ? "Folha Liquidada & Vales Pagos" : "Estimativa da Folha (Teto Aberto)"}
+              {modoVisao === "realizado" ? "Contratos e Adiantamentos Pagos" : "Estimativa dos Contratos (Teto Aberto)"}
             </p>
           </div>
         </div>

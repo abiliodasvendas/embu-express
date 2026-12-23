@@ -86,12 +86,12 @@ export function useCollaboratorDetailsViewModel() {
     const confirmMessage =
       newStatus === STATUS.ATIVO
         ? messages.dialogo.ativar.descricao
-        : "Tem certeza que deseja desligar este colaborador?";
+        : "Tem certeza que deseja desativar este colaborador?";
 
     openConfirmationDialog({
-      title: newStatus === STATUS.ATIVO ? "Ativar Colaborador" : "Desligar Colaborador",
+      title: newStatus === STATUS.ATIVO ? "Ativar Colaborador" : "Desativar Colaborador",
       description: confirmMessage,
-      confirmText: newStatus === STATUS.ATIVO ? "Confirmar" : "Desligar",
+      confirmText: newStatus === STATUS.ATIVO ? "Confirmar" : "Desativar",
       variant: newStatus === STATUS.ATIVO ? "success" : "warning",
       onConfirm: async () => {
         try {
@@ -168,7 +168,7 @@ export function useCollaboratorDetailsViewModel() {
 
   const editAction = actions.find((a) => a.label === "Editar");
   const resetAction = actions.find((a) => a.label === "Resetar Senha");
-  const statusAction = actions.find((a) => ["Desligar", "Ativar", "Aprovar"].includes(a.label));
+  const statusAction = actions.find((a) => ["Desativar", "Ativar", "Aprovar"].includes(a.label));
   const deleteAction = actions.find((a) => a.label === "Excluir");
 
   const { selectedMes, setSelectedMes, selectedAno, setSelectedAno } = useDateFilters({

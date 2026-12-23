@@ -219,7 +219,7 @@ export function CollaboratorTurnCard({
               {Boolean(link.valor_adiantamento) && (
                 <div className="bg-muted/40 p-2.5 rounded-[12px] border border-border">
                   <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider block">
-                    Adiantamento (Vale)
+                    Adiantamento
                   </span>
                   <span className="text-xs font-bold text-foreground">
                     -{formatCurrency(link.valor_adiantamento)}
@@ -241,7 +241,7 @@ export function CollaboratorTurnCard({
 
             <div className="flex justify-between items-center pt-1.5 px-0.5">
               <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">
-                Remuneração Total
+                Total do Contrato
               </span>
               <span className={cn("text-sm font-extrabold", isClosed ? "text-gray-700" : "text-primary")}>
                 {formatCurrency(totalGanhos)}

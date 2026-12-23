@@ -110,7 +110,7 @@ export function CollaboratorMap() {
   const [activeTab, setActiveTab] = useState<string>("");
 
   useEffect(() => {
-    setPageTitle("Mapa de Jornada");
+    setPageTitle("Mapa de Atividade");
   }, [setPageTitle]);
 
   useEffect(() => {
@@ -181,7 +181,7 @@ export function CollaboratorMap() {
           <div className="max-w-md space-y-1">
             <h3 className="text-base font-semibold text-foreground">Selecione um Colaborador</h3>
             <p className="text-xs text-muted-foreground">
-              Escolha um colaborador e o período nos filtros acima para visualizar o mapa com os pontos registrados no mês.
+              Escolha um colaborador e o período nos filtros acima para visualizar o mapa com as atividades registradas no mês.
             </p>
           </div>
         </div>
@@ -198,7 +198,7 @@ export function CollaboratorMap() {
           <div className="max-w-md space-y-1">
             <h3 className="text-base font-semibold text-foreground">Nenhuma Geolocalização Registrada</h3>
             <p className="text-xs text-muted-foreground">
-              Nenhum ponto registrado por GPS foi encontrado para este colaborador no período selecionado.
+              Nenhuma atividade registrada por GPS foi encontrada para este colaborador no período selecionado.
             </p>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function CollaboratorMap() {
                       >
                         <Popup className="rounded-[16px] overflow-hidden font-sans">
                           <div className="p-1 space-y-1">
-                            <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">Registro de Ponto</span>
+                            <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">Registro de Atividade</span>
                             <h4 className="font-bold text-foreground text-sm">
                               {format(new Date(p.data_referencia + "T12:00:00"), "dd 'de' MMMM", { locale: ptBR })}
                             </h4>

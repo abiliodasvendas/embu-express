@@ -199,8 +199,8 @@ export const CATEGORIA_COLABORADOR_CONTA_PAGAR = {
 export type CategoriaColaboradorContaPagarType = typeof CATEGORIA_COLABORADOR_CONTA_PAGAR[keyof typeof CATEGORIA_COLABORADOR_CONTA_PAGAR];
 
 export const CATEGORIA_COLABORADOR_LABELS: Record<string, string> = {
-    ADIANTAMENTO_SALARIAL: 'Adiantamento Salarial (Vale)',
-    PAGAMENTO_SALARIO: 'Pagamento de Salário / Fechamento',
+    ADIANTAMENTO_SALARIAL: 'Adiantamento de Serviço Prestado',
+    PAGAMENTO_SALARIO: 'Pagamento de Contrato / Fechamento',
 };
 
 export const TIPO_MOVIMENTACAO_AVULSA = {

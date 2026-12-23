@@ -111,7 +111,7 @@ export function AlocacaoTemporariaDialog({
     >
       <BaseDialog.Header
         icon={<UserCheck className="h-5 w-5 text-foreground" />}
-        title="Registrar Cobertura de Falta"
+        title="Registrar Cobertura"
         subtitle="Registro de cobertura operacional por colaborador interno para o cliente."
         onClose={handleClose}
       />
@@ -139,7 +139,7 @@ export function AlocacaoTemporariaDialog({
 
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold text-foreground">
-                Titular Ausente (Quem faltou?)
+                Titular Sem Atividade (Quem será coberto?)
               </Label>
               <NativeSelect
                 value={titularAusenteId}
@@ -192,7 +192,7 @@ export function AlocacaoTemporariaDialog({
                 Observação Operacional
               </Label>
               <Textarea
-                placeholder="Ex: Titular apresentou atestado, apoio interno assumiu o turno..."
+                placeholder="Ex: Titular indisponível no dia, apoio interno assumiu o turno..."
                 value={observacao}
                 onChange={(e) => setObservacao(e.target.value)}
                 rows={2}

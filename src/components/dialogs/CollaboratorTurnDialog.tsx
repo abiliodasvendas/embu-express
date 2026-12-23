@@ -65,7 +65,7 @@ export function CollaboratorTurnDialog({
         subtitle={
           collaborator
             ? `Colaborador: ${collaborator.nome_completo}`
-            : "Configuração de vínculo, escala e condições de remuneração"
+            : "Configuração de vínculo, escala e valores do contrato"
         }
         onClose={handleClose}
         leftAction={

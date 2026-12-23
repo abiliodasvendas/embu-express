@@ -50,7 +50,7 @@ export function ConveniosKpis({ totais, isLoading }: ConveniosKpisProps) {
             {formatCurrency(totais?.total_motoboys || 0)}
           </div>
         )}
-        <p className="text-xs text-muted-foreground mt-1">Deduções aplicadas nos holerites</p>
+        <p className="text-xs text-muted-foreground mt-1">Deduções aplicadas nos fechamentos</p>
       </div>
 
       <div className="min-w-[260px] sm:min-w-0 shrink-0 sm:shrink flex-1 sm:flex-initial rounded-[24px] border border-border bg-card shadow-xs p-5 hover:shadow-md transition-all">

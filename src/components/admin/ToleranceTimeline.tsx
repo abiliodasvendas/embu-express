@@ -136,16 +136,16 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                     <div 
                         className={`bg-sky-400 border-sky-500 flex items-center justify-center text-xs font-bold text-white px-1 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3)] transition-all duration-300 ${isVertical ? 'border-b w-full text-center' : 'border-r w-0 truncate'}`}
                         style={{ ...dim(getPerc(Math.max(0, extraHoursEnd - earlyEnd))), ...(heExcessiva > 0 ? minDim('2rem') : dim(0)) }}
-                        title={`Hora Extra (Até ${heExcessiva}m)`}
+                        title={`Tempo Adicional (Até ${heExcessiva}m)`}
                     >
-                        {getPerc(extraHoursEnd - earlyEnd) > 10 && 'Hora Extra'}
+                        {getPerc(extraHoursEnd - earlyEnd) > 10 && 'Tempo Adicional'}
                     </div>
 
                     <div 
                         className={`bg-indigo-800 flex-1 flex items-center justify-center text-xs font-bold text-white px-1 shadow-[inset_0_2px_4px_rgba(255,255,255,0.2)] transition-all duration-300 ${isVertical ? 'text-center' : 'truncate'}`}
-                        title="HE Excessiva / Alerta de Fadiga"
+                        title="Tempo Adicional Excessivo / Alerta de Fadiga"
                     >
-                        HE Excessiva
+                        Tempo Adicional Excessivo
                     </div>
                 </div>
                 
@@ -162,11 +162,11 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-sky-400 shadow-sm border border-sky-500 shrink-0"></div>
-                            <span>Hora Extra</span>
+                            <span>Tempo Adicional</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-indigo-800 shadow-sm border border-indigo-900 shrink-0"></div>
-                            <span>Excessiva: &gt; {heExcessiva}m</span>
+                            <span>Excessivo: &gt; {heExcessiva}m</span>
                         </div>
                     </div>
                 ) : (
@@ -181,11 +181,11 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-sky-400"></div>
-                            <span>Hora Extra</span>
+                            <span>Tempo Adicional</span>
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-indigo-800"></div>
-                            <span>Excessiva</span>
+                            <span>Excessivo</span>
                         </div>
                     </div>
                 )}

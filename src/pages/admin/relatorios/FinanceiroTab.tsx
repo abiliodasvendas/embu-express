@@ -57,7 +57,7 @@ export function FinanceiroTab({ mes, ano }: FinanceiroTabProps) {
             ) : (
               <span>- {formatarMoeda(totalDescontos)}</span>
             )}
-            <span className="text-muted-foreground text-[11px] font-normal">(Faltas/Convênios)</span>
+            <span className="text-muted-foreground text-[11px] font-normal">(Sem Atividade/Convênios)</span>
           </div>
           <div className="flex items-center gap-2 font-medium text-foreground">
             {showSkeleton ? (
@@ -65,7 +65,7 @@ export function FinanceiroTab({ mes, ano }: FinanceiroTabProps) {
             ) : (
               <span>- {formatarMoeda(totalAdiantamento)}</span>
             )}
-            <span className="text-muted-foreground text-[11px] font-normal">(Vales Dia 20)</span>
+            <span className="text-muted-foreground text-[11px] font-normal">(Adiantamentos Dia 20)</span>
           </div>
           <div className="flex items-center gap-2 font-bold text-sm bg-muted/70 border border-border px-3 py-1 rounded-[12px]">
             {showSkeleton ? (
@@ -85,7 +85,7 @@ export function FinanceiroTab({ mes, ano }: FinanceiroTabProps) {
               <Wallet className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-muted-foreground truncate">Folha Bruta Prevista</p>
+              <p className="text-xs font-medium text-muted-foreground truncate">Total Bruto Previsto</p>
               {showSkeleton ? (
                 <>
                   <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
@@ -138,7 +138,7 @@ export function FinanceiroTab({ mes, ano }: FinanceiroTabProps) {
               <AlertCircle className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-muted-foreground truncate">Descontos da Folha</p>
+              <p className="text-xs font-medium text-muted-foreground truncate">Descontos do Mês</p>
               {showSkeleton ? (
                 <>
                   <Skeleton className="h-7 w-28 rounded-[8px] mt-1" />
@@ -150,7 +150,7 @@ export function FinanceiroTab({ mes, ano }: FinanceiroTabProps) {
                     -{formatarMoeda(totalDescontos)}
                   </h2>
                   <p className="text-[11px] text-muted-foreground mt-1 truncate">
-                    Faltas: {formatarMoeda(data.totalDescontoFaltas || 0)} • Convênios: {formatarMoeda(data.totalDescontoConvenios || 0)}
+                    Sem atividade: {formatarMoeda(data.totalDescontoFaltas || 0)} • Convênios: {formatarMoeda(data.totalDescontoConvenios || 0)}
                   </p>
                 </>
               )}

@@ -126,7 +126,7 @@ export function TimeRecordCard({
           <div className="space-y-0.5">
             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">Entrada</p>
             <p className={cn("text-base font-semibold font-mono leading-none", record.entrada_hora ? "text-foreground" : "text-muted-foreground/60")}>
-              {record.entrada_hora ? formatTime(record.entrada_hora) : (isSemAtividade ? "Faltou" : "Pendente")}
+              {record.entrada_hora ? formatTime(record.entrada_hora) : (isSemAtividade ? messages.ponto.labels.ausencia : "Pendente")}
             </p>
           </div>
           <div className="space-y-0.5 text-right">

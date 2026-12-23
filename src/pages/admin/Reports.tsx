@@ -146,7 +146,7 @@ export default function Reports() {
           {canViewFinanceiro && (
             <TabsTrigger value="financeiro">
               <Wallet className="h-4 w-4" />
-              <span>Folha de Pagamento</span>
+              <span>Pagamento de Prestadores</span>
             </TabsTrigger>
           )}
         </TabsList>

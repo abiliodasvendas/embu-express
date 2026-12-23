@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
                     </div>
                     <div>
                       <p className="font-bold text-foreground text-sm">Geolocalização</p>
-                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">Capturada no momento do registro de ponto ou reporte de atividade operacional para auditoria e conformidade.</p>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">Capturada no momento do registro de atividade operacional para auditoria e conformidade.</p>
                     </div>
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export default function PrivacyPolicy() {
                 </h2>
                 <p className="text-muted-foreground mb-3">Os dados coletados são utilizados estritamente para:</p>
                 <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                  <li><strong className="text-foreground">Controle de Jornada:</strong> Registro de entrada, saída e pausas operacionais.</li>
+                  <li><strong className="text-foreground">Registro de Atividade:</strong> Registro de entrada, saída e pausas operacionais.</li>
                   <li><strong className="text-foreground">Gestão Logística:</strong> Atribuição de tarefas e acompanhamento de entregas.</li>
                   <li><strong className="text-foreground">Obrigações Legais:</strong> Cumprimento de normas trabalhistas e fiscais brasileiras.</li>
                   <li><strong className="text-foreground">Comunicação Interna:</strong> Alertas sobre escalas, pagamentos e avisos corporativos.</li>

@@ -26,7 +26,7 @@ export function TimeMirror() {
               Espelho de Atividade
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Extrato detalhado de ponto, saldo de horas, atrasos e ocorrências operacionais
+              Extrato detalhado de atividade, saldo de horas, atrasos e ocorrências operacionais
             </p>
           </div>
         </div>

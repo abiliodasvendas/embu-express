@@ -194,7 +194,7 @@ export function OccurrenceTypesDialog({
                       <FormControl>
                         <Input
                           {...field}
-                          placeholder="Ex: Falta, Atraso, Adiantamento..."
+                          placeholder="Ex: Sem Atividade, Bônus, Adiantamento..."
                           className="h-11 rounded-[18px] bg-background border-border shadow-xs text-xs sm:text-sm font-normal focus:bg-white focus:border-primary"
                         />
                       </FormControl>

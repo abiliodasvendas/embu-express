@@ -73,10 +73,10 @@ export function DreDemonstrativoCorpo({
           </div>
           <div className="flex justify-between items-center px-8 py-2 text-muted-foreground text-xs">
             <span>
-              • Custo de Pessoal e Retaguarda (
+              • Custo de Prestadores e Retaguarda (
               {modoVisao === "realizado"
-                ? "Folha Liquidada & Vales Pagos"
-                : "Estimativa da Folha (Teto Aberto)"}
+                ? "Contratos e Adiantamentos Pagos"
+                : "Estimativa dos Contratos (Teto Aberto)"}
               )
             </span>
             <span className="text-rose-600 dark:text-rose-400 font-medium">

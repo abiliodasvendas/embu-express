@@ -30,7 +30,7 @@ export function FinancialSection({ form }: FinancialSectionProps) {
             Dados Financeiros & Pix
           </h3>
           <p className="text-[11px] text-muted-foreground">
-            Informações para repasses e remuneração operacional
+            Informações para repasses e pagamento dos serviços prestados
           </p>
         </div>
       </div>

@@ -51,7 +51,7 @@ export default function RetaguardaReservas() {
           </TabsTrigger>
           <TabsTrigger value="risco-vales">
             <ShieldAlert className="h-4 w-4" />
-            <span>Alerta de Vales Dia 20</span>
+            <span>Alerta de Adiantamentos Dia 20</span>
             {pendentesEmRisco.length > 0 && (
               <TabsBadge>
                 {pendentesEmRisco.length}

@@ -20,7 +20,7 @@ export function TurnFinanceiroSection({ control }: TurnFinanceiroSectionProps) {
     <div className="space-y-6">
       <section>
         <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-2">
-          <DollarSign className="w-4 h-4 text-foreground" /> Remuneração / Ganhos
+          <DollarSign className="w-4 h-4 text-foreground" /> Valores do Contrato
         </h3>
 
         <div className="bg-muted/20 p-5 rounded-[20px] border border-border shadow-2xs space-y-4">

@@ -12,7 +12,7 @@ export function useRetaguardaReservasViewModel() {
   const canAlocar = isAnyAdmin || can(PERMISSIONS.RETAGUARDA.ALOCAR);
 
   useEffect(() => {
-    setPageTitle("Retaguarda Operacional & Risco de Folha");
+    setPageTitle("Retaguarda Operacional & Risco de Adiantamentos");
   }, [setPageTitle]);
 
   const hoje = new Date();

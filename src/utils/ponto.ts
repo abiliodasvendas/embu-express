@@ -1,21 +1,21 @@
 import { StatusVisualPonto, FilterOptions, ManagementStatus } from "@/types/enums";
 
 export const getStatusLabel = (status: string | null, type: 'entrada' | 'saida') => {
-    if (!status) return type === 'saida' ? "Trabalhando" : "Pendente";
+    if (!status) return type === 'saida' ? "Em Atividade" : "Pendente";
 
     switch (status) {
         case StatusVisualPonto.VERDE: return "No Horário";
-        case StatusVisualPonto.AMARELO: return type === 'entrada' ? "Atraso" : "Hora Extra";
+        case StatusVisualPonto.AMARELO: return type === 'entrada' ? "Atraso" : "Tempo Adicional";
         case StatusVisualPonto.ANTECIPADA: return type === 'entrada' ? "Antecipada" : "Antecipada";
-        case StatusVisualPonto.VERMELHO: return type === 'entrada' ? "Atraso Crítico" : "HE Excessiva";
+        case StatusVisualPonto.VERMELHO: return type === 'entrada' ? "Atraso Crítico" : "Tempo Adicional Excessivo";
         case StatusVisualPonto.CINZA: return "Aguardando";
-        case StatusVisualPonto.EM_ANDAMENTO: return "Trabalhando";
-        case StatusVisualPonto.PENDENTE: return "Falta de Saída";
-        case StatusVisualPonto.AUSENTE: return "Ausente";
+        case StatusVisualPonto.EM_ANDAMENTO: return "Em Atividade";
+        case StatusVisualPonto.PENDENTE: return "Saída Pendente";
+        case StatusVisualPonto.AUSENTE: return "Sem Atividade";
         case FilterOptions.INICIOU: return "Iniciou";
         case FilterOptions.CONCLUIU: return "Concluiu";
-        case FilterOptions.TRABALHANDO: return "Trabalhando";
-        case ManagementStatus.OVERTIME: return "Hora Extra";
+        case FilterOptions.TRABALHANDO: return "Em Atividade";
+        case ManagementStatus.OVERTIME: return "Tempo Adicional";
         default: return status;
     }
 };

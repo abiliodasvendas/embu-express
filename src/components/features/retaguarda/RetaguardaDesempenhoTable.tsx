@@ -27,7 +27,7 @@ export function RetaguardaDesempenhoTable({
           Desempenho Individual de Alocação
         </h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Dias trabalhados em clientes vs. dias ociosos no ponto de apoio.
+          Dias com atividade em clientes vs. dias ociosos no ponto de apoio.
         </p>
       </div>
 
@@ -56,7 +56,7 @@ export function RetaguardaDesempenhoTable({
                 <th className="py-3.5 px-4 pl-6">Colaborador</th>
                 <th className="py-3.5 px-4">Função</th>
                 <th className="py-3.5 px-4">Turno</th>
-                <th className="py-3.5 px-4 text-right">Salário Base</th>
+                <th className="py-3.5 px-4 text-right">Contrato Base</th>
                 <th className="py-3.5 px-4 text-center">Dias Úteis</th>
                 <th className="py-3.5 px-4 text-center">Dias Alocados</th>
                 <th className="py-3.5 px-4 text-center">Dias Ociosos</th>

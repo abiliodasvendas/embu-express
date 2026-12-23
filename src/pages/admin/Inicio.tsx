@@ -72,7 +72,7 @@ export default function Inicio() {
     const actions = [
       {
         title: "Registrar Atividade",
-        description: "Bata seu ponto, pausas e encerramentos operacionais",
+        description: "Registre sua atividade, pausas e encerramentos",
         href: ROUTES.PRIVATE.REGISTRAR_ATIVIDADE,
         icon: Clock,
         highlight: true,
@@ -80,7 +80,7 @@ export default function Inicio() {
       },
       {
         title: "Controle de Atividade",
-        description: "Acompanhe as jornadas e ocorrências do dia em tempo real",
+        description: "Acompanhe as atividades e ocorrências do dia em tempo real",
         href: ROUTES.PRIVATE.CONTROLE_ATIVIDADE_DIARIO,
         icon: ClipboardList,
         highlight: false,
@@ -88,7 +88,7 @@ export default function Inicio() {
       },
       {
         title: "Espelho de Atividade",
-        description: "Consulte seu histórico de pontos, intervalos e ocorrências",
+        description: "Consulte seu histórico de atividades, pausas e ocorrências",
         href: ROUTES.PRIVATE.ESPELHO_ATIVIDADE,
         icon: FileText,
         highlight: false,
@@ -104,7 +104,7 @@ export default function Inicio() {
       },
       {
         title: "Configurações do Sistema",
-        description: "Parâmetros de tolerâncias de atraso, horas extras e limites",
+        description: "Parâmetros de tolerâncias de atraso, tempo adicional e limites",
         href: ROUTES.PRIVATE.CONFIGURACOES,
         icon: Settings,
         highlight: false,

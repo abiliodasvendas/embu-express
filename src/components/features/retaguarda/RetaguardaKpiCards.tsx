@@ -60,7 +60,7 @@ export function RetaguardaKpiCards({
                 {formatCurrency(totais.custo_total_retaguarda)}
               </h2>
             )}
-            <p className="text-[11px] text-muted-foreground mt-1">Folha base mensal</p>
+            <p className="text-[11px] text-muted-foreground mt-1">Contratos base do mês</p>
           </div>
         </div>
       </div>

@@ -5,11 +5,11 @@ import { useSearchFilters, useStatusFilters, useCategoryFilters, useHierarchyFil
 import { StatusUsuario, FilterOptions } from '@/types/enums';
 import { messages } from '@/constants/messages';
 import {
-    useCollaborators,
-    useRoles
+    useCollaborators
 } from '@/hooks/api/useCollaborators';
 import { useEmpresaSelection } from '@/hooks/ui/useEmpresaSelection';
 import { useClientSelection } from '@/hooks/ui/useClientSelection';
+import { useRoleSelection } from '@/hooks/ui/useRoleSelection';
 import {
     useCreateCollaborator,
     useDeleteCollaborator,
@@ -124,7 +124,7 @@ export function useCollaboratorsViewModel() {
         });
     }, [updateUrlParams]);
 
-    const { data: roles = [] } = useRoles();
+    const { data: roles = [] } = useRoleSelection();
     const { data: clients = [] } = useClientSelection();
     const { data: empresas = [] } = useEmpresaSelection({ ativo: "true" });
 

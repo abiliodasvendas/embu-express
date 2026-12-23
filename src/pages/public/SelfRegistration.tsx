@@ -13,7 +13,7 @@ import { SelfRegistrationFormData } from "@/schemas/selfRegistrationSchema";
 
 export default function SelfRegistration() {
   const { form, isLoading, success, onSubmit, navigate } = useSelfRegistrationForm();
-  const { data: roles } = useRoles(true);
+  const { data: roles } = useRoles();
 
   if (success) {
     return (

@@ -5,11 +5,11 @@ import { toast } from "sonner";
 import {
   useCollaborator,
   useCreateVinculo,
-  useEmpresas,
   useUnidades,
   useUpdateVinculo,
 } from "@/hooks";
 import { useClientSelection } from "@/hooks/ui/useClientSelection";
+import { useEmpresaSelection } from "@/hooks/ui/useEmpresaSelection";
 import { safeCloseDialog } from "@/hooks/ui/useDialogClose";
 import { ColaboradorCliente } from "@/types/database";
 import { getLocalDate } from "@/utils/date";
@@ -34,7 +34,7 @@ export function useCollaboratorTurnForm({
 }: UseCollaboratorTurnFormProps) {
   const empresasParams = useMemo(() => ({ ativo: "true" }), []);
   const { data: clients } = useClientSelection(undefined, { enabled: open });
-  const { data: empresas } = useEmpresas(empresasParams, { enabled: open });
+  const { data: empresas } = useEmpresaSelection(empresasParams, { enabled: open });
   const { data: collaborator } = useCollaborator(collaboratorId);
 
   const createVinculo = useCreateVinculo();

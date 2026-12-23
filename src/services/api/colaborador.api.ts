@@ -24,9 +24,6 @@ export const colaboradorApi = {
   deleteColaborador: (id: string): Promise<void> =>
     apiClient.delete(`/usuarios/${id}`).then(res => res.data),
 
-  listPerfis: (): Promise<Perfil[]> =>
-    apiClient.get(`/perfis`).then(res => res.data),
-
   listPublicPerfis: (): Promise<Perfil[]> =>
     apiClient.get(`/perfis/publico`).then(res => res.data),
 

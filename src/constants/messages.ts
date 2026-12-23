@@ -460,6 +460,7 @@ export const messages = {
   ocorrencia: {
     erro: {
       carregar: "Erro ao carregar ocorrências.",
+      semPermissao: "Seu perfil não tem permissão para ver as ocorrências.",
       salvar: "Erro ao salvar ocorrência.",
       criar: "Erro ao registrar ocorrência.",
       atualizar: "Erro ao atualizar ocorrência.",

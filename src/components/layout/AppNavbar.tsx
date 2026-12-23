@@ -1,3 +1,4 @@
+import { Can } from "@/components/auth/Can";
 import { CollaboratorQuickSearch } from "./CollaboratorQuickSearch";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import {
@@ -14,6 +15,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { PERMISSIONS } from "@/constants/permissions.enum";
 import { ROUTES } from "@/constants/routes";
 import { useLayout } from "@/contexts/LayoutContext";
 import { useProfile } from "@/hooks/business/useProfile";
@@ -98,7 +100,9 @@ export function AppNavbar() {
         </div>
 
         <div className="flex-1 max-w-xl min-w-0">
-          <CollaboratorQuickSearch />
+          <Can I={PERMISSIONS.USUARIOS.VER}>
+            <CollaboratorQuickSearch />
+          </Can>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">

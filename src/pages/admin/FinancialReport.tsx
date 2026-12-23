@@ -2,7 +2,8 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLayout } from "@/contexts/LayoutContext";
-import { useCollaborators, useFinancialReportViewModel } from "@/hooks";
+import { PERMISSIONS } from "@/constants/permissions.enum";
+import { useCollaborators, useFinancialReportViewModel, usePermissions } from "@/hooks";
 import { useUrlState } from "@/hooks/ui/useUrlState";
 import { FinancialReportView } from "@/components/features/financeiro/FinancialReportView";
 import {
@@ -25,7 +26,11 @@ export function FinancialReport() {
     setPageTitle("Fechamento Financeiro");
   }, [setPageTitle]);
 
-  const { data: collaboratorsResponse } = useCollaborators({ all: true });
+  const { can } = usePermissions();
+  const { data: collaboratorsResponse } = useCollaborators(
+    { all: true },
+    { enabled: vm.canViewAll && can(PERMISSIONS.USUARIOS.VER) },
+  );
   const collaborators = useMemo(() => {
     if (!collaboratorsResponse) return [];
     if (Array.isArray(collaboratorsResponse)) return collaboratorsResponse;

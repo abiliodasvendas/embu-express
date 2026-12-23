@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useCreateConvenio, useUpdateConvenio } from "@/hooks/api/useConvenios";
-import { useEmpresas } from "@/hooks/api/useEmpresas";
+import { useEmpresaSelection } from "@/hooks/ui/useEmpresaSelection";
 import { useContasBancarias } from "@/hooks/api/useContasBancarias";
 import { cn } from "@/lib/utils";
 import { Convenio } from "@/types/database";
@@ -39,7 +39,7 @@ export function ConvenioFormDialog({
 }: ConvenioFormDialogProps) {
   const createConvenio = useCreateConvenio();
   const updateConvenio = useUpdateConvenio();
-  const { data: empresas = [] } = useEmpresas();
+  const { data: empresas = [] } = useEmpresaSelection();
   const { data: contasBancarias = [] } = useContasBancarias();
 
   const isEditing = !!convenioToEdit;

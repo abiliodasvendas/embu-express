@@ -7,12 +7,18 @@ import { PullToRefreshWrapper } from "@/components/navigation/PullToRefreshWrapp
 import { ListSkeleton } from "@/components/skeletons";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 import { useEffect, useCallback } from "react";
-import { useActiveCollaborators, useClients, useTimeTrackingViewModel, useCountdown } from "@/hooks";
+import { useActiveCollaborators, useClients, usePermissions, useTimeTrackingViewModel, useCountdown } from "@/hooks";
+import { PERMISSIONS } from "@/constants/permissions.enum";
 import { cn } from "@/lib/utils";
 
 export default function TimeTracking() {
-    const { data: activeCollaborators = [] } = useActiveCollaborators();
-    const { data: clients = [] } = useClients(undefined, { staleTime: 0, refetchOnWindowFocus: true });
+    const { can } = usePermissions();
+    const { data: activeCollaborators = [] } = useActiveCollaborators({ enabled: can(PERMISSIONS.USUARIOS.VER) });
+    const { data: clients = [] } = useClients(undefined, {
+        enabled: can(PERMISSIONS.CLIENTES.VER),
+        staleTime: 0,
+        refetchOnWindowFocus: true
+    });
 
     const vm = useTimeTrackingViewModel({
         collaborators: activeCollaborators,

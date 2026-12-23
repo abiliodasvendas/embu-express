@@ -1,7 +1,9 @@
+import { Can } from "@/components/auth/Can";
 import { ActionsDropdown } from "@/components/common/ActionsDropdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PERMISSIONS } from "@/constants/permissions.enum";
 import { STATUS } from "@/constants/roles";
 import { cn } from "@/lib/utils";
 import { ActionItem } from "@/types/actions";
@@ -136,35 +138,37 @@ export function CollaboratorDetailsHeader({
                   </Badge>
                 ))}
 
-              {bloqueioData?.bloqueio_geral ? (
-                <Badge
-                  variant="secondary"
-                  className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none cursor-help"
-                  title={auditoriaBloqueioText}
-                >
-                  <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-destructive" />
-                  <span>Todos Convênios Bloqueados</span>
-                </Badge>
-              ) : (bloqueioData?.convenios_bloqueados_ids?.length ?? 0) > 0 ? (
-                <Badge
-                  variant="secondary"
-                  className="bg-muted text-foreground border-border px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none cursor-help"
-                  title={auditoriaBloqueioText}
-                >
-                  <Store className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
-                  <span>
-                    Convênio Bloqueio Parcial ({bloqueioData?.convenios_bloqueados_ids?.length})
-                  </span>
-                </Badge>
-              ) : (
-                <Badge
-                  variant="secondary"
-                  className="bg-muted text-foreground border-border px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none"
-                >
-                  <Store className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
-                  <span>Todos Convênios Liberados</span>
-                </Badge>
-              )}
+              <Can I={PERMISSIONS.CONVENIOS.VER}>
+                {bloqueioData?.bloqueio_geral ? (
+                  <Badge
+                    variant="secondary"
+                    className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none cursor-help"
+                    title={auditoriaBloqueioText}
+                  >
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-destructive" />
+                    <span>Todos Convênios Bloqueados</span>
+                  </Badge>
+                ) : (bloqueioData?.convenios_bloqueados_ids?.length ?? 0) > 0 ? (
+                  <Badge
+                    variant="secondary"
+                    className="bg-muted text-foreground border-border px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none cursor-help"
+                    title={auditoriaBloqueioText}
+                  >
+                    <Store className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
+                    <span>
+                      Convênio Bloqueio Parcial ({bloqueioData?.convenios_bloqueados_ids?.length})
+                    </span>
+                  </Badge>
+                ) : (
+                  <Badge
+                    variant="secondary"
+                    className="bg-muted text-foreground border-border px-3 py-1 rounded-[18px] font-medium text-xs flex items-center gap-1.5 shadow-none"
+                  >
+                    <Store className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
+                    <span>Todos Convênios Liberados</span>
+                  </Badge>
+                )}
+              </Can>
             </div>
           </div>
         </div>
@@ -197,14 +201,16 @@ export function CollaboratorDetailsHeader({
             </Button>
           )}
 
-          <Button
-            variant="outline"
-            onClick={onOpenGerenciarConvenios}
-            className="h-10 rounded-[18px] border-border text-foreground hover:bg-muted/50 font-medium text-xs sm:text-sm shadow-xs gap-1.5 px-4"
-          >
-            <Store className="h-4 w-4 text-muted-foreground" />
-            <span>Convênios</span>
-          </Button>
+          <Can I={PERMISSIONS.CONVENIOS.VER}>
+            <Button
+              variant="outline"
+              onClick={onOpenGerenciarConvenios}
+              className="h-10 rounded-[18px] border-border text-foreground hover:bg-muted/50 font-medium text-xs sm:text-sm shadow-xs gap-1.5 px-4"
+            >
+              <Store className="h-4 w-4 text-muted-foreground" />
+              <span>Convênios</span>
+            </Button>
+          </Can>
 
           {resetAction && (
             <Button

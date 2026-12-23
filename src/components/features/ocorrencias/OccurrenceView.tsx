@@ -13,6 +13,7 @@ import { useDeleteOcorrencia } from "@/hooks/api/useOcorrenciaMutations";
 import { useCollaborators } from "@/hooks/api/useCollaborators";
 import { OccurrenceDailyItem } from "./OccurrenceDailyItem";
 import { OccurrencePrintSection } from "./OccurrencePrintSection";
+import { messages } from "@/constants/messages";
 import { cpfMask } from "@/utils/masks";
 import { useMemo } from "react";
 import { Ocorrencia } from "@/types/database";
@@ -197,7 +198,11 @@ export function OccurrenceView({
             <UnifiedEmptyState
               icon={History}
               title="Nenhuma ocorrência"
-              description="Não há registros para os filtros selecionados."
+              description={
+                vm.canViewAll
+                  ? "Não há registros para os filtros selecionados."
+                  : messages.ocorrencia.erro.semPermissao
+              }
             />
           ) : (
             <div className={cn("space-y-2.5 transition-opacity duration-200", vm.isFetching && "opacity-50 pointer-events-none")}>

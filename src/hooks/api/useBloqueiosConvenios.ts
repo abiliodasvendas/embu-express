@@ -8,7 +8,7 @@ export interface SalvarBloqueiosPayload {
   motivo?: string | null;
 }
 
-export function useBloqueiosColaborador(colaboradorId?: string) {
+export function useBloqueiosColaborador(colaboradorId?: string, options?: { enabled?: boolean }) {
   return useQuery<BloqueiosColaboradorResultado>({
     queryKey: ["bloqueios_colaborador", colaboradorId],
     queryFn: async () => {
@@ -17,7 +17,7 @@ export function useBloqueiosColaborador(colaboradorId?: string) {
       );
       return data;
     },
-    enabled: !!colaboradorId,
+    enabled: !!colaboradorId && (options?.enabled ?? true),
   });
 }
 

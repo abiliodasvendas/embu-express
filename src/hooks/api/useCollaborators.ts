@@ -33,10 +33,10 @@ export function useCollaborator(id?: string) {
   });
 }
 
-export function useRoles(isPublic: boolean = false) {
+export function useRoles() {
   return useQuery({
-    queryKey: ["perfis", isPublic],
-    queryFn: () => isPublic ? colaboradorApi.listPublicPerfis() : colaboradorApi.listPerfis(),
+    queryKey: ["perfis", "publico"],
+    queryFn: colaboradorApi.listPublicPerfis,
   });
 }
 

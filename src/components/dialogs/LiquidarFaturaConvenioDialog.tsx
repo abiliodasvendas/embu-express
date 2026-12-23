@@ -13,7 +13,7 @@ import { MoneyInput } from "@/components/ui/MoneyInput";
 import { NativeSelect } from "@/components/ui/native-select";
 import { ContaBancariaSelect } from "@/components/ui/ContaBancariaSelect";
 import { Banner } from "@/components/ui/Banner";
-import { useEmpresas } from "@/hooks/api/useEmpresas";
+import { useEmpresaSelection } from "@/hooks/ui/useEmpresaSelection";
 import { useContasBancarias } from "@/hooks/api/useContasBancarias";
 import { useLiquidarFaturaConvenio } from "@/hooks/api/useConvenioAuditoria";
 import { useLiquidarFaturaConvenioForm } from "@/hooks/form/useLiquidarFaturaConvenioForm";
@@ -61,7 +61,7 @@ export function LiquidarFaturaConvenioDialog({
   contaBancariaPadraoId,
   onSuccess,
 }: LiquidarFaturaConvenioDialogProps) {
-  const { data: empresas = [] } = useEmpresas();
+  const { data: empresas = [] } = useEmpresaSelection();
   const { data: contasBancarias = [] } = useContasBancarias();
   const liquidarMutation = useLiquidarFaturaConvenio();
 

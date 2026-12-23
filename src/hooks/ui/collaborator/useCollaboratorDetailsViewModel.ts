@@ -8,7 +8,7 @@ import {
   useDeleteVinculo,
   useFiltersManager,
   useFinancialReportViewModel,
-  useRoles,
+  usePermissions,
   useTimeMirrorViewModel,
 } from "@/hooks";
 import {
@@ -25,6 +25,7 @@ import { getPeriodoDoMes } from "@/hooks/business/periodoHelper";
 import { usePeriodoFilter } from "@/hooks/ui/usePeriodoFilter";
 import { useLayout } from "@/contexts/LayoutContext";
 import { ColaboradorCliente, Usuario } from "@/types/database";
+import { PERMISSIONS } from "@/constants/permissions.enum";
 import { STATUS } from "@/constants/roles";
 import { messages } from "@/constants/messages";
 
@@ -34,9 +35,9 @@ export function useCollaboratorDetailsViewModel() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const { data: collaborator, isLoading } = useCollaborator(id);
-  const { data: itensAlocados = [] } = useItensColaboradorQuery(id || "");
-  const { data: bloqueioData } = useBloqueiosColaborador(id);
-  const { data: roles } = useRoles();
+  const { can } = usePermissions();
+  const { data: itensAlocados = [] } = useItensColaboradorQuery(id || "", can(PERMISSIONS.EQUIPAMENTOS.VER));
+  const { data: bloqueioData } = useBloqueiosColaborador(id, { enabled: can(PERMISSIONS.CONVENIOS.VER) });
 
   const deleteVinculo = useDeleteVinculo();
   const updateVinculo = useUpdateVinculo();
@@ -210,10 +211,6 @@ export function useCollaboratorDetailsViewModel() {
     return (collaborator?.links || []).filter((l) => Boolean(l.data_fim));
   }, [collaborator?.links]);
 
-  const role = useMemo(() => {
-    return roles?.find((r) => r.id === Number(collaborator?.perfil_id));
-  }, [roles, collaborator?.perfil_id]);
-
   const handleEditTurn = (turn: ColaboradorCliente) => {
     if (!id) return;
     openCollaboratorTurnDialog({
@@ -292,7 +289,7 @@ export function useCollaboratorDetailsViewModel() {
     id,
     collaborator,
     isLoading,
-    role,
+    role: collaborator?.perfil,
     possuiItens: possuiItensEmAberto(itensAlocados),
     bloqueioData,
     activeLinks,

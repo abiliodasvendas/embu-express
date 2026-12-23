@@ -1,12 +1,18 @@
 import { useMemo } from "react";
+import { PERMISSIONS } from "@/constants/permissions.enum";
 import { useLayout } from "@/contexts/LayoutContext";
 import { useDesfazerDevolucao, useItensColaboradorQuery } from "@/hooks/api/useItensEquipamentos";
 import { obterDataMinimaDevolucao, separarAlocacoesPorSituacao } from "@/hooks/business/alocacaoItemHelper";
+import { usePermissions } from "@/hooks/business/usePermissions";
 import { ColaboradorItem } from "@/types/database";
 import { safeCloseDialog } from "@/utils/dialogUtils";
 
 export function useCollaboratorItemsViewModel(colaboradorId: string) {
-  const { data: alocacoes = [], isLoading, refetch } = useItensColaboradorQuery(colaboradorId);
+  const { can } = usePermissions();
+  const { data: alocacoes = [], isLoading, refetch } = useItensColaboradorQuery(
+    colaboradorId,
+    can(PERMISSIONS.EQUIPAMENTOS.VER)
+  );
   const desfazerMutation = useDesfazerDevolucao();
   const {
     openAlocarEquipamentoDialog,

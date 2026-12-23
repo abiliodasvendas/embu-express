@@ -24,7 +24,7 @@ const impactoFilterToBoolean = (value: string): boolean | undefined => {
 
 export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = {}) {
   const { usuarioId: initialUsuarioId, ...filterOptions } = options;
-  const { can, profile } = usePermissions();
+  const { can, profile, isLoading: isLoadingPermissoes } = usePermissions();
 
   const { syncWithUrl = true } = filterOptions;
 
@@ -76,10 +76,10 @@ export function useOccurrenceViewModel(options: UseOccurrenceViewModelOptions = 
     order: "data_ocorrencia",
     ascending: false,
   }, {
-    enabled: canViewAll || (!!profile?.id)
+    enabled: canViewAll
   });
 
-  const isInitialLoading = isLoading && !rawOccurrences.length;
+  const isInitialLoading = isLoadingPermissoes || (isLoading && !rawOccurrences.length);
 
   const { data: tiposOcorrencia = [] } = useTiposOcorrencia();
 

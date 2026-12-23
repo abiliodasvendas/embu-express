@@ -8,7 +8,7 @@ import {
     useCollaborators,
     useRoles
 } from '@/hooks/api/useCollaborators';
-import { useEmpresas } from '@/hooks/api/useEmpresas';
+import { useEmpresaSelection } from '@/hooks/ui/useEmpresaSelection';
 import { useClientSelection } from '@/hooks/ui/useClientSelection';
 import {
     useCreateCollaborator,
@@ -126,7 +126,7 @@ export function useCollaboratorsViewModel() {
 
     const { data: roles = [] } = useRoles();
     const { data: clients = [] } = useClientSelection();
-    const { data: empresas = [] } = useEmpresas({ ativo: "true" });
+    const { data: empresas = [] } = useEmpresaSelection({ ativo: "true" });
 
     const {
         data: collaboratorsResponse,

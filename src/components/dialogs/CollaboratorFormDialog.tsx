@@ -11,8 +11,9 @@ import {
 import { NativeSelect } from "@/components/ui/native-select";
 import { PIX_TYPES } from "@/constants/financeiro.constants";
 import { messages } from "@/constants/messages";
-import { useCreateCollaborator, useEmpresas, useLayout, useRoles, useUpdateCollaborator } from "@/hooks";
+import { useCreateCollaborator, useLayout, useRoles, useUpdateCollaborator } from "@/hooks";
 import { useCollaboratorForm } from "@/hooks/form/useCollaboratorForm";
+import { useEmpresaSelection } from "@/hooks/ui/useEmpresaSelection";
 import { CollaboratorFormData, CollaboratorFormValues } from "@/schemas/collaboratorSchema";
 import { Perfil, Usuario } from "@/types/database";
 import { StatusUsuario } from "@/types/enums";
@@ -45,7 +46,7 @@ export function CollaboratorFormDialog({
   const onClose = () => onOpenChange(false);
 
   const { data: roles } = useRoles();
-  const { data: empresas } = useEmpresas();
+  const { data: empresas } = useEmpresaSelection();
 
   const { openSuccessRegistrationDialog } = useLayout();
   const createCollaborator = useCreateCollaborator();

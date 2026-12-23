@@ -4,10 +4,10 @@ export const getStatusLabel = (status: string | null, type: 'entrada' | 'saida')
     if (!status) return type === 'saida' ? "Em Atividade" : "Pendente";
 
     switch (status) {
-        case StatusVisualPonto.VERDE: return "No Horário";
-        case StatusVisualPonto.AMARELO: return type === 'entrada' ? "Atraso" : "Tempo Adicional";
+        case StatusVisualPonto.VERDE: return "Dentro do Previsto";
+        case StatusVisualPonto.AMARELO: return type === 'entrada' ? "Fora do Previsto" : "Tempo Adicional";
         case StatusVisualPonto.ANTECIPADA: return type === 'entrada' ? "Antecipada" : "Antecipada";
-        case StatusVisualPonto.VERMELHO: return type === 'entrada' ? "Atraso Crítico" : "Tempo Adicional Excessivo";
+        case StatusVisualPonto.VERMELHO: return type === 'entrada' ? "Fora do Previsto (Crítico)" : "Tempo Adicional Excessivo";
         case StatusVisualPonto.CINZA: return "Aguardando";
         case StatusVisualPonto.EM_ANDAMENTO: return "Em Atividade";
         case StatusVisualPonto.PENDENTE: return "Saída Pendente";

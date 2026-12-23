@@ -61,11 +61,11 @@ export function CollaboratorTurnDialog({
     >
       <BaseDialog.Header
         icon={<CalendarDays className="w-5 h-5 text-foreground" />}
-        title={turnToEdit ? "Editar Turno" : "Novo Turno"}
+        title={turnToEdit ? "Editar Serviço" : "Novo Serviço"}
         subtitle={
           collaborator
             ? `Colaborador: ${collaborator.nome_completo}`
-            : "Configuração de vínculo, escala e valores do contrato"
+            : "Configuração de vínculo, programação e valores do contrato"
         }
         onClose={handleClose}
         leftAction={

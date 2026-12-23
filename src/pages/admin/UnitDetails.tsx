@@ -266,7 +266,7 @@ export default function UnitDetails() {
                   <div className="h-9 w-9 rounded-[14px] bg-muted/70 text-foreground border border-border flex items-center justify-center">
                     <Zap className="h-4 w-4 text-muted-foreground" />
                   </div>
-                  <h3 className="font-bold text-sm text-foreground">Escala de Operação</h3>
+                  <h3 className="font-bold text-sm text-foreground">Programação da Operação</h3>
                 </div>
 
                 <ScaleIndicators

@@ -14,7 +14,7 @@ export interface PontoStatusConfig {
 
 export const PONTO_STATUS_UI_CONFIG: Record<ManagementStatus, PontoStatusConfig> = {
   [ManagementStatus.ALL]: { label: "Todos", color: "text-primary", bg: "bg-primary/5", border: "border-primary", borderSide: "bg-primary", icon: Users },
-  [ManagementStatus.LATE]: { label: "Atrasados", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-500", borderSide: "bg-amber-500", icon: Clock },
+  [ManagementStatus.LATE]: { label: "Fora do Previsto", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-500", borderSide: "bg-amber-500", icon: Clock },
   [ManagementStatus.STARTING_SOON]: { label: "Prestes a iniciar", color: "text-blue-700", bg: "bg-blue-100", border: "border-blue-600", borderSide: "bg-blue-600", icon: Hourglass },
   [ManagementStatus.WORKING]: { label: "Em Atividade", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-500", borderSide: "bg-emerald-500", icon: PlayCircle },
   [ManagementStatus.OVERTIME]: { label: "Tempo Adicional", color: "text-sky-600", bg: "bg-sky-50", border: "border-sky-400", borderSide: "bg-sky-500", icon: Timer },

@@ -45,16 +45,16 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                     <div 
                         className={`bg-amber-400 border-amber-500 flex items-center justify-center text-xs font-bold text-amber-900 px-1 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3)] transition-all duration-300 ${isVertical ? 'border-b w-full text-center' : 'border-r w-0 truncate'}`}
                         style={{ ...dim(getPerc(yellowEnd - earlyEnd)), ...(amarelo > 0 ? minDim('1.5rem') : dim(0)) }}
-                        title={`Atraso (${amarelo}m)`}
+                        title={`Fora do Previsto (${amarelo}m)`}
                     >
                         {getPerc(yellowEnd - earlyEnd) > 5 && 'Amarelo'}
                     </div>
 
                     <div 
                         className={`bg-rose-500 flex-1 flex items-center justify-center text-xs font-bold text-white px-1 shadow-[inset_0_2px_4px_rgba(255,255,255,0.2)] transition-all duration-300 ${isVertical ? 'text-center' : 'truncate'}`}
-                        title="Atraso Crítico"
+                        title="Fora do Previsto (Crítico)"
                     >
-                        Atraso Crítico
+                        Fora do Previsto (Crítico)
                     </div>
                 </div>
 
@@ -67,11 +67,11 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-emerald-400 shadow-sm border border-emerald-500 shrink-0"></div>
-                            <span>No Horário (Exato)</span>
+                            <span>Dentro do Previsto (Exato)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-amber-400 shadow-sm border border-amber-500 shrink-0"></div>
-                            <span>Atraso: 01 a {amarelo.toString().padStart(2, '0')}m</span>
+                            <span>Fora do Previsto: 01 a {amarelo.toString().padStart(2, '0')}m</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-rose-500 shadow-sm border border-rose-600 shrink-0"></div>
@@ -86,11 +86,11 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
-                            <span>No Horário</span>
+                            <span>Dentro do Previsto</span>
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-amber-400"></div>
-                            <span>Atraso</span>
+                            <span>Fora do Previsto</span>
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-rose-500"></div>
@@ -158,7 +158,7 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-emerald-400 shadow-sm border border-emerald-500 shrink-0"></div>
-                            <span>No Horário (Exato)</span>
+                            <span>Dentro do Previsto (Exato)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full bg-sky-400 shadow-sm border border-sky-500 shrink-0"></div>
@@ -177,7 +177,7 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
-                            <span>No Horário</span>
+                            <span>Dentro do Previsto</span>
                         </div>
                         <div className="flex items-center gap-1">
                             <div className="w-2 h-2 rounded-full bg-sky-400"></div>
@@ -203,7 +203,7 @@ export function ToleranceTimeline({ draftValues }: ToleranceTimelineProps) {
                     <CardTitle className="text-xl font-bold text-foreground">Visualização de Tolerâncias</CardTitle>
                 </div>
                 <CardDescription className="text-muted-foreground text-xs leading-relaxed">
-                    Simulação dinâmica baseada nos valores que você configurou. Use um horário de entrada às <strong className="text-foreground">09:00</strong> e saída às <strong className="text-foreground">18:00</strong> como exemplo prático.
+                    Simulação dinâmica baseada nos valores que você configurou. Use um início previsto às <strong className="text-foreground">09:00</strong> e saída às <strong className="text-foreground">18:00</strong> como exemplo prático.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">

@@ -106,7 +106,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
     if (valorBrutoVigente > 0) {
       items.push({
         id: `turno-base-${idx}`,
-        grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
+        grupo: `Serviço (${resumo.nome_fantasia || "Cliente"})`,
         descricao: `Base Contratual Proporcional (${resumo.dias_esperados_turno}/${resumo.dias_base_mes} dias de Atividade)`,
         tipo: "ENTRADA",
         valor: parseFloat(valorBrutoVigente.toFixed(2)),
@@ -117,7 +117,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
       const valorAusencia = valorDia * resumo.ausencias;
       items.push({
         id: `turno-ausencia-${idx}`,
-        grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
+        grupo: `Serviço (${resumo.nome_fantasia || "Cliente"})`,
         descricao: `Dedução por Sem Atividade (${resumo.ausencias} dia(s))`,
         tipo: "SAIDA",
         valor: parseFloat(valorAusencia.toFixed(2)),
@@ -127,7 +127,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
     if (resumo.valores_fixos?.bonus > 0) {
       items.push({
         id: `turno-bonus-${idx}`,
-        grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
+        grupo: `Serviço (${resumo.nome_fantasia || "Cliente"})`,
         descricao: `Bônus de Atividade / Assiduidade`,
         tipo: "ENTRADA",
         valor: parseFloat(resumo.valores_fixos.bonus.toFixed(2)),
@@ -137,7 +137,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
     if (resumo.valores_fixos?.adiantamento > 0) {
       items.push({
         id: `turno-adiantamento-${idx}`,
-        grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
+        grupo: `Serviço (${resumo.nome_fantasia || "Cliente"})`,
         descricao: `Adiantamento de Serviço Prestado`,
         tipo: "SAIDA",
         valor: parseFloat(resumo.valores_fixos.adiantamento.toFixed(2)),
@@ -157,7 +157,7 @@ export function buildLancamentosConsolidados(extrato?: ExtratoMensal): Lancament
           : "";
         items.push({
           id: `turno-occ-${idx}-${occ.id || oIdx}`,
-          grupo: `Turno (${resumo.nome_fantasia || "Cliente"})`,
+          grupo: `Serviço (${resumo.nome_fantasia || "Cliente"})`,
           descricao: `${occ.tipo?.descricao || occ.observacao || "Ocorrência"}${
             occ.observacao && occ.tipo?.descricao ? " - " + occ.observacao : ""
           }${dataBr ? " (" + dataBr + ")" : ""}`,

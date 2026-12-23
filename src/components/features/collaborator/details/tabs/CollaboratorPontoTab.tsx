@@ -85,7 +85,7 @@ export function CollaboratorPontoTab({
             className={cn(FILTER_CONTROL_CLASSNAME, "w-auto min-w-[180px] max-w-[260px] truncate")}
           >
             <option value="">
-              {availableShifts.length === 0 ? "Sem turnos" : "Todos os turnos"}
+              {availableShifts.length === 0 ? "Sem serviços" : "Todos os serviços"}
             </option>
             {availableShifts.map((s) => (
               <option key={s.id} value={String(s.id)}>

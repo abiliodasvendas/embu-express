@@ -249,8 +249,8 @@ export function useCollaboratorDetailsViewModel() {
   const handleReactivateTurn = (link: ColaboradorCliente) => {
     if (!id) return;
     openConfirmationDialog({
-      title: "Reativar Turno",
-      description: "Deseja realmente reativar o turno? O colaborador voltará a poder registrar atividade.",
+      title: "Reativar Serviço",
+      description: "Deseja realmente reativar o serviço? O colaborador voltará a poder registrar atividade.",
       confirmText: "Reativar",
       variant: "success",
       onConfirm: async () => {

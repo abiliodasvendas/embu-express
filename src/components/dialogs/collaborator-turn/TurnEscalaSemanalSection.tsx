@@ -56,7 +56,7 @@ export function TurnEscalaSemanalSection({
     <section>
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-          <Clock className="w-4 h-4 text-foreground" /> Escala Semanal{" "}
+          <Clock className="w-4 h-4 text-foreground" /> Programação Semanal{" "}
           <span className="text-destructive">*</span>
         </h3>
         {!selectedUnidadeId && (
@@ -148,7 +148,7 @@ export function TurnEscalaSemanalSection({
                         : "bg-primary/10 text-primary border-primary/20"
                     )}
                   >
-                    {error ? "Incompleto" : "Trabalha"}
+                    {error ? "Incompleto" : "Com atividade"}
                   </div>
                 )}
                 {isClosed && (selectedUnidadeId || turnToEdit) && (
@@ -294,7 +294,7 @@ export function TurnEscalaSemanalSection({
         <div className="mt-3">
           <Banner
             variant="destructive"
-            title="Atenção à escala"
+            title="Atenção à programação"
             description={form.formState.errors.horarios.message}
           />
         </div>

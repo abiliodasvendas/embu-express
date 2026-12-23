@@ -123,7 +123,7 @@ export default function RegistrarPonto() {
                                             Pronto para iniciar?
                                         </h1>
                                         <p className="text-xs text-muted-foreground">
-                                            Selecione o turno correspondente e inicie sua atividade
+                                            Selecione o serviço correspondente e inicie sua atividade
                                         </p>
                                     </div>
 
@@ -139,7 +139,7 @@ export default function RegistrarPonto() {
                                                     disabled={vm.isProcessing}
                                                     className="h-11 rounded-[18px]"
                                                 >
-                                                    <option value="">Selecione um cliente / turno...</option>
+                                                    <option value="">Selecione um cliente / serviço...</option>
                                                     {business.activeLinks.map((link: ColaboradorCliente) => {
                                                         const today = new Date().getDay();
                                                         const schedules = link.horarios as EscalaHorarioItem[] | undefined;

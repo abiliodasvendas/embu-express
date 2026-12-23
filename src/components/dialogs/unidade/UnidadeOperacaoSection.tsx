@@ -56,7 +56,7 @@ export function UnidadeOperacaoSection({ control }: UnidadeOperacaoSectionProps)
         render={({ field }) => (
           <FormItem className="md:col-span-2 space-y-3">
             <FormLabel className="text-xs font-semibold text-foreground">
-              Escala Semanal da Unidade <span className="text-destructive">*</span>
+              Programação Semanal da Unidade <span className="text-destructive">*</span>
             </FormLabel>
             <WeeklyScaleSelection value={field.value} onChange={field.onChange} />
             <FormMessage />

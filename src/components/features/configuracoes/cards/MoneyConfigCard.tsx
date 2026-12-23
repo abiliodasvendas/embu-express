@@ -24,7 +24,7 @@ export function MoneyConfigCard({ config, onSave, isSaving }: MoneyConfigCardPro
       title="Valor Fixo para Feriado"
       description="Valor adicional pago automaticamente como ocorrência extra quando uma atividade é aberta em dia de feriado."
       icon={CircleDollarSign}
-      example="Ex: Se definido como 50, o colaborador ganhará R$ 50,00 adicionais no extrato se abrir turno num feriado."
+      example="Ex: Se definido como 50, o colaborador ganhará R$ 50,00 adicionais no extrato se iniciar atividade num feriado."
       hasChanged={hasChanged}
       isSaving={isSaving}
       onSave={() => onSave(value)}

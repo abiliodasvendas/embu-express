@@ -33,7 +33,7 @@ export function useTimeRecordActions({
 
   if (can(PERMISSIONS.PONTO.ADMIN_EDITAR) && onMarkAbsent && podeMarcarSemAtividade(record)) {
     actions.push({
-      label: record.ausencia_manual ? "Voltar para Atrasados" : "Marcar Sem Atividade",
+      label: record.ausencia_manual ? "Voltar para Fora do Previsto" : "Marcar Sem Atividade",
       icon: record.ausencia_manual ? <Undo2 className="h-4 w-4" /> : <Ban className="h-4 w-4" />,
       onClick: () => onMarkAbsent(record),
     });

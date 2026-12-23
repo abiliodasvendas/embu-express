@@ -35,7 +35,7 @@ export function CollaboratorTurnosTab({
                 <CalendarIcon className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <span className="block font-semibold">Turnos Ativos</span>
+                <span className="block font-semibold">Serviços Ativos</span>
                 <span className="text-xs text-muted-foreground font-medium mt-0.5">
                   Vínculos diretos com clientes e horários em vigor.
                 </span>
@@ -48,7 +48,7 @@ export function CollaboratorTurnosTab({
               className="rounded-[18px] flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-medium h-10 px-4 shadow-xs select-none"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Novo Turno</span>
+              <span>Novo Serviço</span>
             </Button>
           </Can>
         </CardHeader>
@@ -58,9 +58,9 @@ export function CollaboratorTurnosTab({
               <div className="w-16 h-16 bg-muted rounded-[18px] flex items-center justify-center mb-4">
                 <Clock className="h-8 w-8 text-gray-300" />
               </div>
-              <h3 className="font-bold text-gray-700">Nenhum turno ativo</h3>
+              <h3 className="font-bold text-gray-700">Nenhum serviço ativo</h3>
               <p className="text-sm text-muted-foreground max-w-xs mx-auto mt-2">
-                Este colaborador não possui vínculos ou turnos ativos no momento.
+                Este colaborador não possui vínculos ou serviços ativos no momento.
               </p>
             </div>
           ) : (
@@ -89,7 +89,7 @@ export function CollaboratorTurnosTab({
                   <CalendarOff className="h-4.5 w-4.5 text-gray-500" />
                 </div>
                 <div>
-                  <span className="block font-bold">Histórico de Turnos Encerrados</span>
+                  <span className="block font-bold">Histórico de Serviços Encerrados</span>
                   <span className="text-xs text-muted-foreground font-medium mt-0.5">
                     Vínculos finalizados anteriormente ({closedLinks.length}).
                   </span>

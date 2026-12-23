@@ -26,7 +26,7 @@ export function GeofencingConfigCard({ config, onSave, isSaving }: GeofencingCon
       title="Distância máxima para registrar atividade"
       description="Distância máxima permitida entre o colaborador e a unidade para o registro de atividade ser autorizado."
       icon={MapPin}
-      example="Ex: Se definido como 500, o colaborador deve estar num raio de 500 metros da unidade para conseguir iniciar o turno."
+      example="Ex: Se definido como 500, o colaborador deve estar num raio de 500 metros da unidade para conseguir iniciar o serviço."
       hasChanged={hasChanged}
       isSaving={isSaving}
       onSave={() => onSave(value)}

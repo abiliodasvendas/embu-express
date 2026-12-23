@@ -76,7 +76,7 @@ export function OccurrenceTipoDataSection({
         render={({ field }) => (
           <FormItem className="space-y-1.5">
             <FormLabel className="text-xs font-medium text-muted-foreground">
-              Turno <span className="text-destructive">*</span>
+              Serviço <span className="text-destructive">*</span>
             </FormLabel>
             <FormControl>
               <NativeSelect
@@ -88,7 +88,7 @@ export function OccurrenceTipoDataSection({
                 className="h-11 rounded-[18px] bg-background border-border shadow-xs text-xs sm:text-sm font-semibold"
               >
                 <option value="" disabled>
-                  Selecione o turno...
+                  Selecione o serviço...
                 </option>
                 <option value="none">Geral (Avulsa)</option>
                 {links.map((link) => (

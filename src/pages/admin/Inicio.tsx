@@ -96,7 +96,7 @@ export default function Inicio() {
       },
       {
         title: "Colaboradores",
-        description: "Cadastros, dados bancários, CNH e turnos operacionais",
+        description: "Cadastros, dados bancários, CNH e serviços operacionais",
         href: ROUTES.PRIVATE.COLABORADORES,
         icon: Users,
         highlight: false,
@@ -104,7 +104,7 @@ export default function Inicio() {
       },
       {
         title: "Configurações do Sistema",
-        description: "Parâmetros de tolerâncias de atraso, tempo adicional e limites",
+        description: "Parâmetros de tolerância de início, tempo adicional e limites",
         href: ROUTES.PRIVATE.CONFIGURACOES,
         icon: Settings,
         highlight: false,

@@ -97,13 +97,13 @@ export function TimeTrackingToolbar({
           </div>
 
           <div className="flex flex-col space-y-1.5 w-full sm:w-[170px] shrink-0">
-            <Label className="text-xs font-medium text-muted-foreground ml-1">Turno</Label>
+            <Label className="text-xs font-medium text-muted-foreground ml-1">Serviço</Label>
             <NativeSelect
               value={filters.turno}
               onChange={(e) => onFiltersChange("turno", e.target.value)}
               className={FILTER_CONTROL_CLASSNAME}
             >
-              <option value={FilterOptions.TODOS}>Todos os Turnos</option>
+              <option value={FilterOptions.TODOS}>Todos os Serviços</option>
               {uniqueShifts.map((shift) => (
                 <option key={shift} value={shift}>
                   {shift}

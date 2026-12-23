@@ -32,10 +32,10 @@ export function JornadaTab({
             onSave={(valor) => onSave(configAmarelo.chave, valor)}
             onChangeDraft={(valor) => onDraftChange(configAmarelo.chave, valor)}
             isSaving={isSaving(configAmarelo.chave)}
-            title="Alerta de Atraso (Amarelo)"
-            description="Limite superior para o status de 'Atenção'. Após este tempo, o atraso é considerado crítico (Vermelho)."
+            title="Alerta de Fora do Previsto (Amarelo)"
+            description="Limite superior para o status de 'Atenção'. Após este tempo, o início é considerado crítico (Vermelho)."
             icon={Clock}
-            example="Ex: Se definido como 15 min, entradas de 6 a 15 min de atraso ficam amarelas. Acima disso, vermelhas."
+            example="Ex: Se definido como 15 min, inícios de 6 a 15 min após o previsto ficam amarelos. Acima disso, vermelhos."
           />
         )}
 

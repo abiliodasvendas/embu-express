@@ -192,7 +192,7 @@ export function AlocacaoTemporariaDialog({
                 Observação Operacional
               </Label>
               <Textarea
-                placeholder="Ex: Titular indisponível no dia, apoio interno assumiu o turno..."
+                placeholder="Ex: Titular indisponível no dia, apoio interno assumiu o serviço..."
                 value={observacao}
                 onChange={(e) => setObservacao(e.target.value)}
                 rows={2}

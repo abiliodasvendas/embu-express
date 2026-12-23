@@ -64,7 +64,7 @@ export default function CollaboratorDetails() {
           </TabsTrigger>
           <TabsTrigger value="turnos">
             <Clock className="h-4 w-4" />
-            <span>Turnos</span>
+            <span>Serviços</span>
           </TabsTrigger>
           <TabsTrigger value="itens">
             <Package className="h-4 w-4" />

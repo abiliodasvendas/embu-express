@@ -89,7 +89,7 @@ export function FechamentoGeralTable({
                         ))
                       ) : (
                         <span className="text-[11px] text-muted-foreground font-medium">
-                          Sem turnos no período
+                          Sem serviços no período
                         </span>
                       )}
                     </div>
@@ -194,7 +194,7 @@ export function FechamentoGeralTable({
                               ))
                             ) : (
                               <span className="text-[11px] text-muted-foreground font-medium">
-                                Sem turnos no período
+                                Sem serviços no período
                               </span>
                             )}
                           </div>

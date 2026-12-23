@@ -82,9 +82,9 @@ export function useRegistrarPontoViewModel() {
 
             setActiveShift({
                 id: link.id.toString(),
-                nome: link.cliente?.nome_fantasia || "Turno Selecionado",
+                nome: link.cliente?.nome_fantasia || "Serviço Selecionado",
                 horario: todaySchedule?.hora_inicio && todaySchedule?.hora_fim ?
-                    `${todaySchedule.hora_inicio.slice(0, 5)} - ${todaySchedule.hora_fim.slice(0, 5)}` : (link.cliente?.ativo ? "Sem Escala Hoje" : undefined),
+                    `${todaySchedule.hora_inicio.slice(0, 5)} - ${todaySchedule.hora_fim.slice(0, 5)}` : (link.cliente?.ativo ? "Sem Programação Hoje" : undefined),
                 empresa: link.empresa?.nome_fantasia,
                 escala_semanal: link.horarios?.map(h => h.dia_semana)
             });
@@ -257,11 +257,11 @@ export function useRegistrarPontoViewModel() {
 
             if (isMotoboy) {
                 const lastKm = lastKmData.data?.km || 0;
-                let title = "Início de Turno";
+                let title = "Início de Atividade";
                 const description = "Informe o KM da moto.";
 
                 if (actionType === 'toggle') {
-                    title = status === StatusPonto.AGUARDANDO ? "Início de Turno" : "Fim de Turno";
+                    title = status === StatusPonto.AGUARDANDO ? "Início de Atividade" : "Fim de Atividade";
                 } else if (actionType === 'pause-start') {
                     title = "Início de Pausa";
                 } else if (actionType === 'pause-end') {

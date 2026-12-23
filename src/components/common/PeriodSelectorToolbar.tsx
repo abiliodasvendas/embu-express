@@ -89,7 +89,7 @@ export function PeriodSelectorToolbar({
 
       {!hideShiftSelect && (
         <div className="w-full md:flex-1 space-y-1.5 min-w-[160px]">
-          <Label className="text-xs font-medium text-muted-foreground ml-1">Turno</Label>
+          <Label className="text-xs font-medium text-muted-foreground ml-1">Serviço</Label>
           <NativeSelect
             value={selectedShift || ""}
             onChange={(e) => onShiftChange?.(e.target.value)}
@@ -97,7 +97,7 @@ export function PeriodSelectorToolbar({
             className="h-11 rounded-[18px] bg-card border-border shadow-xs text-xs sm:text-sm font-semibold"
           >
             <option value="">
-              {availableShifts.length === 0 ? "Nenhum turno" : "Todos os Turnos"}
+              {availableShifts.length === 0 ? "Nenhum serviço" : "Todos os Serviços"}
             </option>
             {availableShifts.map((s, idx) => {
               const val = typeof s === "string" ? s : String(s.id);

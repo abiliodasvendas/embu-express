@@ -321,7 +321,7 @@ export function CollaboratorMap() {
                             </h4>
                             <div className="text-xs space-y-1 py-1 border-t border-b border-border my-1 font-mono">
                               <p className="flex justify-between gap-4">
-                                <span className="text-muted-foreground">Escala:</span>
+                                <span className="text-muted-foreground">Programação:</span>
                                 <strong className="text-foreground">
                                   {p.detalhes_calculo?.entrada?.turno_base && typeof p.detalhes_calculo.entrada.turno_base === "string"
                                     ? p.detalhes_calculo.entrada.turno_base.substring(0, 5)

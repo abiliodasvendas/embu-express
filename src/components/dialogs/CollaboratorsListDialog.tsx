@@ -63,8 +63,8 @@ export function CollaboratorsListDialog({
     >
       <BaseDialog.Header
         icon={<User className="h-5 w-5 text-foreground" />}
-        title="Todos os Colaboradores / Turnos"
-        subtitle="Visualização consolidada de vínculos e escalas com esta unidade/cliente."
+        title="Todos os Colaboradores / Serviços"
+        subtitle="Visualização consolidada de vínculos e programações com esta unidade/cliente."
         onClose={handleClose}
       />
 

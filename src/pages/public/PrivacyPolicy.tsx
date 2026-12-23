@@ -89,7 +89,7 @@ export default function PrivacyPolicy() {
                   <li><strong className="text-foreground">Registro de Atividade:</strong> Registro de entrada, saída e pausas operacionais.</li>
                   <li><strong className="text-foreground">Gestão Logística:</strong> Atribuição de tarefas e acompanhamento de entregas.</li>
                   <li><strong className="text-foreground">Obrigações Legais:</strong> Cumprimento de normas trabalhistas e fiscais brasileiras.</li>
-                  <li><strong className="text-foreground">Comunicação Interna:</strong> Alertas sobre escalas, pagamentos e avisos corporativos.</li>
+                  <li><strong className="text-foreground">Comunicação Interna:</strong> Alertas sobre programações, pagamentos e avisos corporativos.</li>
                 </ul>
               </section>
 

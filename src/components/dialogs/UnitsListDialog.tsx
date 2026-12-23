@@ -76,7 +76,7 @@ export function UnitsListDialog({
                 <TableHead className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">Unidade</TableHead>
                 <TableHead className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">Endereço</TableHead>
                 <TableHead className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">KM</TableHead>
-                <TableHead className="font-semibold text-xs text-muted-foreground uppercase tracking-wider text-right">Escala</TableHead>
+                <TableHead className="font-semibold text-xs text-muted-foreground uppercase tracking-wider text-right">Programação</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

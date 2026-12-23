@@ -31,7 +31,7 @@ export function TurnLocalizacaoSection({ control }: TurnLocalizacaoSectionProps)
                 </FormLabel>
                 <p className="text-[11px] text-muted-foreground leading-normal">
                   Obriga o colaborador a registrar atividade dentro do raio geográfico
-                  configurado da unidade deste turno.
+                  configurado da unidade deste serviço.
                 </p>
               </div>
               <FormControl>

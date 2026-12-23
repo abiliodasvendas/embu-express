@@ -82,7 +82,7 @@ export function TimeRecordDetailsDialog({
           <span className="font-semibold text-foreground font-mono text-sm">{formatTime(timeIso)}</span>
         </div>
         <div className="flex justify-between items-center text-xs">
-          <span className="text-muted-foreground">Turno Base</span>
+          <span className="text-muted-foreground">Serviço Base</span>
           <span className="font-medium text-foreground font-mono">{details.turno_base?.substring(0, 5) || "--:--"}</span>
         </div>
         <div className="border-t border-border/50 pt-2 flex justify-between items-center text-xs">

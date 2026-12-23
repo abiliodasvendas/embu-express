@@ -229,7 +229,7 @@ export function TimeRecordFieldsSection({
         <Banner
           variant="destructive"
           title="Bloqueio de Registro"
-          description="Este colaborador não possui vínculos ou turnos cadastrados para lançar atividade."
+          description="Este colaborador não possui vínculos ou serviços cadastrados para lançar atividade."
         />
       )}
     </>

@@ -87,7 +87,7 @@ export function SuccessRegistrationDialog({
         )}
         {!hideTurnButton && (
           <BaseDialog.Action
-            label="Vincular Turno"
+            label="Vincular Serviço"
             variant="primary"
             onClick={handleAddTurn}
             type="button"

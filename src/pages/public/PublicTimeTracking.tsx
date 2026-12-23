@@ -65,7 +65,7 @@ export default function PublicTimeTracking() {
                                 className="h-11 rounded-[18px] text-xs sm:text-sm"
                                 wrapperClassName="sm:w-[200px]"
                             >
-                                <option value={FilterOptions.TODOS}>Todos os turnos</option>
+                                <option value={FilterOptions.TODOS}>Todos os serviços</option>
                                 {vm.uniqueShifts.map((label: string) => (
                                     <option key={label} value={label}>{label}</option>
                                 ))}

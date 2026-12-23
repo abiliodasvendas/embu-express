@@ -55,7 +55,7 @@ export function RetaguardaDesempenhoTable({
               <tr className="border-b border-border text-muted-foreground uppercase tracking-wider font-semibold text-[11px]">
                 <th className="py-3.5 px-4 pl-6">Colaborador</th>
                 <th className="py-3.5 px-4">Função</th>
-                <th className="py-3.5 px-4">Turno</th>
+                <th className="py-3.5 px-4">Serviço</th>
                 <th className="py-3.5 px-4 text-right">Contrato Base</th>
                 <th className="py-3.5 px-4 text-center">Dias Úteis</th>
                 <th className="py-3.5 px-4 text-center">Dias Alocados</th>

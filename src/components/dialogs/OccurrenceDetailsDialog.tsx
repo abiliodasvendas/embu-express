@@ -97,10 +97,10 @@ export function OccurrenceDetailsDialog({
               <Briefcase className="w-4 h-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Turno</p>
+              <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Serviço</p>
               {occurrence.colaborador_cliente_id ? (
                 <p className="text-xs sm:text-sm font-semibold text-foreground mt-0.5">
-                  {occurrence.vinculo?.cliente?.nome_fantasia || "Turno Vinculado"}{" "}
+                  {occurrence.vinculo?.cliente?.nome_fantasia || "Serviço Vinculado"}{" "}
                   {occurrence.vinculo?.hora_inicio && occurrence.vinculo?.hora_fim && (
                     <span className="text-xs font-normal text-muted-foreground font-mono">
                       ({formatTime(occurrence.vinculo.hora_inicio)} - {formatTime(occurrence.vinculo.hora_fim)})

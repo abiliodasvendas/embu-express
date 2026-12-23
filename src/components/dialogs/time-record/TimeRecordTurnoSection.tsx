@@ -31,7 +31,7 @@ export function TimeRecordTurnoSection({
       render={({ field }) => (
         <FormItem className="space-y-1.5">
           <FormLabel className="text-xs font-medium text-muted-foreground">
-            Turno / Vínculo <span className="text-destructive">*</span>
+            Serviço / Vínculo <span className="text-destructive">*</span>
           </FormLabel>
           <div className="space-y-2">
             {selectedCollaborator?.links?.map((link: ColaboradorCliente) => (

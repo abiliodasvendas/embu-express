@@ -60,7 +60,7 @@ export function CollaboratorTurnCard({
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-foreground rounded-[8px]"
-                title="Ver / Editar Turno"
+                title="Ver / Editar Serviço"
               >
                 <Edit2 className="h-3.5 w-3.5" />
               </Button>
@@ -96,7 +96,7 @@ export function CollaboratorTurnCard({
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-destructive rounded-[8px]"
-                title="Remover Turno"
+                title="Remover Serviço"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
@@ -136,7 +136,7 @@ export function CollaboratorTurnCard({
         <div className="flex items-center gap-6">
           <div>
             <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1.5">
-              Escala Semanal
+              Programação Semanal
             </p>
             <div className={cn("flex flex-wrap gap-1", isClosed && "opacity-70")}>
               {link.horarios && link.horarios.length > 0 ? (

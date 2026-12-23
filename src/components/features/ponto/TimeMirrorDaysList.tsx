@@ -105,8 +105,8 @@ export function TimeMirrorDaysList({
                 <ChevronDown className="h-3.5 w-3.5 mr-1.5" />
               )}
               {showFutureScale
-                ? "Ocultar Escala"
-                : `Ver Escala Futura (${futureDays.length} dias)`}
+                ? "Ocultar Programação"
+                : `Ver Programação Futura (${futureDays.length} dias)`}
             </Button>
             <div className="h-px flex-1 bg-border" />
           </div>

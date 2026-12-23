@@ -36,8 +36,8 @@ export function ExtratoTurnosTab({
     return (
       <div className="flex flex-col items-center justify-center text-center p-12 rounded-[20px] sm:rounded-[24px] border border-border bg-card">
         <Clock className="h-6 w-6 text-muted-foreground mb-2" />
-        <h3 className="text-base font-semibold text-foreground mb-1">Turnos</h3>
-        <p className="text-xs text-muted-foreground">Nenhum turno vinculado ao colaborador.</p>
+        <h3 className="text-base font-semibold text-foreground mb-1">Serviços</h3>
+        <p className="text-xs text-muted-foreground">Nenhum serviço vinculado ao colaborador.</p>
       </div>
     );
   }
@@ -101,7 +101,7 @@ export function ExtratoTurnosTab({
             </div>
             <div className="text-left sm:text-right">
               <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider mb-0.5">
-                Valor do Turno
+                Valor do Serviço
               </p>
               <p className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                 {formatCurrency(resumo.valor_calculado)}
@@ -376,7 +376,7 @@ export function ExtratoTurnosTab({
                   <div className="flex flex-col items-center justify-center text-center p-8 rounded-[18px] border border-border bg-muted/20">
                     <Info className="h-5 w-5 text-muted-foreground mb-2" />
                     <p className="text-xs text-muted-foreground font-medium">
-                      Sem ocorrências financeiras para este turno.
+                      Sem ocorrências financeiras para este serviço.
                     </p>
                   </div>
                 )}

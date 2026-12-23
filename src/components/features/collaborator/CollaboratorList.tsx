@@ -292,7 +292,7 @@ export function CollaboratorList({
                   Colaborador
                 </TableHead>
                 <TableHead className="px-6 py-3.5 text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                  Turno / Cliente
+                  Serviço / Cliente
                 </TableHead>
                 <TableHead className="px-6 py-3.5 text-xs font-bold text-muted-foreground uppercase tracking-wider">
                   Cargo
